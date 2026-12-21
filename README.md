@@ -14,6 +14,14 @@ shared layers; the kit contains no business code.
 > trademarks of their respective owners. These are independent community
 > packages, published under MIT.
 
+<p align="center">
+  <img src="docs/assets/dsh-os-hero-en-light.webp" alt="dsh-os hero" width="720">
+</p>
+
+![dsh-os structure flow](docs/assets/dsh-os-flow-v5-light.svg)
+
+![dsh-os demo](docs/assets/dsh-os-demo.gif)
+
 [![Terminal card: dsh-check prints "Check REGRESSION" and exits 1](docs/assets/check-demo.svg)](examples/os-kit/README.md)
 
 **Runnable in 10 minutes:** [`examples/os-kit`](examples/os-kit/README.md) has
