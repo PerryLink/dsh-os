@@ -6,8 +6,9 @@
  */
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const ROOT = new URL('..', import.meta.url).pathname
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const REPO = 'https://github.com/PerryLink/dsh-os'
 
 /** @type {Array<{dir:string,name:string,product:string,desc:string}>} */
