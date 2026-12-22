@@ -1,92 +1,71 @@
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-os-hero-en-dark.webp">
-  <img src="docs/assets/dsh-os-hero-en-light.webp" width="100%" alt="dsh-os: dsh-os list का एक वास्तविक कैटलॉग — Act 0.1.1, Allow 0.1.2 और Check 0.2.0, जहाँ npm माँगता है वहाँ scope के साथ — दाईं ओर 6/6 ग्रांट-गेट डेमो और हरा 20-पैकेज conformance">
-</picture>
-
 # dsh-os
-
-**DeepSeek Harness के लिए OS-स्तरीय प्रिमिटिव — बीस छोटे पैकेज जो स्वतंत्र रहते हैं।**
-
-*11 कोर मॉड्यूल + 5 वैकल्पिक + एक पतला कॉन्ट्रैक्ट, एक React शेल, एक कैटलॉग CLI और सिर्फ़ डिपेंडेंसी वाला kit; प्रत्येक मॉड्यूल के लिए एक Host सेवा, शून्य रनटाइम डिपेंडेंसी, और एक ऐसी राइट जो मानव Grant के बिना कभी नहीं चलती।*
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22.19.0-brightgreen.svg)]()
+**DeepSeek Harness के लिए OS-स्तरीय प्रिमिटिव** का एक परिवार: 11 कोर मॉड्यूल (Act, Allow, Snip, Check, Nest, Trigger, Seek, Trace, Stage, Ring, Root), 5 वैकल्पिक मॉड्यूल (Help, Context, Cost, Backup, Notify), साथ में एक पतला कॉन्ट्रैक्ट, एक वैकल्पिक UI शेल, एक कैटलॉग CLI और केवल-डिपेंडेंसी वाला kit।
 
-</div>
+मॉड्यूल छोटे और स्वतंत्र रहते हैं: एक Host सेवा, ≤6 एजेंट टूल, शून्य रनटाइम डिपेंडेंसी, स्वतंत्र semver और मॉड्यूल के बीच कोई इम्पोर्ट नहीं। कॉन्ट्रैक्ट (`dsh-os-contract`) और वैकल्पिक शेल ही एकमात्र साझा परतें हैं; kit में कोई बिज़नेस कोड नहीं है।
 
----
+> **DeepSeek से कोई संबद्धता नहीं।** DeepSeek और DeepSeek Harness अपने-अपने स्वामियों के ट्रेडमार्क हैं। ये स्वतंत्र कम्युनिटी पैकेज हैं, जो MIT लाइसेंस के अंतर्गत प्रकाशित हैं।
 
-**DeepSeek Harness के लिए OS-स्तरीय प्रिमिटिव** का एक परिवार: 11 कोर मॉड्यूल
-(Act, Allow, Snip, Check, Nest, Trigger, Seek, Trace, Stage, Ring, Root), 5
-वैकल्पिक मॉड्यूल (Help, Context, Cost, Backup, Notify), साथ में एक पतला
-कॉन्ट्रैक्ट, एक वैकल्पिक UI शेल, एक कैटलॉग CLI और सिर्फ़ डिपेंडेंसी वाला kit।
+<p align="center">
+  <img src="docs/assets/dsh-os-hero-en-light.webp" alt="dsh-os hero" width="720">
+</p>
 
-मॉड्यूल छोटे और स्वतंत्र रहते हैं: एक Host सेवा, ≤6 एजेंट टूल, शून्य
-रनटाइम डिपेंडेंसी, स्वतंत्र semver, मॉड्यूल के बीच कोई इम्पोर्ट नहीं।
-कॉन्ट्रैक्ट (`@perrylink/dsh-os-contract`) और वैकल्पिक शेल ही एकमात्र साझा
-परतें हैं; kit में कोई बिज़नेस कोड नहीं है।
+![dsh-os संरचना प्रवाह](docs/assets/dsh-os-flow-v5-light.svg)
 
-> **DeepSeek से कोई संबद्धता नहीं।** DeepSeek और DeepSeek Harness अपने-अपने
-> स्वामियों के ट्रेडमार्क हैं। ये स्वतंत्र कम्युनिटी पैकेज हैं, MIT के अंतर्गत
-> प्रकाशित।
+![dsh-os डेमो](docs/assets/dsh-os-demo.gif)
 
-[![टर्मिनल कार्ड: dsh-check “Check REGRESSION” प्रिंट करता है और 1 के साथ बाहर निकलता है](docs/assets/check-demo.svg)](examples/os-kit/README.md)
+[![टर्मिनल कार्ड: dsh-check "Check REGRESSION" प्रिंट करता है और 1 के साथ बाहर निकलता है](docs/assets/check-demo.svg)](examples/os-kit/README.md)
 
-**10 मिनट में चलाएँ:** [`examples/os-kit`](examples/os-kit/README.md) में दो
-बिना-डिपेंडेंसी डेमो हैं — Allow + Act + Snip (मना → 30 मिनट का Grant →
-अनुमति → रद्द → मना) और Check रिग्रेशन गेट। `node examples/os-kit/demo.mjs`
-को केवल Node 22+ चाहिए; कुछ भी इंस्टॉल या प्रकाशित नहीं होता।
+**10 मिनट में चलाएँ:** [`examples/os-kit`](examples/os-kit/README.md) में दो बिना-डिपेंडेंसी वाले डेमो हैं — Allow + Act + Snip (अस्वीकार → 30-मिनट का Grant → अनुमति → निरस्त → अस्वीकार) और Check रिग्रेशन गेट। `node examples/os-kit/demo.mjs` के लिए केवल Node 22+ चाहिए; कुछ भी इंस्टॉल या प्रकाशित नहीं किया जाता।
 
-**दस्तावेज़:** [क्विकस्टार्ट](docs/quickstart.md) ·
-[वैलिडेशन प्लान](docs/validation/PLAN.md) ·
-[0.2.0 स्मोक](docs/validation/SMOKE.md) ·
-[रेसिपी](docs/recipes/) (CI गेट, एजेंट राइट, क्लिपबोर्ड) ·
-[समस्या-समाधान](docs/troubleshooting.md)।
+**दस्तावेज़:** [त्वरित प्रारंभ](docs/quickstart.md) ·
+[AI हैंडबुक](docs/ai-handbook.md) ·
+[वास्तविक-मॉडल मूल्यांकन](docs/eval-real.md) (10 परिदृश्य, 19/20) ·
+[वेब अनुमोदन ब्रिज](docs/presets/web-approval.md) ·
+[आर्किटेक्चर 0.3](docs/architecture-0.3.md) ·
+[AI क्षमता कार्ड](docs/ai-capability-cards.md) ·
+[सत्यापन योजना](docs/validation/PLAN.md) ·
+[सत्यापन स्थिति](docs/validation/STATUS.md) ·
+[लोकल स्मोक (0.2.0)](docs/validation/SMOKE.md) ·
+[रेसिपीज़](docs/recipes/) (CI गेट, एजेंट राइट्स, क्लिपबोर्ड) ·
+[समस्या निवारण](docs/troubleshooting.md)।
 
 ## पैकेज
 
 | उत्पाद | पैकेज | स्थिति | डिज़ाइन |
 |---|---|---|---|
-| **Act** | `dsh-act` | 0.1.1 MVP | [डिज़ाइन](docs/design/01-act.md) |
-| **Allow** | `dsh-allow` | 0.1.2 MVP (सुरक्षा सख़्ती) | [डिज़ाइन](docs/design/02-allow.md) |
-| **Snip** | `dsh-snip` | 0.2.0 (Win/mac/Linux कैप्चर) | [डिज़ाइन](docs/design/03-snip.md) |
-| **Check** | `@perrylink/dsh-check` | 0.2.0 (हेडलेस रनर + diff) | [डिज़ाइन](docs/design/04-check.md) |
-| **Nest** | `dsh-nest` | 0.1.0 MVP | [डिज़ाइन](docs/design/05-nest.md) |
-| **Trigger** | `dsh-trigger` | 0.2.0 (agent/fs/webhook स्रोत) | [डिज़ाइन](docs/design/06-trigger.md) |
-| **Seek** | `dsh-seek` | 0.2.0 (locator + memento प्रदाता) | [डिज़ाइन](docs/design/07-seek.md) |
-| **Trace** | `@perrylink/dsh-trace` | 0.2.0 (memento अडैप्टर) | [डिज़ाइन](docs/design/08-trace.md) |
-| **Stage** | `dsh-stage` | 0.2.0 (macOS/Windows अडैप्टर) | [डिज़ाइन](docs/design/09-stage.md) |
-| **Ring** | `dsh-ring` | 0.2.0 (webhook/ntfy/console) | [डिज़ाइन](docs/design/10-ring.md) |
-| **Root** | `@perrylink/dsh-root` | 0.1.2 MVP | [डिज़ाइन](docs/design/11-root.md) |
+| **Act** | `dsh-act` | 0.7.0 (एक-अनुमोदन प्रमाण) | [design](docs/design/01-act.md) |
+| **Allow** | `dsh-allow` | 0.4.0 (एक-बार के ग्रांट) | [design](docs/design/02-allow.md) |
+| **Snip** | `dsh-snip` | 0.4.0 (कैप्चर + टेंट) | [design](docs/design/03-snip.md) |
+| **Check** | `dsh-canary` | 0.4.0 (रनर + एनवेलप) | [design](docs/design/04-check.md) |
+| **Nest** | `dsh-nest` | 0.1.0 MVP | [design](docs/design/05-nest.md) |
+| **Trigger** | `dsh-trigger` | 0.4.0 (पेलोड + टेंट) | [design](docs/design/06-trigger.md) |
+| **Seek** | `dsh-seek` | 0.5.0 (ट्रेस + टेंट) | [design](docs/design/07-seek.md) |
+| **Trace** | `dsh-record` | 0.3.0 (memento + संदर्भ सत्यापन) | [design](docs/design/08-trace.md) |
+| **Stage** | `dsh-stage` | 0.2.0 (macOS/Windows एडाप्टर) | [design](docs/design/09-stage.md) |
+| **Ring** | `dsh-ring` | 0.4.0 (Grant-गेटेड डिलीवरी) | [design](docs/design/10-ring.md) |
+| **Root** | `dsh-runtime-env` | 0.1.2 MVP | [design](docs/design/11-root.md) |
 | **Help** | `dsh-help` | 0.1.0 वैकल्पिक | इंस्टॉल डॉक्टर / पहला रन |
-| **Context** | `@perrylink/dsh-context` | 0.1.0 वैकल्पिक | कॉन्टेक्स्ट प्रदाता प्रोटोकॉल |
-| **Cost** | `@perrylink/dsh-cost` | 0.1.0 वैकल्पिक | `dsh-cost-meter` के लिए अडैप्टर |
-| **Backup** | `@perrylink/dsh-backup` | 0.1.0 वैकल्पिक | स्नैपशॉट मैनिफ़ेस्ट / रिस्टोर प्लान |
-| **Notify** | `@perrylink/dsh-notify` | 0.1.0 वैकल्पिक | चैनल रजिस्ट्री / अटेंशन राउटर |
-| **Shell** | `@perrylink/dsh-os-shell` | 0.2.0 वैकल्पिक | React क्लाइंट (Act/Snip/Check टैब) |
-| **CLI** | `@perrylink/dsh-os-cli` | 0.1.0 टूल | `dsh-os list/doctor/install` |
-| **Contract** | `@perrylink/dsh-os-contract` | 0.1.0 लाइब्रेरी | कॉन्स्टेंट, refs, manifest/tool वैलिडेशन |
-| **Kit** | `dsh-os-kit` | 0.2.0 मेटा बंडल | Act + Allow + Snip + Check 0.2.0 इंस्टॉल करता है |
+| **Context** | `dsh-scene` | 0.1.0 वैकल्पिक | कॉन्टेक्स्ट प्रोवाइडर प्रोटोकॉल |
+| **Cost** | `dsh-price` | 0.1.0 वैकल्पिक | `dsh-cost-meter` के लिए एडाप्टर |
+| **Backup** | `dsh-timecapsule` | 0.2.0 वैकल्पिक | अलाउलिस्टेड स्नैपशॉट / रिस्टोर योजना |
+| **Notify** | `dsh-buzz` | 0.1.0 वैकल्पिक | चैनल रजिस्ट्री / अटेंशन राउटर |
+| **Shell** | `dsh-os-shell` | 0.4.0 वैकल्पिक | इंजेक्शन-सुरक्षित अनुमोदन/गतिविधि |
+| **CLI** | `dsh-os-cli` | 0.2.0 टूल | `dsh-os list/doctor/install/approvals` |
+| **Contract** | `dsh-os-contract` | 0.2.0 लाइब्रेरी | result/error/handle प्रोटोकॉल |
+| **Kit** | `dsh-os-kit` | 0.10.0 मेटा बंडल | 6 नवीनतम मॉड्यूल इंस्टॉल करता है |
+| **Kernel** | `dsh-os-kernel` | 0.6.0 कोर | स्वच्छ एक-अनुमोदन ब्रिज |
+| **MCP** | `dsh-os-mcp` | 0.2.0 टूल | डिफ़ॉल्ट रूप से केवल-पठन + लेखन अनुमोदन पथ |
+| **A2A** | `dsh-os-a2a` | 0.1.0 टूल | एजेंट कार्ड + टास्क प्रोटोकॉल प्रोटोटाइप |
 
-`Check`, `Trace`, `Root`, `Context`, `Cost`, `Backup`, `Notify`, `Shell`, `CLI`
-और `Contract` वहाँ `@perrylink/` scope इस्तेमाल करते हैं जहाँ npm के
-नाम-समानता नियम माँगते हैं; उत्पाद के नाम बिना scope के रहते हैं।
+**सभी पैकेज बिना स्कोप (unscoped) के हैं।** जहाँ सटीक bare नाम पहले से लिया जा चुका था या npm के नाम-समानता नियम द्वारा अवरुद्ध था, वहाँ पैकेज एक नजदीकी bare नाम का उपयोग करता है: **Check → `dsh-canary`**, **Root → `dsh-runtime-env`**, **Trace → `dsh-record`**, **Context → `dsh-scene`**, **Cost → `dsh-price`**, **Backup → `dsh-timecapsule`**, **Notify → `dsh-buzz`**। उत्पाद के नाम Check/Root/Trace/Context/Cost/Backup/Notify ही रहते हैं।
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-os-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-os-flow-v5-light.svg" width="100%" alt="dsh-os संरचना: packages/* से स्वतंत्र DSH बंडल बनते हैं, हर एक की अपनी cordis.patch.yml परत होती है, dsh plugin add से इंस्टॉल होते हैं (या सिर्फ़ डिपेंडेंसी वाले dsh-os-kit से) और एक ctx सेवा देते हैं; test-all, conformance, pack-smoke, check-versions और examples-smoke स्थानीय गेट हैं, और dsh-check गेट दो run JSON की तुलना करके REGRESSION निकालता है">
-</picture>
-
-*संरचना: पैकेज → पैच परत → सेवा → गेट; `dsh-os-kit` एक ही कमांड में Act + Allow + Snip + Check इंस्टॉल करता है, और वही गेट CI और स्थानीय रूप से चलते हैं। आरेख के टोकन लेबल असली पैकेज, सेवा और कमांड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
-
-## इंस्टॉल
+## इंस्टॉलेशन
 
 ```sh
-# one-shot: the four core modules
+# one-shot: core four + Kernel + Shell
 dsh plugin --profile web add dsh-os-kit
 
 # or individually
@@ -98,48 +77,50 @@ dsh plugin --profile web add dsh-trigger
 dsh plugin --profile web add dsh-seek
 dsh plugin --profile web add dsh-stage
 dsh plugin --profile web add dsh-ring
-dsh plugin --profile web add @perrylink/dsh-check
-dsh plugin --profile web add @perrylink/dsh-root
-dsh plugin --profile web add @perrylink/dsh-trace
+dsh plugin --profile web add dsh-canary
+dsh plugin --profile web add dsh-runtime-env
+dsh plugin --profile web add dsh-record
+
+# AI gateway kernel (capability registry + os_* verbs)
+dsh plugin --profile web add dsh-os-kernel
 
 # optional small modules
 dsh plugin --profile web add dsh-help
-dsh plugin --profile web add @perrylink/dsh-context
-dsh plugin --profile web add @perrylink/dsh-cost
-dsh plugin --profile web add @perrylink/dsh-backup
-dsh plugin --profile web add @perrylink/dsh-notify
-dsh plugin --profile web add @perrylink/dsh-os-shell
+dsh plugin --profile web add dsh-scene
+dsh plugin --profile web add dsh-price
+dsh plugin --profile web add dsh-timecapsule
+dsh plugin --profile web add dsh-buzz
+dsh plugin --profile web add dsh-os-shell
 
 # catalog CLI (no network, prints install plans)
-npm i -g @perrylink/dsh-os-cli
+npm i -g dsh-os-cli
 dsh-os list
 dsh-os doctor
+dsh-os approvals list --state ~/.dsh/allow.json
+
+# read-only MCP server prototype
+npm i -g dsh-os-mcp
+dsh-os-mcp --help
+
+# A2A agent-card/task prototype (stdio)
+npm i -g dsh-os-a2a
+dsh-os-a2a --help
 ```
 
-## रिपॉज़िटरी लेआउट
+## रिपॉज़िटरी संरचना
 
 ```
-packages/    one npm package per primitive
-examples/    dependency-free runnable demos
-docs/        design notes and the implementation contract
-scripts/     scaffold, test and publish helpers
+packages/    प्रत्येक प्रिमिटिव के लिए एक npm पैकेज
+examples/    बिना डिपेंडेंसी वाले चलने योग्य डेमो
+docs/        डिज़ाइन नोट्स और इम्प्लीमेंटेशन कॉन्ट्रैक्ट
+scripts/     स्कैफोल्ड, टेस्ट और पब्लिश हेल्पर
 ```
 
 ## स्थिति
 
-बीस पैकेज 0.1.x/0.2.x MVP भेजते हैं: सेवाएँ, एजेंट टूल, टेस्ट और एक bundle
-manifest (जहाँ लागू हो वहाँ लाइब्रेरी/CLI)। 0.2.0 पहले असली अडैप्टर जोड़ता
-है: Check हेडलेस रनर, Snip क्लिपबोर्ड कैप्चर, Trigger agent/fs/webhook स्रोत,
-Seek locator/memento प्रदाता, Stage macOS/Windows विंडो, Trace memento
-अडैप्टर, Ring webhook/ntfy/console चैनल और React शेल।
-`node scripts/test-all.mjs` 21 सूट चलाता है; `npm run verify` पूरा चार-गेट
-रिलीज़ चेक चलाता है।
+तेईस पैकेज 0.1.x–0.4.x MVP प्रदान करते हैं: सेवाएँ, एजेंट टूल, परीक्षण और एक बंडल मैनिफ़ेस्ट (जहाँ लागू हो वहाँ लाइब्रेरी/CLI)। 0.2.0 में वास्तविक एडाप्टर जोड़े गए; 0.3.0 में कर्नेल + अनुमति अनुरोध प्रवाह + Act fs क्रियाएँ + मानव निगरानी जोड़ी गई है: Check हेडलेस रनर, Snip क्लिपबोर्ड कैप्चर, Trigger agent/fs/webhook स्रोत, Seek locator/memento प्रदाता, Stage macOS/Windows विंडो, Trace memento एडाप्टर, Ring webhook/ntfy/console चैनल और React शेल। 0.4.0 में एक-बार/उपयोग-बजट वाले ग्रांट (Allow 0.4), कर्नेल लेगेसी-टूल ब्रिज, MCP लेखन अनुमोदन, सुरक्षित Check रन और चार-मॉड्यूल वाला `dsh-os-kit` 0.4 जोड़ा गया है। `node scripts/test-all.mjs` 21 सुइट चलाता है; `npm run verify` पूर्ण चार-गेट रिलीज़ जाँच चलाता है। क्या इंस्टॉल किया जा सकता है और क्या अभी भी ज्ञात सीमा है, यह जानने के लिए [0.4 रिलीज़ नोट्स](docs/community/release-notes-0.4.md) देखें।
 
-## डेवलपमेंट
-
-![dsh-os असली रन: बिना-इंस्टॉल डेमो 6/6 चरणों में मना → 30 मिनट का Grant → अनुमति → रद्द → मना तय करता है, dsh-check गेट REGRESSION बताता है और 1 के साथ निकलता है, और conformance 20 पैकेज 0 त्रुटियों के साथ पास करता है](docs/assets/dsh-os-demo.gif)
-
-*एनिमेटेड: 2026-11-21 को `node examples/os-kit/demo.mjs`, `bash examples/os-kit/check-demo/run-check-demo.sh` और `node scripts/conformance.mjs` का असली stdout (चुनी हुई पंक्तियाँ; Grant id और `clipboard://` हैंडल हर रन में बदलते हैं)। कुछ भी इंस्टॉल नहीं होता और नेटवर्क इस्तेमाल नहीं होता।*
+## विकास
 
 ```sh
 node scripts/scaffold.mjs
@@ -149,8 +130,7 @@ node scripts/publish.mjs act allow   # requires NPM_TOKEN
 
 ## CI और रिलीज़
 
-CI (`.github/workflows/ci.yml`) npm कैश सक्षम करके Node 22 + 24 मैट्रिक्स पर
-चलता है, और चार गेट क्रम से निष्पादित करता है:
+CI (`.github/workflows/ci.yml`) सक्षम npm कैश के साथ Node 22 + 24 मैट्रिक्स पर चलता है, और क्रम से चार गेट निष्पादित करता है:
 
 ```sh
 node scripts/test-all.mjs
@@ -159,41 +139,23 @@ node scripts/pack-smoke.mjs
 node scripts/check-versions.mjs
 ```
 
-- `pack-smoke` हर `packages/*` के लिए `npm pack --dry-run --json` चलाता है और
-  तब विफल होता है जब tarball में `package.json`, `index.js`, `cordis.patch.yml`,
-  `README.md` या `LICENSE` न हो।
-- `check-versions` अमान्य `version`, ऊपरी सीमा के बिना `engines.dsh` रेंज,
-  npmjs के अलावा `publishConfig.registry`, या ग़ैर-ख़ाली `dependencies` पर
-  विफल होता है।
+- `pack-smoke` प्रत्येक `packages/*` के लिए `npm pack --dry-run --json` चलाता है और यदि टारबॉल में `package.json`, `index.js`, `cordis.patch.yml`, `README.md` या `LICENSE` अनुपस्थित हो तो विफल हो जाता है।
+- `check-versions` अमान्य `version`, ऊपरी सीमा के बिना `engines.dsh` रेंज, npmjs से भिन्न `publishConfig.registry`, या गैर-रिक्त `dependencies` होने पर विफल हो जाता है।
 
-वही क्रम, पैकेज टेस्ट सहित, स्थानीय रूप से `npm run verify` के रूप में चलता है।
+पैकेज परीक्षणों सहित यही क्रम स्थानीय रूप से `npm run verify` के रूप में चलता है।
 
-रिलीज़ **कभी स्वतः प्रकाशित नहीं होते**। `.github/workflows/release.yml`
-केवल `workflow_dispatch` है: यह कॉमा से अलग किया गया `package` इनपुट लेता है
-(डायरेक्टरी नाम जैसे `act,allow` या npm नाम जैसे `dsh-act`), Node 24 पर वही
-गेट चलाता है, फिर केवल चुने हुए पैकेजों का `npm pack` करता है और tarball को
-बिल्ड आर्टिफ़ैक्ट के रूप में अपलोड करता है। प्रकाशन एक मैनुअल मेंटेनर कदम है:
-इसके लिए `NPM_TOKEN` रिपॉज़िटरी सीक्रेट (एक ग्रैन्युलर npm टोकन जिसे `dsh-*`
-और `@perrylink/*` प्रकाशित करने की अनुमति है), एक अनुमोदन-संरक्षित एनवायरनमेंट,
-और समीक्षित tarballs का स्पष्ट `npm publish` चाहिए। वर्कफ़्लो कभी `npm publish`
-नहीं चलाता।
+रिलीज़ **कभी भी स्वचालित रूप से प्रकाशित नहीं होतीं**। `.github/workflows/release.yml` केवल `workflow_dispatch` है: यह कॉमा से अलग किया गया `package` इनपुट लेता है (जैसे `act,allow` जैसे डायरेक्टरी नाम या `dsh-act` जैसे npm नाम), Node 24 पर वही गेट चलाता है, फिर केवल चयनित पैकेजों को `npm pack` करता है और टारबॉल को बिल्ड आर्टिफ़ैक्ट के रूप में अपलोड करता है। प्रकाशन एक मैनुअल मेंटेनर चरण है: इसके लिए `NPM_TOKEN` रिपॉज़िटरी सीक्रेट (`dsh-*` प्रकाशित करने की अनुमति वाला ग्रैन्युलर npm टोकन), अनुमोदन-संरक्षित वातावरण और समीक्षित टारबॉल का स्पष्ट `npm publish` आवश्यक है। यह वर्कफ़्लो कभी `npm publish` नहीं चलाता।
 
-## समुदाय, RFC और फ़ीडबैक
+## समुदाय / सत्यापन
 
-- **लॉन्च और सहायता नोट्स:** [docs/community/launch.md](docs/community/launch.md)
-  — आज क्या काम करता है, क्या अभी 0.3.0 है, और आधिकारिक पोस्ट / डायरेक्टरी
-  सबमिशन के ड्राफ़्ट।
-- **अपस्ट्रीम RFC (सुझाव, अनिवार्यताएँ नहीं):**
-  [`ctx.actions`](docs/rfcs/ctx-actions.md),
-  [`ctx.grant`](docs/rfcs/ctx-grant.md),
-  [`ctx.triggers`](docs/rfcs/ctx-triggers.md)।
-- **टेलीमेट्री:** [docs/telemetry.md](docs/telemetry.md) — डिफ़ॉल्ट रूप से बंद;
-  0.1.x में कोई टेलीमेट्री या नेटवर्क कोड नहीं भेजा जाता।
-- **योगदान:** [CONTRIBUTING.md](CONTRIBUTING.md),
-  [issue टेम्पलेट](.github/ISSUE_TEMPLATE/) और
-  [pull request टेम्पलेट](.github/PULL_REQUEST_TEMPLATE.md)।
-- **DeepSeek से कोई संबद्धता नहीं।** DeepSeek और DeepSeek Harness अपने-अपने
-  स्वामियों के ट्रेडमार्क हैं।
+- **सबमिशन पैकेज (तैयार, भेजा नहीं गया):** [awesome-dsh-plugin PR](docs/community/awesome-pr.md) — ठीक एक प्रविष्टि (`dsh-allow`); [dsh-market तैयारी](docs/community/dsh-market.md) — awesome मर्ज की प्रतीक्षा में। [launch.md](docs/community/launch.md) को ऐतिहासिक नोट्स के रूप में रखा गया है।
+- **0.4 रिलीज़ नोट्स:** [中文 / English](docs/community/release-notes-0.4.md)।
+- **सत्यापन:** [STATUS](docs/validation/STATUS.md) — 2026-11-21 तक **0/10 डिज़ाइन पार्टनर कॉल, 0/3 सक्रिय बाहरी इंस्टॉल, 0/1 Check POC**; मेंटेनर स्मोक अलग से [SMOKE.md](docs/validation/SMOKE.md) में है। कोई मनगढ़ंत डेटा नहीं।
+- **आधिकारिक Discussions शोकेस:** **पोस्ट नहीं किया गया** — उपयोगकर्ता द्वारा रोकी गई क्रिया। एकमात्र सक्रिय मार्ग awesome → dsh-market है।
+- **अपस्ट्रीम RFCs (सुझाव, आवश्यकताएँ नहीं):** [`ctx.actions`](docs/rfcs/ctx-actions.md), [`ctx.grant`](docs/rfcs/ctx-grant.md), [`ctx.triggers`](docs/rfcs/ctx-triggers.md)।
+- **टेलीमेट्री:** [docs/telemetry.md](docs/telemetry.md) — डिफ़ॉल्ट रूप से बंद; डिफ़ॉल्ट रनटाइम कोई टेलीमेट्री या नेटवर्क कोड नहीं भेजता।
+- **योगदान:** [CONTRIBUTING.md](CONTRIBUTING.md), [इश्यू टेम्पलेट](.github/ISSUE_TEMPLATE/) और [पुल रिक्वेस्ट टेम्पलेट](.github/PULL_REQUEST_TEMPLATE.md)।
+- **DeepSeek से कोई संबद्धता नहीं।** DeepSeek और DeepSeek Harness अपने-अपने स्वामियों के ट्रेडमार्क हैं।
 
 ## लाइसेंस
 
