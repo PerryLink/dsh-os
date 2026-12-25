@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve as resolvePath } from 'node:path'
 import { apply, GLOBAL, makeTools, NestService } from '../index.js'
 
 /** Fake Cordis context from docs/implementation-contract.md. */
@@ -47,7 +47,7 @@ test('set and get normalize a profile and return defensive copies', () => {
     lifecycle: { ttlDays: 30 },
     owners: ['team:acme'],
   })
-  assert.equal(stored.path, '/work/acme')
+  assert.equal(stored.path, resolvePath('/work/acme'))
   assert.equal(stored.version, 1)
   assert.deepEqual(stored.contextFiles, ['AGENTS.md'])
   assert.deepEqual(service.get('/work/acme'), stored)
@@ -93,7 +93,7 @@ test('resolve inherits global first, then overrides and merges the workspace', (
 
   const resolved = service.resolve('/work/a')
   assert.deepEqual(resolved.sources, { global: true, workspace: true })
-  assert.equal(resolved.profile.path, '/work/a')
+  assert.equal(resolved.profile.path, resolvePath('/work/a'))
   assert.equal(resolved.profile.title, 'A')
   assert.equal(resolved.profile.permissionPreset, 'read-only')
   assert.equal(resolved.profile.envProfile, 'root:base')
@@ -106,7 +106,7 @@ test('resolve inherits global first, then overrides and merges the workspace', (
   const inherited = service.resolve('/work/other')
   assert.deepEqual(inherited.sources, { global: true, workspace: false })
   assert.equal(inherited.profile.title, 'Global')
-  assert.equal(inherited.profile.path, '/work/other')
+  assert.equal(inherited.profile.path, resolvePath('/work/other'))
 
   assert.throws(
     () => new NestService().resolve('/work/none'),

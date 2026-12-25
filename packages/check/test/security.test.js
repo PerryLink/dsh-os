@@ -33,6 +33,12 @@ function spawner(behavior = {}) {
   }
   return { spawn, calls }
 }
+
+function envValue(environment, name) {
+  const key = Object.keys(environment).find(candidate => candidate.toUpperCase() === name)
+  return key === undefined ? undefined : environment[key]
+}
+
 const succeed = child => { child.stdout.emit('data', NDJSON); child.emit('close', 0, null) }
 test('check_run without a Grant returns E_DENIED and an allow_request hint', async () => {
   let runs = 0
@@ -110,9 +116,11 @@ test('child env is allowlisted and allowedDshBins pins the executable', async ()
     for (const key of ['OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'AWS_SECRET_ACCESS_KEY', 'NODE_OPTIONS', 'HOST_ONLY_SECRET']) {
       assert.equal(env[key], undefined, `${key} must not be inherited`)
     }
-    assert.deepEqual([env.NODE_ENV, env.DSH_HOME, env.PATH, env.CHECK_TOKEN, env.TASK_ONLY],
-      ['test', '/tmp/dsh-home', process.env.PATH, 'explicit', 'yes'])
-    if (process.env.HOME !== undefined) assert.equal(env.HOME, process.env.HOME)
+    assert.deepEqual([env.NODE_ENV, env.DSH_HOME, envValue(env, 'PATH'), env.CHECK_TOKEN, env.TASK_ONLY],
+      ['test', '/tmp/dsh-home', envValue(process.env, 'PATH'), 'explicit', 'yes'])
+    if (envValue(process.env, 'HOME') !== undefined) {
+      assert.equal(envValue(env, 'HOME'), envValue(process.env, 'HOME'))
+    }
   } finally {
     for (const [key, value] of Object.entries(previous)) {
       if (value === undefined) delete process.env[key]

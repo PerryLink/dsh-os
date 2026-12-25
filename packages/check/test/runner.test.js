@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
+import { resolve as resolvePath } from 'node:path'
 import { CheckRunner } from '../lib/runner.js'
 
 const ndjson = (...events) => `${events.map(event => JSON.stringify(event)).join('\n')}\n`
@@ -66,7 +67,7 @@ test('spawns headless --json and maps result, trajectory, cost, approvals and ra
   const call = fake.calls[0]
   assert.equal(call.command, 'node')
   assert.deepEqual(call.args, ['/opt/dsh/bin.js', '--profile', 'headless', '--json', 'Reply with exactly: pong'])
-  assert.equal(call.options.cwd, '/repo')
+  assert.equal(call.options.cwd, resolvePath('/repo'))
   assert.equal(call.options.env.CHECK_TOKEN, 'set-by-host')
   assert.deepEqual(call.options.stdio, ['ignore', 'pipe', 'pipe'])
 })
@@ -78,7 +79,7 @@ test('honors a custom profile and task cwd/env', async () => {
 
   assert.equal(record.ok, true)
   assert.deepEqual(fake.calls[0].args.slice(0, 4), ['/dsh.js', '--profile', 'ci', '--json'])
-  assert.equal(fake.calls[0].options.cwd, '/repo/worktree')
+  assert.equal(fake.calls[0].options.cwd, resolvePath('/repo/worktree'))
   assert.equal(fake.calls[0].options.env.BASE, '1')
   assert.equal(fake.calls[0].options.env.TASK, '2')
 })
@@ -179,7 +180,7 @@ test('dshBin defaults to DSH_BIN, then node_modules/.bin/dsh', () => {
     process.env.DSH_BIN = '/custom/dsh.js'
     assert.equal(new CheckRunner().dshBin, '/custom/dsh.js')
     delete process.env.DSH_BIN
-    assert.equal(new CheckRunner({ cwd: '/repo/pkg' }).dshBin, '/repo/pkg/node_modules/.bin/dsh')
+    assert.equal(new CheckRunner({ cwd: '/repo/pkg' }).dshBin, resolvePath('/repo/pkg/node_modules/.bin/dsh'))
   } finally {
     if (previous === undefined) delete process.env.DSH_BIN
     else process.env.DSH_BIN = previous

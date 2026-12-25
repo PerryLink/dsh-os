@@ -68,7 +68,7 @@ test('manifest stays dependency-only and points at the patch', () => {
   }
   for (const [name, range] of Object.entries(manifest.dependencies)) assert.equal(range, ranges[name])
 
-  assert.equal(manifest.engines.dsh, '>=0.2.1-rc.2 <0.3.0-0')
+  assert.equal(manifest.engines.dsh, '>=0.2.1-rc.2 <0.5.0-0')
   assert.deepEqual(manifest.dsh.bundle, { patch: './cordis.patch.yml' })
   assert.deepEqual(manifest.dsh.os, {
     service: null,

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { resolve as resolvePath } from 'node:path'
 import { apply, parseRef, registerDefaultProviders } from '../index.js'
 import { createLocatorProvider } from '../lib/providers/locator.js'
 import { createMementoProvider } from '../lib/providers/memento.js'
@@ -350,7 +351,7 @@ test('locator resolve rebuilds a native file ref and maps the locator status', a
   const native = new URL(calls[0].args.ref)
   assert.equal(native.protocol, 'ref:')
   assert.equal(native.host, 'file')
-  assert.equal(native.searchParams.get('path'), '/work/src/a b.ts')
+  assert.equal(native.searchParams.get('path'), resolvePath('/work', 'src/a b.ts'))
   assert.equal(calls[0].exec.agent.session.id, 's1')
 })
 

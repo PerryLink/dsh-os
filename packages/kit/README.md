@@ -73,7 +73,7 @@ module keeps its own release cadence.
 
 ## Requirements
 
-Node.js 22.19+ or 24.9+, and DSH `>=0.2.1-rc.2 <0.3.0-0`. The six modules must
+Node.js 22.19+ or 24.9+, and DSH `>=0.2.1-rc.2 <0.5.0-0`. The six modules must
 be resolvable; installing the kit handles that through its dependencies.
 
 ## License
