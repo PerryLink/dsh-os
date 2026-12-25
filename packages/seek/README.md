@@ -1,5 +1,7 @@
 # Seek · `dsh-seek`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Cross-source evidence search for DeepSeek Harness: one query, many providers,
 > verifiable `dsh://` refs, ref resolution, and partial results when a provider
 > fails.

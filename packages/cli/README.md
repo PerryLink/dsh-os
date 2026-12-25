@@ -1,5 +1,7 @@
 # dsh-os-cli
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 `dsh-os` is a **zero-dependency** CLI for the [dsh-os](../../README.md) module
 family. It is a local catalog, a read-only health check, and a safe command
 printer for `dsh plugin`.

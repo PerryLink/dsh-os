@@ -1,5 +1,7 @@
 # Kit · `dsh-os-kit`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > One install for the six core dsh-os modules: Act, Allow, Snip, Check, Kernel and Shell.
 
 **Status: 0.5.0 experimental — dependency-only meta bundle, no business code.**

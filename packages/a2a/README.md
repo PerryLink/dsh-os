@@ -1,5 +1,7 @@
 # dsh-os-a2a
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 An **A2A prototype** for [dsh-os](../../README.md): one Agent Card, 12 skills,
 in-memory tasks and a local approval loop. It is a protocol sketch, not a
 production agent gateway.

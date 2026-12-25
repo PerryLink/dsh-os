@@ -1,5 +1,7 @@
 # Trace · `dsh-record`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Auditable long-term memory governance for DeepSeek Harness: provenance, expiry,
 > conflict, forget, and a read-only `dsh-memento` bridge.
 

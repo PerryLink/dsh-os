@@ -1,5 +1,7 @@
 # Notify · `dsh-buzz`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > **Route a notification, then prove what happened.** A channel registry and a
 > local delivery ledger for DeepSeek Harness — the wiring, not the channels.
 

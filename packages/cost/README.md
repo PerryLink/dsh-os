@@ -1,5 +1,7 @@
 # Cost · `dsh-price`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > An optional cost **adapter** for DeepSeek Harness: meter passthrough plus a
 > local USD budget ledger and a pre-flight gate.
 

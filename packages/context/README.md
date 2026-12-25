@@ -1,5 +1,7 @@
 # Context · `dsh-scene`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > A read-only context provider protocol for DeepSeek Harness: each provider
 > supplies any subset of `app`, `window`, `selection`, `clipboard` and `files`,
 > and `snapshot()` merges them by provider name with per-provider isolation.

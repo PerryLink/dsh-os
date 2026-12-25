@@ -1,5 +1,7 @@
 # Root · `dsh-runtime-env`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Named, explainable environment profiles for DeepSeek Harness.
 
 **Status: 0.1.2 MVP：环境账本/解释器；注入在 0.2.0。**

@@ -1,5 +1,7 @@
 # Stage · `dsh-stage`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > **Topology before action.** Read displays, windows and spaces, describe layouts
 > as display-relative zones, and apply them as recorded, undoable intent.
 

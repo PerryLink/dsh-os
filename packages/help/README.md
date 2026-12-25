@@ -1,5 +1,7 @@
 # Help · `dsh-help`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Read-only install doctor and first-run wizard for the dsh-os module family.
 
 **Status: 0.1.0 MVP.** Host seam `ctx.help` plus three agent tools. Help reads

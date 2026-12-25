@@ -1,5 +1,7 @@
 # dsh-os-kernel
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 **A thin capability kernel for dsh-os.** It is a routing and protocol layer,
 not an OS implementation: it stores no clipboard, opens no window, runs no
 check and writes no file. Modules keep their own services, storage and tests;

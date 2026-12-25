@@ -1,5 +1,7 @@
 # Allow · `dsh-allow`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Revocable capability grants and an audit-ready permission center for DeepSeek Harness.
 
 **Status: 0.4.0.** Host seam `ctx.allow` + model tools for request/wait/list/check,

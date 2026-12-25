@@ -1,5 +1,7 @@
 # Trigger · `dsh-trigger`
 
+> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+
 > Event-to-action trigger fabric for DeepSeek Harness: **when X happens and Y
 > holds, run Z and keep a receipt.** This is an event-trigger fabric, not a
 > `dsh-hooks`-style lifecycle hook.
