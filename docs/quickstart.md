@@ -233,6 +233,8 @@ dependencies:
 
 ```sh
 dsh --profile quickstart --dump-config | grep -E '^# == dsh-'
+# Windows PowerShell
+dsh --profile quickstart --dump-config | Select-String '^# == dsh-'
 ```
 
 预期（顺序可能因 pnpm 解析而不同）：
@@ -255,6 +257,8 @@ dsh --profile quickstart --dump-config | grep -E '^# == dsh-'
 ```sh
 dsh plugin --profile quickstart add MISSING_PACKAGE
 dsh --profile quickstart --dump-config | grep '^# =='
+# Windows PowerShell
+dsh --profile quickstart --dump-config | Select-String '^# =='
 ```
 
 ## 6. 接下来

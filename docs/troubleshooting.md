@@ -267,6 +267,8 @@ dependencies:
 
 ```sh
 dsh --profile web --dump-config | grep '^# == dsh-record'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String '^# == dsh-record'
 # == dsh-record
 ```
 
@@ -353,6 +355,8 @@ dependencies:
 
 ```sh
 dsh --profile web --dump-config | grep '^# =='
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String '^# =='
 ```
 
 `dsh plugin remove` 会同时更新 profile 的 `package.json` 和
@@ -407,6 +411,8 @@ pnpm --version
 npm config get registry
 pnpm config get registry
 dsh --profile web --dump-config | grep '^# =='
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String '^# =='
 ```
 
 （最后一行把 `web` 换成你实际的 profile 名。）
