@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 一套面向 **DeepSeek Harness 的 OS 级原语**：11 个核心模块（Act、Allow、Snip、Check、Nest、Trigger、Seek、Trace、Stage、Ring、Root）、5 个可选模块（Help、Context、Cost、Backup、Notify），外加一层薄契约、一个可选 UI 外壳、一个目录 CLI 与一个只含依赖的 kit。
 

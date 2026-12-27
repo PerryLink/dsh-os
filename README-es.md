@@ -1,6 +1,6 @@
 # dsh-os
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 Una familia de **primitivas de nivel de SO para DeepSeek Harness**: 11 módulos centrales (Act, Allow, Snip, Check, Nest, Trigger, Seek, Trace, Stage, Ring, Root), 5 módulos opcionales (Help, Context, Cost, Backup, Notify), además de un contrato delgado, un shell de UI opcional, una CLI de catálogo y un kit de solo dependencias.
 

@@ -1,6 +1,6 @@
 # dsh-os
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 **DeepSeek Harness के लिए OS-स्तरीय प्रिमिटिव** का एक परिवार: 11 कोर मॉड्यूल (Act, Allow, Snip, Check, Nest, Trigger, Seek, Trace, Stage, Ring, Root), 5 वैकल्पिक मॉड्यूल (Help, Context, Cost, Backup, Notify), साथ में एक पतला कॉन्ट्रैक्ट, एक वैकल्पिक UI शेल, एक कैटलॉग CLI और केवल-डिपेंडेंसी वाला kit।
 
