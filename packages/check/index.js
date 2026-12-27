@@ -408,9 +408,13 @@ function runTool(check) {
       }
       const subject = exec?.agent?.session?.id ?? exec?.agent?.id ?? exec?.subject
       if ((await check.authorize(subject)) === null) return check.denied(subject)
+      const fiberSignal = check.ctx?.fiber?.signal
+      const signal = fiberSignal && exec?.signal
+        ? AbortSignal.any([fiberSignal, exec.signal])
+        : (exec?.signal ?? fiberSignal)
       return check.run(
         { id: args.id ?? 'task', prompt: args.prompt },
-        { timeoutMs: args.timeoutMs, signal: exec?.signal },
+        { timeoutMs: args.timeoutMs, signal },
       )
     },
   }
@@ -441,10 +445,19 @@ export function apply(ctx, config = {}) {
   })
   ctx.provide('check', check)
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    ctx.tools.register(compareTool(check))
-    if (check.runner || (typeof check.dshBin === 'string' && check.dshBin.trim() !== '')) {
-      ctx.tools.register(runTool(check))
+    const registerTools = () => {
+      const disposers = [ctx.tools.register(compareTool(check))]
+      if (check.runner || (typeof check.dshBin === 'string' && check.dshBin.trim() !== '')) {
+        disposers.push(ctx.tools.register(runTool(check)))
+      }
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
     }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/check: tools')
+    else registerTools()
   }
   return check
 }

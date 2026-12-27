@@ -323,9 +323,26 @@ export function apply(ctx, config = {}) {
   ctx.provide('trace', service)
   const memento = createMementoBridge(ctx, service)
   service.memento = memento
-  if (ctx.tools && typeof ctx.tools.register === 'function') {
-    const verifier = createRefVerifier(ctx, config)
-    for (const tool of createTools(service, memento, verifier)) ctx.tools.register(tool)
+  const registerTools = () => {
+    const disposers = []
+    if (ctx.tools && typeof ctx.tools.register === 'function') {
+      const verifier = createRefVerifier(ctx, config)
+      for (const tool of createTools(service, memento, verifier)) {
+        const dispose = ctx.tools.register(tool)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
+    }
+    return disposers
+  }
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => {
+      const disposers = registerTools()
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i--) disposers[i]?.()
+      }
+    }, 'dsh-os/trace: tools')
+  } else {
+    registerTools()
   }
   return service
 }

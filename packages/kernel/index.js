@@ -81,10 +81,34 @@ export function apply(ctx, config = {}) {
     gatewayOnly: config.gatewayOnly === true,
     taint: config.taint,
   })
-  if (ctx.tools && typeof ctx.tools.register === 'function') for (const tool of tools) ctx.tools.register(tool)
+  const registerTools = () => {
+    const disposers = []
+    if (ctx.tools && typeof ctx.tools.register === 'function') {
+      for (const tool of tools) {
+        const dispose = ctx.tools.register(tool)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
+    }
+    return disposers
+  }
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => {
+      const disposers = registerTools()
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i--) disposers[i]?.()
+      }
+    }, 'dsh-os/kernel: tools')
+  } else {
+    registerTools()
+  }
   if (config.gatewayOnly === true) {
     const restriction = restrictToGateway(ctx)
-    if (typeof restriction === 'function') registry.gatewayRestriction = restriction
+    if (typeof restriction === 'function') {
+      registry.gatewayRestriction = restriction
+      ctx.effect?.(() => () => {
+        restriction()
+      }, 'dsh-os/kernel: gateway restriction')
+    }
   }
   return registry
 }

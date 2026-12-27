@@ -444,7 +444,16 @@ export function apply(ctx, config = {}) {
   const stage = new StageService(config)
   ctx.provide('stage', stage)
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const item of createTools(stage)) ctx.tools.register(item)
+    const registerTools = () => {
+      const disposers = createTools(stage).map(item => ctx.tools.register(item))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/stage: tools')
+    else registerTools()
   }
   return stage
 }

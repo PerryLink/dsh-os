@@ -340,7 +340,20 @@ export function apply(ctx, config = {}) {
   const fs = filesystem(config ?? {})
   for (const descriptor of builtins(service, fs)) service.register(descriptor)
   ctx.provide('act', service)
-  ctx.tools.register(listTool(service))
-  ctx.tools.register(invokeTool(service))
+  if (ctx.tools && typeof ctx.tools.register === 'function') {
+    const registerTools = () => {
+      const disposers = [
+        ctx.tools.register(listTool(service)),
+        ctx.tools.register(invokeTool(service)),
+      ]
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/act: tools')
+    else registerTools()
+  }
   return service
 }

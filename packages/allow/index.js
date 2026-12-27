@@ -397,10 +397,25 @@ export class AllowService {
 export function apply(ctx, config = {}) {
   const service = new AllowService(ctx, config)
   ctx.provide('allow', service)
-  if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const tool of createTools(service, { exposeAdminTools: config.exposeAdminTools === true })) {
-      ctx.tools.register(tool)
+  const registerTools = () => {
+    const disposers = []
+    if (ctx.tools && typeof ctx.tools.register === 'function') {
+      for (const tool of createTools(service, { exposeAdminTools: config.exposeAdminTools === true })) {
+        const dispose = ctx.tools.register(tool)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
     }
+    return disposers
+  }
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => {
+      const disposers = registerTools()
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i--) disposers[i]?.()
+      }
+    }, 'dsh-os/allow: tools')
+  } else {
+    registerTools()
   }
   return service
 }

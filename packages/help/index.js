@@ -281,7 +281,16 @@ export function apply(ctx, config = {}) {
   const service = new HelpService(ctx, config)
   ctx.provide('help', service)
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const definition of createTools(service)) ctx.tools.register(definition)
+    const registerTools = () => {
+      const disposers = createTools(service).map(definition => ctx.tools.register(definition))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/help: tools')
+    else registerTools()
   }
   return service
 }

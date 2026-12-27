@@ -162,6 +162,16 @@ async function askProvider(provider, text, { limit, timeoutMs, signal, cwd, agen
 export class SeekService {
   #providers = new Map()
   #unavailable = new Map()
+  #fiberSignal
+
+  constructor({ fiberSignal } = {}) {
+    this.#fiberSignal = fiberSignal instanceof AbortSignal ? fiberSignal : undefined
+  }
+
+  #effectiveSignal(callerSignal) {
+    if (this.#fiberSignal && callerSignal) return AbortSignal.any([this.#fiberSignal, callerSignal])
+    return callerSignal ?? this.#fiberSignal
+  }
 
   /**
    * Register `{ name, search(query, opts) }`. Returns a disposer.
@@ -268,7 +278,7 @@ export class SeekService {
     const probe = options.probe === true ? 1 : 0
     const fetchLimit = Math.min(offset + limit + probe, MAX_FETCH_LIMIT)
     const timeoutMs = timeoutOf(options.timeoutMs)
-    const signal = signalOf(options.signal)
+    const signal = this.#effectiveSignal(signalOf(options.signal))
     if (signal !== undefined && signal.aborted) throw abortedError()
     const caller = {
       cwd: typeof options.cwd === 'string' && options.cwd !== '' ? options.cwd : undefined,
@@ -355,7 +365,7 @@ export class SeekService {
       throw fail('E_INVALID_ARGUMENT', 'seek: resolve options must be an object')
     }
     const timeoutMs = timeoutOf(options.timeoutMs)
-    const signal = signalOf(options.signal)
+    const signal = this.#effectiveSignal(signalOf(options.signal))
     if (signal !== undefined && signal.aborted) throw abortedError()
 
     const unsupported = {
@@ -416,10 +426,21 @@ export class SeekService {
  * @param {object} [_config] - Reserved; no Seek config in 0.5.0.
  */
 export function apply(ctx, _config = {}) {
-  const service = new SeekService()
+  const service = new SeekService({ fiberSignal: ctx.fiber?.signal })
   ctx.provide('evidence', service)
   registerDefaultProviders(ctx, service)
-  for (const definition of createTools(ctx, service)) ctx.tools.register(definition)
+  if (ctx.tools && typeof ctx.tools.register === 'function') {
+    const registerTools = () => {
+      const disposers = createTools(ctx, service).map(definition => ctx.tools.register(definition))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/seek: tools')
+    else registerTools()
+  }
   return service
 }
 

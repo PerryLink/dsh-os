@@ -392,7 +392,16 @@ export function apply(ctx, config = {}) {
   const service = new NestService(config)
   ctx.provide('nest', service)
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const definition of makeTools(service)) ctx.tools.register(definition)
+    const registerTools = () => {
+      const disposers = makeTools(service).map(definition => ctx.tools.register(definition))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/nest: tools')
+    else registerTools()
   }
   return service
 }

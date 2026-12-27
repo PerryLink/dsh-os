@@ -355,7 +355,16 @@ export function apply(ctx, config = {}) {
   const service = new OsShellService({ ...config, getService })
   ctx.provide('osShell', service)
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const tool of createTools(service)) ctx.tools.register(tool)
+    const registerTools = () => {
+      const disposers = createTools(service).map(tool => ctx.tools.register(tool))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os-shell: tools')
+    else registerTools()
   }
   // Do not read `ctx.webServer` directly: it is not in `inject` (the shell is
   // optional), and Cordis throws on an uninjected read. Resolve it via get().
@@ -368,7 +377,7 @@ export function apply(ctx, config = {}) {
     else register()
   } else if (typeof ctx.inject === 'function') {
     // Headless profiles never resolve this child; late Web servers still get routes.
-    ctx.inject({ webServer: null }, child => child.effect(() => registerBridge(child.webServer, service)))
+    ctx.inject({ webServer: null }, child => child.effect(() => registerBridge(child.webServer, service), 'dsh-os-shell: routes'))
   }
   return service
 }

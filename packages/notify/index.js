@@ -217,8 +217,25 @@ export function createTools(service) {
 export function apply(ctx, config = {}) {
   const service = new NotifyService(ctx, config)
   ctx.provide('notify', service)
-  if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const tool of createTools(service)) ctx.tools.register(tool)
+  const registerTools = () => {
+    const disposers = []
+    if (ctx.tools && typeof ctx.tools.register === 'function') {
+      for (const tool of createTools(service)) {
+        const dispose = ctx.tools.register(tool)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
+    }
+    return disposers
+  }
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => {
+      const disposers = registerTools()
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i--) disposers[i]?.()
+      }
+    }, 'dsh-os/notify: tools')
+  } else {
+    registerTools()
   }
   return service
 }

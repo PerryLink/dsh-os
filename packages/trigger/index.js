@@ -444,7 +444,31 @@ export function makeTools(service) {
 export function apply(ctx, config = {}) {
   const service = new TriggerService({ ...config, ctx })
   ctx.provide('triggers', service)
-  if (ctx.tools?.register) for (const definition of makeTools(service)) ctx.tools.register(definition)
-  ctx.effect?.(() => () => service.dispose())
+  const registerTools = () => {
+    const disposers = []
+    if (ctx.tools?.register) {
+      for (const definition of makeTools(service)) {
+        const dispose = ctx.tools.register(definition)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
+    }
+    return disposers
+  }
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => {
+      const disposers = registerTools()
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i--) disposers[i]?.()
+        service.dispose()
+      }
+    }, 'dsh-os/trigger: service and tools')
+  } else {
+    registerTools()
+  }
+  const fiberSignal = ctx.fiber?.signal
+  if (fiberSignal) {
+    if (fiberSignal.aborted) service.dispose()
+    else fiberSignal.addEventListener('abort', () => service.dispose(), { once: true })
+  }
   return service
 }

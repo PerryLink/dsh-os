@@ -223,8 +223,31 @@ export function makeTools(service) {
 export function apply(ctx, config = {}) {
   const service = new SnipService(config)
   ctx.provide('snip', service)
+  const stopWatch = () => {
+    try { service.stopWatch() } catch { /* ignore cleanup errors */ }
+  }
+  const fiberSignal = ctx.fiber?.signal
+  if (fiberSignal) {
+    if (fiberSignal.aborted) stopWatch()
+    else fiberSignal.addEventListener('abort', stopWatch, { once: true })
+  }
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => () => {
+      if (fiberSignal) fiberSignal.removeEventListener('abort', stopWatch)
+      stopWatch()
+    }, 'dsh-os/snip: clipboard watch')
+  }
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const definition of makeTools(service)) ctx.tools.register(definition)
+    const registerTools = () => {
+      const disposers = makeTools(service).map(definition => ctx.tools.register(definition))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/snip: tools')
+    else registerTools()
   }
   return service
 }

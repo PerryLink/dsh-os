@@ -292,7 +292,16 @@ export function apply(ctx, config = {}) {
   const service = new CostService(ctx, config)
   ctx.provide('cost', service)
   if (ctx.tools && typeof ctx.tools.register === 'function') {
-    for (const tool of createTools(service)) ctx.tools.register(tool)
+    const registerTools = () => {
+      const disposers = createTools(service).map(tool => ctx.tools.register(tool))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-os/cost: tools')
+    else registerTools()
   }
   return service
 }

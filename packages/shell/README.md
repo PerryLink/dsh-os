@@ -171,3 +171,7 @@ bundle contract (`node --check` plus slot registration and tab/API markers).
 
 MIT. Not affiliated with DeepSeek; DeepSeek and DeepSeek Harness are
 trademarks of their respective owners.
+
+## DSH 兼容性
+
+- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.2.1-rc.2 <0.5.0-0`）。
