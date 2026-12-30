@@ -1,6 +1,6 @@
 {
   "name": "dsh-nest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Versioned workspace profiles for DeepSeek Harness: context, permissions, environment and defaults.",
   "type": "module",
   "main": "index.js",

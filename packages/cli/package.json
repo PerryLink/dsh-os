@@ -1,6 +1,6 @@
 {
   "name": "dsh-os-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Offline catalog, doctor and install-command helper for the dsh-os module family.",
   "type": "module",
   "bin": {

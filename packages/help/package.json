@@ -1,6 +1,6 @@
 {
   "name": "dsh-help",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only install doctor and first-run wizard for the dsh-os module family.",
   "type": "module",
   "main": "index.js",

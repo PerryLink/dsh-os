@@ -1,6 +1,6 @@
 {
   "name": "dsh-os-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stdio MCP server for the dsh-os capability catalog: zero dependencies, read-only by default, approval-token write path, no DSH connection.",
   "type": "module",
   "bin": {

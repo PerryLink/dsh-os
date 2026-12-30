@@ -1,6 +1,6 @@
 {
   "name": "dsh-seek",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Cross-source evidence search for DeepSeek Harness with verifiable refs, resolvable/tainted markers, resolve routing and real locator/memento/trace providers.",
   "type": "module",
   "main": "index.js",
