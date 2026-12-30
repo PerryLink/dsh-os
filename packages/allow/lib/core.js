@@ -348,8 +348,8 @@ const SCOPE_SCHEMA = {
   ],
 }
 
-function defineTool(name, description, properties, required, execute) {
-  return { name, description, parameters: { type: 'object', additionalProperties: false, properties, required }, output: OUTPUT, execute }
+function defineTool(name, description, properties, required, execute, isConcurrencySafe) {
+  return { name, description, parameters: { type: 'object', additionalProperties: false, properties, required }, output: OUTPUT, ...(isConcurrencySafe ? { isConcurrencySafe } : {}), execute }
 }
 
 /** Host seam `ctx.allow`: issue, check, revoke, list and audit grants. */
@@ -403,7 +403,8 @@ export function createTools(service, options = {}) {
         subject: { type: 'string', description: 'Optional owner guard; another subject is reported as not found.' },
       },
       ['requestId'],
-      async args => service.wait(args.requestId, { timeoutMs: args.timeoutMs, subject: args.subject })),
+      async args => service.wait(args.requestId, { timeoutMs: args.timeoutMs, subject: args.subject }),
+      () => true),
     defineTool('allow_requests',
       'List only the given subject\'s pending requests; there is no fleet-wide listing.',
       { subject: { type: 'string', description: 'Exact subject whose pending requests are returned.' } },
@@ -413,7 +414,8 @@ export function createTools(service, options = {}) {
           subject: text(args.subject, 'subject', 'E_SUBJECT', MAX_SUBJECT_LENGTH),
           status: 'pending',
         }),
-      })),
+      }),
+      () => true),
     defineTool('allow_revoke',
       'Revoke one of the subject\'s grants by id; the subject must own the grant.',
       {
@@ -435,7 +437,8 @@ export function createTools(service, options = {}) {
       ['subject'],
       async args => ({
         grants: service.list({ ...args, subject: text(args.subject, 'subject', 'E_SUBJECT', MAX_SUBJECT_LENGTH) }),
-      })),
+      }),
+      () => true),
     defineTool('allow_approve',
       'Human-only: approve a pending request and create its Grant in the same transaction. Scope may only narrow the request; maxUses defaults to 1 and may not exceed the request.',
       {

@@ -338,8 +338,8 @@ const TOOL_OUTPUT = {
 }
 const objectSchema = (properties, required = []) =>
   ({ type: 'object', additionalProperties: false, properties, ...(required.length > 0 ? { required } : {}) })
-const tool = (toolName, description, parameters, execute) =>
-  ({ name: toolName, description, parameters, output: TOOL_OUTPUT, async execute(args) { return execute(args ?? {}) } })
+const tool = (toolName, description, parameters, execute, isConcurrencySafe) =>
+  ({ name: toolName, description, deferLoading: true, parameters, output: TOOL_OUTPUT, ...(isConcurrencySafe ? { isConcurrencySafe } : {}), async execute(args) { return execute(args ?? {}) } })
 
 /** Plain-object ToolDefinitions; no @deepseek-ai/dsh-tools dependency. */
 export function makeTools(service) {
@@ -355,14 +355,16 @@ export function makeTools(service) {
     tool('backup_diff',
       'Compare two snapshot manifests by relative path: added, removed and changed files. Read-only.',
       objectSchema({ idA: { type: 'string' }, idB: { type: 'string' } }, ['idA', 'idB']),
-      args => service.diff(args.idA, args.idB)),
+      args => service.diff(args.idA, args.idB),
+      () => true),
     tool('backup_plan_restore',
       'List the paths a restore into an allowed target would add, overwrite or delete. Does not create, write or delete anything.',
       objectSchema({
         id: { type: 'string' },
         target: { type: 'string', description: 'Absolute target directory inside allowedRoots; no ".." segments.' },
       }, ['id', 'target']),
-      args => service.planRestore(args.id, { target: args.target })),
+      args => service.planRestore(args.id, { target: args.target }),
+      () => true),
   ]
 }
 

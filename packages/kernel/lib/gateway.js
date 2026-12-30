@@ -629,11 +629,12 @@ export function createGateway(registry, options = {}) {
     }
   }
 
-  const defineTool = (name, description, properties, required, run) => ({
+  const defineTool = (name, description, properties, required, run, isConcurrencySafe) => ({
     name,
     description,
     parameters: { type: 'object', additionalProperties: false, properties, required },
     output: OUTPUT,
+    ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
     execute: run,
   })
 
@@ -642,14 +643,14 @@ export function createGateway(registry, options = {}) {
       intent: { type: 'string', description: 'What the user wants to do, in natural language.' },
       riskMax: { type: 'string', enum: [...RISKS], description: 'Only return capabilities at or below this risk.' },
       limit: { type: 'integer', minimum: 1, maximum: 10, description: 'Maximum cards (default 5).' },
-    }, ['intent'], find),
+    }, ['intent'], find, () => true),
     defineTool('os_do', 'Execute a resolved capability. Returns an OsResult; write/execute capabilities need a grant. After os_observe reports the request approved, retry with the same id and args and the cached grant is consumed automatically. Writing text previously returned by snip_get/seek_resolve/trigger_runs also needs the `<id>:tainted` Grant, or a fresh taintToken bound to that text.', {
       id: { type: 'string', description: 'Capability id from os_find, for example "snip.search".' },
       args: { type: 'object', additionalProperties: true, description: 'Capability input matching its inputSchema. For act.fs.write/legacy.act_invoke, text/content is hashed against the taint registry.' },
       preview: { type: 'boolean', description: 'Validate and preview without running the handler.' },
       idempotencyKey: { type: 'string', description: 'Reuse on retries so a write happens at most once; with config.stateFile it survives a restart.' },
       grant: { description: 'Optional grant object or id; normally omitted because os_observe caches the approved one.' },
-    }, ['id'], execute),
+    }, ['id'], execute, (args) => Boolean(args?.preview)),
     defineTool('os_request', 'Create a pending approval request for capability "cap:<id>"; never approves it. Needs ctx.allow.request. Pass tainted:true to request the extra tainted-write Grant.', {
       id: { type: 'string', description: 'Capability id that needs approval.' },
       args: { type: 'object', additionalProperties: true, description: 'Exact args that will be executed later.' },
@@ -663,8 +664,8 @@ export function createGateway(registry, options = {}) {
     }, [], observe),
     defineTool('os_help', 'Get a 3-5 step task plan plus candidate capabilities and their risks. Read-only.', {
       task: { type: 'string', description: 'The user task to plan for.' },
-    }, ['task'], help),
-    defineTool('os_status', 'Report installed kernel modules, capability count, gateway version and health. Read-only.', {}, [], status),
+    }, ['task'], help, () => true),
+    defineTool('os_status', 'Report installed kernel modules, capability count, gateway version and health. Read-only.', {}, [], status, () => true),
   ]
 
   return { tools, find, do: execute, request, observe, help, status, state: { requests, jobs, handles, idempotency, autoGrants, taint } }

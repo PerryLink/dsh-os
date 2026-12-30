@@ -331,12 +331,13 @@ function objectSchema(properties, required = []) {
   return schema
 }
 
-function tool(name, description, parameters, execute) {
+function tool(name, description, parameters, execute, isConcurrencySafe) {
   return {
     name,
     description,
     parameters,
     output: TOOL_OUTPUT,
+    ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
     async execute(args) {
       return execute(args ?? {})
     },
@@ -365,18 +366,21 @@ export function makeTools(service) {
         if (profile === null) throw fail('E_NOT_FOUND', `no profile at ${args.path}`)
         return { profile }
       },
+      () => true,
     ),
     tool(
       'nest_list',
       'List every stored Nest workspace profile, sorted by path.',
       objectSchema({}),
       () => ({ profiles: service.list() }),
+      () => true,
     ),
     tool(
       'nest_diff',
       'Preview the field-level changes that nest_set(path, patch) would make, without writing.',
       objectSchema({ path: { type: 'string' }, patch: PROFILE_INPUT }, ['path']),
       args => service.diff(args.path, args.patch),
+      () => true,
     ),
     tool(
       'nest_remove',

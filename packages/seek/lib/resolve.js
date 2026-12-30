@@ -25,26 +25,49 @@ function messageOf(error) {
  */
 export async function askResolve(provider, ref, options) {
   const deadline = AbortSignal.timeout(options.timeoutMs)
-  const budget = options.signal === undefined ? deadline : AbortSignal.any([deadline, options.signal])
+  const controller = options.signal === undefined ? undefined : new AbortController()
+  const listeners = []
+  if (controller !== undefined) {
+    for (const s of [deadline, options.signal]) {
+      if (s.aborted) {
+        controller.abort(s.reason)
+        break
+      }
+      const onAbort = () => controller.abort(s.reason)
+      s.addEventListener('abort', onAbort, { once: true })
+      listeners.push([s, onAbort])
+    }
+  }
+  const budget = controller !== undefined ? controller.signal : deadline
   const aborted = () => fail('aborted', 'seek: resolve aborted')
   const timedOut = () => fail(
     'provider_timeout',
     `seek: provider "${provider.name}" resolve timed out after ${options.timeoutMs} ms`,
   )
-  if (budget.aborted) throw deadline.aborted ? timedOut() : aborted()
-  const work = Promise.resolve().then(() => provider.resolve(ref, {
-    signal: budget,
-    timeoutMs: options.timeoutMs,
-    cwd: options.cwd,
-    agentKey: options.agentKey,
-    agent: options.agent,
-    source: options.source,
-    id: options.id,
-  }))
-  const failure = new Promise((_, reject) => {
-    budget.addEventListener('abort', () => reject(deadline.aborted ? timedOut() : aborted()), { once: true })
-  })
-  return await Promise.race([work, failure])
+  try {
+    if (budget.aborted) throw deadline.aborted ? timedOut() : aborted()
+    const work = Promise.resolve().then(() => provider.resolve(ref, {
+      signal: budget,
+      timeoutMs: options.timeoutMs,
+      cwd: options.cwd,
+      agentKey: options.agentKey,
+      agent: options.agent,
+      source: options.source,
+      id: options.id,
+    }))
+    let onBudgetAbort
+    const failure = new Promise((_, reject) => {
+      onBudgetAbort = () => reject(deadline.aborted ? timedOut() : aborted())
+      budget.addEventListener('abort', onBudgetAbort, { once: true })
+    })
+    try {
+      return await Promise.race([work, failure])
+    } finally {
+      if (onBudgetAbort) budget.removeEventListener('abort', onBudgetAbort)
+    }
+  } finally {
+    for (const [s, onAbort] of listeners) s.removeEventListener('abort', onAbort)
+  }
 }
 
 /**

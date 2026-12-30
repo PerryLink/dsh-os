@@ -317,6 +317,7 @@ export function createTools(service) {
       description: 'List registered dsh-os shell views (id, title, module, mountable).',
       parameters: args({}),
       output: OUTPUT,
+      isConcurrencySafe: () => true,
       async execute() {
         return { views: views() }
       },
@@ -377,7 +378,10 @@ export function apply(ctx, config = {}) {
     else register()
   } else if (typeof ctx.inject === 'function') {
     // Headless profiles never resolve this child; late Web servers still get routes.
-    ctx.inject({ webServer: null }, child => child.effect(() => registerBridge(child.webServer, service), 'dsh-os-shell: routes'))
+    ctx.inject({ webServer: null }, (child) => {
+      if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted || child?.fiber?.isDisposed || child?.fiber?.signal?.aborted) return
+      child.effect(() => registerBridge(child.webServer, service), 'dsh-os-shell: routes')
+    })
   }
   return service
 }

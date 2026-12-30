@@ -238,6 +238,7 @@ export function createTools(service) {
         + 'list missing modules and suggested install commands. Read-only.',
       parameters: noArgs,
       output: OUTPUT,
+      isConcurrencySafe: () => true,
       async execute() {
         return service.doctor()
       },
@@ -248,6 +249,7 @@ export function createTools(service) {
         + '--dump-config) with one command per step. Read-only.',
       parameters: noArgs,
       output: OUTPUT,
+      isConcurrencySafe: () => true,
       async execute() {
         return service.firstRun()
       },
@@ -269,6 +271,7 @@ export function createTools(service) {
         required: ['modules'],
       },
       output: OUTPUT,
+      isConcurrencySafe: () => true,
       async execute(args) {
         return service.installPlan(args?.modules)
       },

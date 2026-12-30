@@ -257,6 +257,7 @@ function listTool(service) {
     description: 'List registered Act actions with their id, title and risk.',
     parameters: schema({ query: { type: 'string', description: 'Optional id/title/description filter.' } }),
     output,
+    isConcurrencySafe: () => true,
     async execute(args) {
       try {
         const actions = service.list(args?.query).map(summarize)
@@ -313,6 +314,7 @@ function invokeTool(service) {
       taintToken: { type: 'string', description: 'Opaque token from snip_get/seek/trigger; treated as taint evidence and requires the extra :tainted Grant.' },
     }, ['id']),
     output,
+    isConcurrencySafe: (args) => Boolean(args?.preview),
     async execute(args, exec) {
       if (typeof args?.id !== 'string' || args.id === '') {
         throw Object.assign(new Error('act_invoke requires a non-empty string id'), {

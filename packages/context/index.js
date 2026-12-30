@@ -189,6 +189,7 @@ export function createTools(service) {
         },
       },
       output: OUTPUT,
+      isConcurrencySafe: () => true,
       async execute(input) {
         if (input !== undefined && !isPlainObject(input)) {
           fail('E_INVALID_ARGUMENT', 'context_snapshot expects an object')
@@ -201,6 +202,7 @@ export function createTools(service) {
       description: 'List registered context providers (name and whether it is the demo).',
       parameters: NO_ARGS,
       output: OUTPUT,
+      isConcurrencySafe: () => true,
       async execute() {
         return {
           providers: service.providers().map(provider => ({ ...provider, demo: provider.name === DEMO })),

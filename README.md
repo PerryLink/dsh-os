@@ -1,12 +1,14 @@
 # dsh-os
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
-
-[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**简体中文** · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 一套面向 **DeepSeek Harness 的 OS 级原语**：11 个核心模块（Act、Allow、Snip、Check、Nest、Trigger、Seek、Trace、Stage、Ring、Root）、5 个可选模块（Help、Context、Cost、Backup、Notify），外加一层薄契约、一个可选 UI 外壳、一个目录 CLI 与一个只含依赖的 kit。
 
-这些模块保持小而独立：一个 Host 服务、≤6 个 agent 工具、零运行时依赖、独立 semver、无跨模块导入。契约（`dsh-os-contract`）与可选外壳是唯一的共享层；kit 不含业务代码。
+这些模块保持小而独立：一个 Host 服务、≤6 个 agent 工具、零运行时依赖、独立 semver、无跨模块导入。契约（`dsh-os-contract`）与可选外壳是唯一的共享层；kit 不含业务代码。全部 23 个子包已对齐 **DeepSeek Harness `0.4.1-alpha.1`**（支持默认 PTC `run_code` 模式下的只读 `isConcurrencySafe` 并发编排与严格 `output.schema`，同时兼容 `0.4.0-rc.1`）。
+
+<!-- automd:compat -->
+> **兼容性**：DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1`）· Node.js `^24.22.3 || >=26.13.1` · 协议 `MIT` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
+<!-- /automd:compat -->
 
 > **与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 是其各自所有者的商标。这些是独立的社区包，以 MIT 许可发布。
 
@@ -20,7 +22,7 @@
 
 [![终端卡片：dsh-check 输出 "Check REGRESSION" 并以 1 退出](docs/assets/check-demo.svg)](examples/os-kit/README.md)
 
-**10 分钟可跑：** [`examples/os-kit`](examples/os-kit/README.md) 包含两个零依赖演示——Allow + Act + Snip（拒绝 → 30 分钟 Grant → 放行 → 撤销 → 拒绝）以及 Check 回归闸门。`node examples/os-kit/demo.mjs` 仅需 Node 22+，无需安装或发布任何包。
+**10 分钟可跑：** [`examples/os-kit`](examples/os-kit/README.md) 包含两个零依赖演示——Allow + Act + Snip（拒绝 → 30 分钟 Grant → 放行 → 撤销 → 拒绝）以及 Check 回归闸门。`node examples/os-kit/demo.mjs` 无需安装或发布任何包（推荐 Node `^24.22.3 || >=26.13.1`）。
 
 **文档：** [快速开始](docs/quickstart.md) ·
 [AI 手册](docs/ai-handbook.md) ·
@@ -132,7 +134,7 @@ node scripts/publish.mjs act allow   # requires NPM_TOKEN
 
 ## CI 与发布
 
-CI（`.github/workflows/ci.yml`）在启用了 npm 缓存的 Node 22 + 24 矩阵上运行，并按顺序执行四道门禁：
+CI（`.github/workflows/ci.yml`）在启用了 npm 缓存的 Node 24 / 26 基线上运行，并按顺序执行四道门禁：
 
 ```sh
 node scripts/test-all.mjs

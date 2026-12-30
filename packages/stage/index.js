@@ -256,8 +256,9 @@ const ABS_RECT_SCHEMA = {
   properties: Object.fromEntries(RECT_KEYS.map(key => [key, { type: 'number' }])),
 }
 
-const tool = (name, description, parameters, execute) => ({
+const tool = (name, description, parameters, execute, isConcurrencySafe) => ({
   name, description, parameters, output: TOOL_OUTPUT,
+  ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
   async execute(args) {
     return execute(args ?? {})
   },
@@ -272,6 +273,7 @@ export function createTools(service) {
         + 'to observe through an armed adapter.',
       objectSchema({}),
       () => service.topology(),
+      () => true,
     ),
     tool(
       'stage_layout_set',
@@ -308,6 +310,7 @@ export function createTools(service) {
       'List every registered layout, sorted by name.',
       objectSchema({}),
       () => ({ layouts: service.layouts() }),
+      () => true,
     ),
     tool(
       'stage_undo',

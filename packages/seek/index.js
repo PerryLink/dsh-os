@@ -148,14 +148,37 @@ function scoreOf(hit) {
  */
 async function askProvider(provider, text, { limit, timeoutMs, signal, cwd, agentKey, agent }) {
   const deadline = AbortSignal.timeout(timeoutMs)
-  const budget = signal === undefined ? deadline : AbortSignal.any([deadline, signal])
+  const controller = signal === undefined ? undefined : new AbortController()
+  const listeners = []
+  if (controller !== undefined) {
+    for (const s of [deadline, signal]) {
+      if (s.aborted) {
+        controller.abort(s.reason)
+        break
+      }
+      const onAbort = () => controller.abort(s.reason)
+      s.addEventListener('abort', onAbort, { once: true })
+      listeners.push([s, onAbort])
+    }
+  }
+  const budget = controller !== undefined ? controller.signal : deadline
   const timedOut = () => fail('provider_timeout', `seek: provider "${provider.name}" timed out after ${timeoutMs} ms`)
-  if (budget.aborted) throw deadline.aborted ? timedOut() : abortedError()
-  const work = Promise.resolve().then(() => provider.search(text, { limit, signal: budget, timeoutMs, cwd, agentKey, agent }))
-  const failure = new Promise((_, reject) => {
-    budget.addEventListener('abort', () => reject(deadline.aborted ? timedOut() : abortedError()), { once: true })
-  })
-  return await Promise.race([work, failure])
+  try {
+    if (budget.aborted) throw deadline.aborted ? timedOut() : abortedError()
+    const work = Promise.resolve().then(() => provider.search(text, { limit, signal: budget, timeoutMs, cwd, agentKey, agent }))
+    let onBudgetAbort
+    const failure = new Promise((_, reject) => {
+      onBudgetAbort = () => reject(deadline.aborted ? timedOut() : abortedError())
+      budget.addEventListener('abort', onBudgetAbort, { once: true })
+    })
+    try {
+      return await Promise.race([work, failure])
+    } finally {
+      if (onBudgetAbort) budget.removeEventListener('abort', onBudgetAbort)
+    }
+  } finally {
+    for (const [s, onAbort] of listeners) s.removeEventListener('abort', onAbort)
+  }
 }
 
 /** Named provider registry and fan-out search exposed to plugins as `ctx.evidence`. */
@@ -168,9 +191,26 @@ export class SeekService {
     this.#fiberSignal = fiberSignal instanceof AbortSignal ? fiberSignal : undefined
   }
 
-  #effectiveSignal(callerSignal) {
-    if (this.#fiberSignal && callerSignal) return AbortSignal.any([this.#fiberSignal, callerSignal])
-    return callerSignal ?? this.#fiberSignal
+  async #withEffectiveSignal(callerSignal, fn) {
+    if (!this.#fiberSignal || !callerSignal) {
+      return await fn(callerSignal ?? this.#fiberSignal)
+    }
+    const controller = new AbortController()
+    const listeners = []
+    for (const s of [this.#fiberSignal, callerSignal]) {
+      if (s.aborted) {
+        controller.abort(s.reason)
+        break
+      }
+      const onAbort = () => controller.abort(s.reason)
+      s.addEventListener('abort', onAbort, { once: true })
+      listeners.push([s, onAbort])
+    }
+    try {
+      return await fn(controller.signal)
+    } finally {
+      for (const [s, onAbort] of listeners) s.removeEventListener('abort', onAbort)
+    }
   }
 
   /**
@@ -278,18 +318,20 @@ export class SeekService {
     const probe = options.probe === true ? 1 : 0
     const fetchLimit = Math.min(offset + limit + probe, MAX_FETCH_LIMIT)
     const timeoutMs = timeoutOf(options.timeoutMs)
-    const signal = this.#effectiveSignal(signalOf(options.signal))
-    if (signal !== undefined && signal.aborted) throw abortedError()
     const caller = {
       cwd: typeof options.cwd === 'string' && options.cwd !== '' ? options.cwd : undefined,
       agentKey: typeof options.agentKey === 'string' ? options.agentKey : undefined,
       agent: options.agent,
     }
     const selected = this.#select(options.sources)
-    const settled = await Promise.allSettled(
-      selected.map(provider => askProvider(provider, text, { limit: fetchLimit, timeoutMs, signal, ...caller })),
-    )
-    if (signal !== undefined && signal.aborted) throw abortedError()
+    const settled = await this.#withEffectiveSignal(signalOf(options.signal), async (signal) => {
+      if (signal !== undefined && signal.aborted) throw abortedError()
+      const results = await Promise.allSettled(
+        selected.map(provider => askProvider(provider, text, { limit: fetchLimit, timeoutMs, signal, ...caller })),
+      )
+      if (signal !== undefined && signal.aborted) throw abortedError()
+      return results
+    })
 
     const errors = []
     const byRef = new Map()
@@ -365,9 +407,6 @@ export class SeekService {
       throw fail('E_INVALID_ARGUMENT', 'seek: resolve options must be an object')
     }
     const timeoutMs = timeoutOf(options.timeoutMs)
-    const signal = this.#effectiveSignal(signalOf(options.signal))
-    if (signal !== undefined && signal.aborted) throw abortedError()
-
     const unsupported = {
       ref,
       found: false,
@@ -375,29 +414,32 @@ export class SeekService {
       source: parsed.source,
       checkedAt: Date.now(),
     }
-    const provider = this.#providers.get(parsed.source)
-    if (provider === undefined || typeof provider.resolve !== 'function') return unsupported
-
-    try {
-      const value = await askResolve(provider, ref, {
-        timeoutMs,
-        signal,
-        source: parsed.source,
-        id: parsed.id,
-        cwd: typeof options.cwd === 'string' && options.cwd !== '' ? options.cwd : undefined,
-        agentKey: typeof options.agentKey === 'string' ? options.agentKey : undefined,
-        agent: options.agent,
-      })
-      return normalizeResolution(ref, parsed.source, value)
-    } catch (error) {
+    return await this.#withEffectiveSignal(signalOf(options.signal), async (signal) => {
       if (signal !== undefined && signal.aborted) throw abortedError()
-      const failure = resolutionError(error)
-      return {
-        ...unsupported,
-        status: failure.code === 'provider_timeout' ? 'timeout' : 'error',
-        error: failure,
+      const provider = this.#providers.get(parsed.source)
+      if (provider === undefined || typeof provider.resolve !== 'function') return unsupported
+
+      try {
+        const value = await askResolve(provider, ref, {
+          timeoutMs,
+          signal,
+          source: parsed.source,
+          id: parsed.id,
+          cwd: typeof options.cwd === 'string' && options.cwd !== '' ? options.cwd : undefined,
+          agentKey: typeof options.agentKey === 'string' ? options.agentKey : undefined,
+          agent: options.agent,
+        })
+        return normalizeResolution(ref, parsed.source, value)
+      } catch (error) {
+        if (signal !== undefined && signal.aborted) throw abortedError()
+        const failure = resolutionError(error)
+        return {
+          ...unsupported,
+          status: failure.code === 'provider_timeout' ? 'timeout' : 'error',
+          error: failure,
+        }
       }
-    }
+    })
   }
 
   /** True when the source has a provider that implements `resolve`. */

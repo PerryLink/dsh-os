@@ -80,6 +80,12 @@ export function createFsSource(ctx, opts, emit) {
       } catch (error) {
         throw fail('E_UNAVAILABLE', `fs source cannot watch ${lifecycle.displayPath}: ${String(error?.message ?? error)}`)
       }
+      if (controller.signal.aborted) {
+        const close = lifecycle.close
+        lifecycle.close = null
+        if (close !== null) await close()
+        return
+      }
       lifecycle.running = true
       // Close the race between the baseline snapshot and an active watcher.
       await flush()

@@ -40,7 +40,7 @@
     "url": "https://github.com/PerryLink/dsh-os/issues"
   },
   "engines": {
-    "node": ">=22.19.0",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": ">=0.2.1-rc.2 <0.5.0-0"
   },
   "dsh": {
@@ -48,7 +48,11 @@
     "os": {
       "service": null,
       "provides": [],
-      "capabilities": [],
+      "capabilities": [
+        "fs.read",
+        "fs.write",
+        "spawn"
+      ],
       "tools": [],
       "stability": "experimental",
       "since": "0.1.0"

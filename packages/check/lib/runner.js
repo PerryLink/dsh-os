@@ -306,6 +306,7 @@ export class CheckRunner {
         cwd,
         env,
         stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: true,
       })
     } catch (error) {
       return earlyFailure('spawn_error', taskId, { spawnError: error.message })
@@ -347,7 +348,9 @@ export class CheckRunner {
         killTimer = setTimeout(() => {
           kill('SIGKILL')
           hardTimer = setTimeout(() => done(null, null, null), HARD_SETTLE_MS)
+          hardTimer.unref?.()
         }, this.killGraceMs)
+        killTimer.unref?.()
       }
       const done = (exitCode, signalName, spawnError) => {
         if (settled) return
@@ -404,6 +407,7 @@ export class CheckRunner {
       child.on('error', error => done(null, null, error))
       child.on('close', (code, signalName) => done(code, signalName, null))
       timeoutTimer = setTimeout(() => interrupt('timeout'), timeoutMs)
+      timeoutTimer.unref?.()
       if (signal?.addEventListener) {
         signal.addEventListener('abort', onAbort, { once: true })
         if (signal.aborted) onAbort()

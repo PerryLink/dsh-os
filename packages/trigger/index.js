@@ -244,12 +244,13 @@ export class TriggerService {
   }
 }
 
-function tool(name, description, parameters, execute) {
+function tool(name, description, parameters, execute, isConcurrencySafe) {
   return {
     name,
     description,
     parameters,
     output: TOOL_OUTPUT,
+    ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
     async execute(args) {
       return execute(args ?? {})
     },
@@ -292,6 +293,7 @@ export function makeTools(service) {
       'List registered Triggers with their event, action and condition.',
       { type: 'object', additionalProperties: false, properties: {} },
       () => ({ triggers: service.list().map(summarize) }),
+      () => true,
     ),
     tool(
       'trigger_fire',
@@ -331,6 +333,7 @@ export function makeTools(service) {
         },
       },
       args => ({ runs: service.runs(args.limit) }),
+      () => true,
     ),
     ...makeSourceTools(service),
   ]

@@ -109,7 +109,7 @@ export function runInstall(context, specs, options, stdout) {
 
   for (const item of commands) {
     stdout.write(`${item.command}\n`)
-    const result = spawnSync('dsh', item.argv, { stdio: 'inherit', shell: false })
+    const result = spawnSync('dsh', item.argv, { stdio: 'inherit', shell: false, windowsHide: true })
     if (result.error) throw new Error(`failed to start dsh: ${result.error.message}`)
     if (result.status !== 0) return result.status ?? 1
   }

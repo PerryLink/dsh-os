@@ -6,6 +6,8 @@ const SESSION_EVENTS = new Map([
   ['turn/end', 'session/turn-end'],
   ['approval/asked', 'session/approval-asked'],
   ['tool/result', 'session/tool-result'],
+  ['tool/ptc-dispatch', 'session/tool-result'],
+  ['tool/code-dispatch', 'session/tool-result'],
 ])
 
 /** Metadata-only projection: never copies message bodies or tool output. */
@@ -16,11 +18,13 @@ function project(event) {
     return { id: data.id ?? null, toolName: data.toolName ?? null, callId: data.callId ?? null }
   }
   const message = data.message ?? {}
+  const isPtc = event.type === 'tool/ptc-dispatch' || event.type === 'tool/code-dispatch'
   return {
     turn: data.turn ?? null,
     step: data.step ?? null,
-    callId: message.callId ?? null,
-    isError: message.isError === true,
+    callId: (isPtc ? (data.subCallId ?? data.callId) : message.callId) ?? message.callId ?? data.callId ?? null,
+    ...(isPtc ? { toolName: data.name ?? null, rootCallId: data.rootCallId ?? null } : {}),
+    isError: message.isError === true || data.isError === true,
     error: data.error?.code ?? null,
   }
 }
@@ -35,6 +39,7 @@ export function createAgentSource(ctx, opts, emit) {
   let running = false
 
   const onSessionEvent = (session, event) => {
+    if (!running || ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
     const name = event === null || event === undefined ? undefined : SESSION_EVENTS.get(event.type)
     if (name === undefined) return
     const sid = String(session?.id ?? '')
@@ -49,6 +54,7 @@ export function createAgentSource(ctx, opts, emit) {
   }
 
   const onAgentError = payload => {
+    if (!running || ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
     const sid = String(payload?.agent?.session?.id ?? '')
     if (!match(sid)) return
     const error = payload?.error
@@ -67,6 +73,7 @@ export function createAgentSource(ctx, opts, emit) {
   }
 
   const onAgentStatus = payload => {
+    if (!running || ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
     const sid = String(payload?.agent?.session?.id ?? '')
     if (!match(sid)) return
     stats.emitted += 1

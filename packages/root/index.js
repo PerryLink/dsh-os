@@ -397,8 +397,8 @@ const PROFILE_SCHEMA = {
   },
 }
 
-function tool(name, description, parameters, execute) {
-  return { name, description, parameters, output: OUTPUT, execute }
+function tool(name, description, parameters, execute, isConcurrencySafe) {
+  return { name, description, parameters, output: OUTPUT, ...(isConcurrencySafe ? { isConcurrencySafe } : {}), execute }
 }
 
 /** Plain ToolDefinition objects; no dependency on `@deepseek-ai/dsh-tools`. */
@@ -413,15 +413,15 @@ export function createTools(service) {
         const profile = service.get(args?.name)
         if (profile === undefined) fail('profile_not_found', `profile "${String(args?.name)}" is not registered`)
         return { profile }
-      }),
+      }, () => true),
     tool('root_list', 'List all Root environment profiles in insertion order.',
-      argsSchema({}), async () => ({ profiles: service.list() })),
+      argsSchema({}), async () => ({ profiles: service.list() }), () => true),
     tool('root_resolve', 'Resolve a profile with its inheritance chain: vars, secretRefs, proxy, pathPrepend, sources and denied keys. The visibility ceiling is always the agent layer.',
       argsSchema({ name: { type: 'string' } }, ['name']),
-      async args => service.resolve(args?.name, { layer: 'agent' })),
+      async args => service.resolve(args?.name, { layer: 'agent' }), () => true),
     tool('root_explain', 'Explain the effective source of one key (and overridden profiles), or why deny removed it. The visibility ceiling is always the agent layer.',
       argsSchema({ name: { type: 'string' }, key: { type: 'string' } }, ['name', 'key']),
-      async args => service.explain(args?.name, args?.key, { layer: 'agent' })),
+      async args => service.explain(args?.name, args?.key, { layer: 'agent' }), () => true),
   ]
 }
 

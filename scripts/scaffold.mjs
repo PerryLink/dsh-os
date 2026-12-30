@@ -64,7 +64,7 @@ function packageJson(pkg) {
     repository: { type: 'git', url: `git+${REPO}.git`, directory: `packages/${pkg.dir}` },
     homepage: `${REPO}/tree/main/packages/${pkg.dir}#readme`,
     bugs: { url: `${REPO}/issues` },
-    engines: { node: '^22.19.0 || >=24.9.0', dsh: '>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0' },
+    engines: { node: '^24.22.3 || >=26.13.1', dsh: '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0' },
     dsh: { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } },
     publishConfig: { access: 'public' },
   }

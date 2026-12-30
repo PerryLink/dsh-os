@@ -46,12 +46,13 @@ function searchOffset(value) {
   return Number.isInteger(value) && value >= 0 ? value : 0
 }
 
-function tool(name, description, parameters, run) {
+function tool(name, description, parameters, run, isConcurrencySafe) {
   return {
     name,
     description,
     parameters,
     output: TOOL_OUTPUT,
+    ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
     async execute(args) {
       return run(args ?? {})
     },
@@ -166,6 +167,7 @@ export function makeTools(service) {
           })
         }
       },
+      () => true,
     ),
     tool(
       'snip_get',
@@ -182,6 +184,7 @@ export function makeTools(service) {
         if (!entry) throw fail('SNIP_NOT_FOUND', 'snip: clipping not found')
         return entry
       },
+      () => true,
     ),
     tool(
       'snip_list',
@@ -195,6 +198,7 @@ export function makeTools(service) {
         },
       },
       args => ({ entries: service.list(args) }),
+      () => true,
     ),
     tool(
       'snip_forget',

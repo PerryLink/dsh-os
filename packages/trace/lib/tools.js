@@ -18,8 +18,8 @@ const argsSchema = (properties, required) => ({
   ...(required === undefined ? {} : { required }),
 })
 
-function tool(name, description, parameters, execute) {
-  return { name, description, parameters, output: OUTPUT, execute }
+function tool(name, description, parameters, execute, isConcurrencySafe) {
+  return { name, description, parameters, output: OUTPUT, ...(isConcurrencySafe ? { isConcurrencySafe } : {}), execute }
 }
 
 /** One refusal/warning payload for an unverified `dsh://` source label. */
@@ -89,6 +89,7 @@ export function createTools(service, memento, verifier) {
         limit: { type: 'integer', minimum: 1, maximum: MAX_LIMIT, description: 'Defaults to 20.' },
       }, ['query']),
       async args => ({ results: service.search(args?.query, { limit: args?.limit }) }),
+      () => true,
     ),
     tool(
       'trace_forget',
@@ -103,6 +104,7 @@ export function createTools(service, memento, verifier) {
         limit: { type: 'integer', minimum: 1, maximum: MAX_LIMIT, description: 'Defaults to 20.' },
       }),
       async args => ({ records: service.list({ limit: args?.limit }) }),
+      () => true,
     ),
     tool(
       'trace_import_memento',
@@ -127,12 +129,14 @@ export function createTools(service, memento, verifier) {
         scope: { type: 'string', enum: SCOPES, description: 'Optional Trace scope filter.' },
       }),
       async args => bridge(() => memento.exportToMemento(args ?? {})),
+      () => true,
     ),
     tool(
       'trace_adapter_status',
       'Report whether dsh-memento services are available and whether the opt-in Trace adapter is registered.',
       argsSchema({}),
       async () => memento.status(),
+      () => true,
     ),
   ]
 }

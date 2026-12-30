@@ -362,12 +362,30 @@ function runTool(check) {
       const subject = exec?.agent?.session?.id ?? exec?.agent?.id ?? exec?.subject
       if ((await check.authorize(subject)) === null) return check.denied(subject)
       const fiberSignal = check.ctx?.fiber?.signal
-      const signal = fiberSignal && exec?.signal
-        ? AbortSignal.any([fiberSignal, exec.signal])
-        : (exec?.signal ?? fiberSignal)
+      if (fiberSignal && exec?.signal) {
+        const controller = new AbortController()
+        const listeners = []
+        for (const s of [fiberSignal, exec.signal]) {
+          if (s.aborted) {
+            controller.abort(s.reason)
+            break
+          }
+          const onAbort = () => controller.abort(s.reason)
+          s.addEventListener('abort', onAbort, { once: true })
+          listeners.push([s, onAbort])
+        }
+        try {
+          return await check.run(
+            { id: args.id ?? 'task', prompt: args.prompt },
+            { timeoutMs: args.timeoutMs, signal: controller.signal },
+          )
+        } finally {
+          for (const [s, onAbort] of listeners) s.removeEventListener('abort', onAbort)
+        }
+      }
       return check.run(
         { id: args.id ?? 'task', prompt: args.prompt },
-        { timeoutMs: args.timeoutMs, signal },
+        { timeoutMs: args.timeoutMs, signal: exec?.signal ?? fiberSignal },
       )
     },
   }

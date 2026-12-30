@@ -15,7 +15,7 @@ const CHAIN_SCHEMA = {
   },
 }
 
-const tool = (name, description, parameters, execute) => ({ name, description, parameters, output: OUTPUT, execute })
+const tool = (name, description, parameters, execute, isConcurrencySafe) => ({ name, description, parameters, output: OUTPUT, ...(isConcurrencySafe ? { isConcurrencySafe } : {}), execute })
 
 /** Build the eight model-facing tools over one RingService. */
 export function createTools(service) {
@@ -44,13 +44,13 @@ export function createTools(service) {
       argsSchema({
         status: { type: 'string', enum: STATES },
       }),
-      async args => ({ cases: service.list(args?.status === undefined ? {} : { status: args.status }) })),
+      async args => ({ cases: service.list(args?.status === undefined ? {} : { status: args.status }) }), () => true),
     tool('ring_receipts', 'List the audit receipts for one case (delivery, escalation, ack, decision or expiry).',
       argsSchema({ id: { type: 'string' } }, ['id']),
-      async args => ({ receipts: service.receipts(args?.id) })),
+      async args => ({ receipts: service.receipts(args?.id) }), () => true),
     tool('ring_channels', 'List configured notification channels. No network is used unless a channel is explicitly configured.',
       argsSchema({}),
-      async () => ({ channels: service.channels() })),
+      async () => ({ channels: service.channels() }), () => true),
     tool('ring_notify', 'Send one notification for a case through a configured channel; requires an Allow Grant for "ring:notify" on the calling subject (exec.subject). A delivery receipt is recorded on success and failure.',
       argsSchema({
         id: { type: 'string' },

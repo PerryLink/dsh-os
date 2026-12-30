@@ -244,8 +244,14 @@ const OUTPUT = {
   render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
 }
 
-const defineTool = (name, description, properties, required, execute) => ({
-  name, description, parameters: { type: 'object', additionalProperties: false, properties, required }, output: OUTPUT, execute,
+const defineTool = (name, description, properties, required, execute, isConcurrencySafe) => ({
+  name,
+  description,
+  deferLoading: true,
+  parameters: { type: 'object', additionalProperties: false, properties, required },
+  output: OUTPUT,
+  ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
+  execute,
 })
 
 /** Plain ToolDefinition objects; no dependency on `@deepseek-ai/dsh-tools`. */
@@ -255,7 +261,7 @@ export function createTools(service) {
       'cost_summary',
       'Read cost and usage from the installed cost meter (dsh-cost-meter); '
         + 'returns { available: false, reason } when none is installed.',
-      {}, [], async () => service.summary(),
+      {}, [], async () => service.summary(), () => true,
     ),
     defineTool(
       'cost_budget_set',
@@ -278,7 +284,7 @@ export function createTools(service) {
         spentUsd: { type: 'number', minimum: 0, description: 'Already spent in the period (default 0).' },
         period: { type: 'string', enum: PERIODS, description: 'Only check budgets for this period (default all).' },
       },
-      ['estimatedUsd'], async args => service.check(args),
+      ['estimatedUsd'], async args => service.check(args), () => true,
     ),
   ]
 }

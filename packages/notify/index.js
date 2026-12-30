@@ -174,7 +174,7 @@ const argsSchema = (properties, required) => ({
   properties,
   ...(required === undefined ? {} : { required }),
 })
-const tool = (name, description, parameters, execute) => ({ name, description, parameters, output: OUTPUT, execute })
+const tool = (name, description, parameters, execute, isConcurrencySafe) => ({ name, description, deferLoading: true, parameters, output: OUTPUT, ...(isConcurrencySafe ? { isConcurrencySafe } : {}), execute })
 
 /** Plain ToolDefinition objects; no dependency on `@deepseek-ai/dsh-tools`. */
 export function createTools(service) {
@@ -196,6 +196,7 @@ export function createTools(service) {
       'List registered notification channel names in registration order.',
       argsSchema({}),
       async () => ({ channels: service.channels() }),
+      () => true,
     ),
     tool(
       'notify_history',
@@ -209,6 +210,7 @@ export function createTools(service) {
         },
       }),
       async args => ({ history: service.history(args?.limit) }),
+      () => true,
     ),
   ]
 }

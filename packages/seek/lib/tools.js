@@ -32,7 +32,7 @@ function offsetOf(value) {
 }
 
 /** Build a plain-object tool definition accepted by the host. */
-function tool(name, description, parameters, execute) {
+function tool(name, description, parameters, execute, isConcurrencySafe) {
   return {
     name,
     description,
@@ -41,6 +41,7 @@ function tool(name, description, parameters, execute) {
       schema: { type: 'object', additionalProperties: true },
       render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
     },
+    ...(isConcurrencySafe ? { isConcurrencySafe } : {}),
     execute,
   }
 }
@@ -151,6 +152,7 @@ function searchTool(ctx, service) {
         })
       }
     },
+    () => true,
   )
 }
 
@@ -175,6 +177,7 @@ function resolveTool(ctx, service) {
       refreshDefaults(ctx, service)
       return service.resolve(args?.ref, callerOf(exec))
     },
+    () => true,
   )
 }
 
@@ -193,6 +196,7 @@ function providersTool(ctx, service) {
       refreshDefaults(ctx, service)
       return providerReport(service)
     },
+    () => true,
   )
 }
 
