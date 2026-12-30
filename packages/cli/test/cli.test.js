@@ -324,7 +324,7 @@ test('help and version are available without a workspace', t => {
   const { root, emptyBin } = makeFixture(t)
   const version = runCli(['--version'], { cwd: root, env: envWithPath(emptyBin) })
   assert.equal(version.status, 0)
-  assert.equal(version.stdout.trim(), '0.2.0')
+  assert.equal(version.stdout.trim(), '0.2.1')
 
   const help = runCli([], { cwd: root, env: envWithPath(emptyBin) })
   assert.equal(help.status, 0)

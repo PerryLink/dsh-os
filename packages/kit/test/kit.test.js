@@ -53,7 +53,7 @@ test('manifest stays dependency-only and points at the patch', () => {
   const manifest = JSON.parse(readFileSync(PACKAGE_URL, 'utf8'))
 
   assert.equal(manifest.name, 'dsh-os-kit')
-  assert.equal(manifest.version, '0.10.0')
+  assert.equal(manifest.version, '0.10.1')
   assert.deepEqual(
     Object.keys(manifest.dependencies).sort(),
     EXPECTED.map(row => row.name).sort(),

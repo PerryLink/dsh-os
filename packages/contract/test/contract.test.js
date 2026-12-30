@@ -222,7 +222,7 @@ test('assertManifest rejects malformed manifests', () => {
 test('this package manifest is a non-plugin contract manifest', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(pkg.name, 'dsh-os-contract')
-  assert.equal(pkg.version, '0.2.0')
+  assert.equal(pkg.version, '0.2.1')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.dependencies, undefined)
   assert.equal(pkg.dsh.bundle, undefined)
