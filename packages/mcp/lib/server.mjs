@@ -1,7 +1,7 @@
 import { loadCatalog } from './catalog.mjs'
 import { argsHash, createApprovalStore, sameSecret } from './approval.mjs'
 
-export const SERVER_INFO = Object.freeze({ name: 'dsh-os-mcp', version: '0.2.0' })
+export const SERVER_INFO = Object.freeze({ name: 'dsh-os-mcp', version: '0.2.1' })
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26']
 const MAX_ARGS_BYTES = 16 * 1024
 const MAX_RESOURCE_BYTES = 32 * 1024

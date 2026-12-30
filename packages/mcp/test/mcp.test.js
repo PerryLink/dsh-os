@@ -148,7 +148,7 @@ test('initialize negotiates 2025-06-18 and never answers notifications', async t
   const { c, init } = await open(t)
   assert.equal(init.result.protocolVersion, '2025-06-18')
   assert.equal(init.result.serverInfo.name, 'dsh-os-mcp')
-  assert.equal(init.result.serverInfo.version, '0.2.0')
+  assert.equal(init.result.serverInfo.version, '0.2.1')
   assert.deepEqual(init.result.capabilities, {
     tools: { listChanged: false },
     resources: { subscribe: false, listChanged: false },
@@ -430,7 +430,7 @@ test('startup flags are validated and metadata versions agree', async () => {
   assert.equal(noStore.status, 2)
   assert.match(noStore.stderr, /requires --request-store/)
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-  assert.equal(pkg.version, '0.2.0')
+  assert.equal(pkg.version, '0.2.1')
   const version = spawnSync(process.execPath, [BIN, '--version'], { encoding: 'utf8' })
-  assert.equal(version.stdout.trim(), '0.2.0')
+  assert.equal(version.stdout.trim(), '0.2.1')
 })
