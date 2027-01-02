@@ -1,0 +1,8 @@
+{
+  "name": "dsh-timecapsule",
+  "title": "Backup · 只读快照清单与恢复计划",
+  "summary": "面向 DeepSeek Harness 的只读白名单文件系统快照清单、差异对比与零写入恢复计划生成器。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

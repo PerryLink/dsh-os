@@ -1,0 +1,8 @@
+{
+  "name": "dsh-timecapsule",
+  "title": "Backup · Read-Only Snapshot Manifests & Restore Plans",
+  "summary": "Read-only allowlisted filesystem snapshot manifests, diffs, and zero-write restore plans for DeepSeek Harness.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

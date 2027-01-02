@@ -1,144 +1,81 @@
 # Context · `dsh-scene`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> A read-only context provider protocol for DeepSeek Harness: each provider
-> supplies any subset of `app`, `window`, `selection`, `clipboard` and `files`,
-> and `snapshot()` merges them by provider name with per-provider isolation.
+> 面向 DeepSeek Harness 的只读上下文提供者协议（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.1.0 (experimental). Provider protocol only.**
+`dsh-scene`（产品名 **Context**）提供 `ctx.context` 提供者注册表与并行快照契约：每个提供者可返回 `app`、`window`、`selection`、`clipboard`、`files` 的任意子集，`snapshot()` 按提供者名称合并并隔离单点失败。本版本仅包含提供者协议与显式标记的合成演示提供者，**不读取操作系统剪贴板**（剪贴板历史由 `dsh-snip` 负责），也不执行真实窗口/选区抓取。
 
-**0.1.0 ships only the provider protocol.** It does not read the real active
-app, window or selection; real app/window/selection adapters are planned for
-**0.2.0**. This release ships the `ctx.context` registry, the snapshot contract
-and a clearly marked synthetic demo provider; nothing else.
+> npm 上的 `dsh-context` 属于其他作者项目，因此本模块以 `dsh-scene` 发布。
 
-**Context does not read the clipboard.** It never touches the OS clipboard and
-never reads raw clipboard text — clipboard history belongs to **Snip**
-(`dsh-snip`). The `clipboard` protocol field is reserved for a future
-metadata-only adapter; the demo provider does not supply it.
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-The unscoped `dsh-context` npm name is already used by a different DeepSeek
-Harness plugin (a context dashboard by another author), so this module is
-published as `dsh-scene`.
-
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners.
-
-## Install
+## 安装
 
 ```sh
 dsh plugin --profile web add dsh-scene
 ```
 
-The bundle patch mounts the plugin and provides `ctx.context`. Requires Node
-22.19+ (or Node 24.9+). No runtime dependencies, no build step.
+通过 `cordis.patch.yml` 挂载并提供 `ctx.context`。支持 Node.js 22.19+（或 24.9+），零第三方运行时依赖，无需构建步骤。
 
-## Service
+## 服务与快照
 
 ```js
 const context = ctx.get('context')
 
 context.registerProvider({
   name: 'editor',
-  get: () => ({ app: { id: 'vscode' }, selection: { chars: 42 } }), // may be async
+  get: () => ({ app: { id: 'vscode' }, selection: { chars: 42 } }),
 })
 
-context.providers()                          // [{ name: 'editor' }]
-await context.snapshot()                     // every provider
+context.providers()
+await context.snapshot()
 await context.snapshot({ providers: ['editor'] })
-context.unregisterProvider('editor')         // true; false when not registered
+context.unregisterProvider('editor')
 ```
 
-| Method | Result |
-| --- | --- |
-| `registerProvider(provider)` | `{ name }`; throws `E_INVALID_ARGUMENT` for a bad descriptor and `E_CONFLICT` for a duplicate name |
-| `unregisterProvider(name)` | `true` when removed, `false` when not registered |
-| `providers()` | Registration descriptors (`{ name }`) in insertion order |
-| `snapshot({ providers? })` | A snapshot object (below); rejects with `E_INVALID_ARGUMENT` for bad options and `E_NOT_FOUND` for an unregistered requested name |
+- 并行调用所有选定提供者的 `get()`，按提供者名称归并结果并深拷贝载荷。
+- 单个提供者失败不会导致整体快照失败，错误以 `{ provider, code, message }` 记录在 `errors` 中（未知错误映射为 `E_UNAVAILABLE`，非对象返回映射为 `E_STATE`，未知字段映射为 `E_INVALID_ARGUMENT`）。
+- 重复注册同名提供者抛出 `E_CONFLICT`，查询未注册名称抛出 `E_NOT_FOUND`。
 
-### Snapshot
+## 提供者协议（Provider protocol）
 
 ```js
 {
-  schema: 'dsh.context.snapshot/v1',
-  at: 1730000000000,               // provider call completion time
-  providers: ['editor'],           // attempted providers, in selection order
-  context: {                       // merged by provider name
-    editor: { app: { id: 'vscode' }, selection: { chars: 42 } },
-  },
-  errors: [],                      // isolated failures
-}
-```
-
-- Every selected provider's `get()` is called **in parallel**; a provider may be
-  synchronous or async.
-- Each result is merged under its provider name, so provenance never collapses.
-  Payloads are deep-cloned; mutating a snapshot does not mutate provider state.
-- One provider failing does not fail the snapshot. The failure is recorded as
-  `{ provider, code, message }` in `errors`, and the other providers' results are
-  still returned. A thrown `error.code` is preserved; anything else becomes
-  `E_UNAVAILABLE`. A non-object result becomes `E_STATE`; an unknown field
-  becomes `E_INVALID_ARGUMENT`.
-- `snapshot()` only calls `get()`. It writes nothing, opens no windows and does
-  not modify the system.
-
-## Provider protocol
-
-```js
-{
-  name: 'editor',                       // ^[a-z][a-z0-9_.-]{0,63}$
+  name: 'editor', // ^[a-z][a-z0-9_.-]{0,63}$
   async get() {
-    return { app, window, selection, clipboard, files } // any subset
+    return { app, window, selection, clipboard, files }
   },
 }
 ```
 
-- `name` and a `get` function are required.
-- `get()` takes no arguments and returns an object containing any subset of
-  `app`, `window`, `selection`, `clipboard`, `files`. Undefined fields are
-  dropped. Values are provider-defined JSON-like data.
-- Names are unique within the process. Registering a duplicate throws
-  `E_CONFLICT`; it never overwrites an existing provider.
-- Providers are caller-supplied. Context performs no OS access and declares no
-  capabilities in its manifest; it is a contract, not an adapter.
+`name` 与 `get` 函数必填；`get()` 不接收参数并返回上述 5 个字段的任意子集，`undefined` 字段自动丢弃。本模块不声明 OS 能力、不直接访问操作系统。
 
-## Agent tools
+## Agent 工具
 
-| Tool | Arguments | Result |
+| 工具 | 参数 | 返回值 |
 | --- | --- | --- |
-| `context_snapshot` | `providers` (optional array) | The snapshot object above |
-| `context_providers` | none | `{ providers: [{ name, demo }] }` |
-| `context_register_demo` | none | `{ provider: 'demo', registered, demo: true, note }` |
+| `context_snapshot` | `providers`（可选数组） | `dsh.context.snapshot/v1` 快照对象 |
+| `context_providers` | 无 | `{ providers: [{ name, demo }] }` |
+| `context_register_demo` | 无 | `{ provider: 'demo', registered, demo: true, note }` |
 
-`context_register_demo` registers a **synthetic** provider named `demo` so the
-protocol can be tried with no OS access: its app, window and selection payloads
-are marked `demo: true`, its files list is `demo/example.txt`, and it supplies no
-clipboard data. Re-running the tool leaves an existing `demo` provider untouched
-and returns `registered: false`.
+`context_register_demo` 注册合成 `demo` 提供者（无 OS 访问，不提供剪贴板数据），重复调用保持幂等。
 
-## Scope and 0.2.0
+## 边界与范围
 
-**In 0.1.0:** provider registration, parallel snapshots, failure isolation,
-field validation and the three tools.
+- **已包含**：提供者注册/注销、并行快照、单点故障隔离、字段校验与三个 Agent 工具。
+- **未包含**：真实活动应用检测、窗口枚举、文本选区读取、OS 剪贴板访问、后台监听器与网络 I/O。
 
-**Not in 0.1.0:** real active-app detection, window enumeration, text selection
-readers, OS clipboard access, background watchers, timers and network I/O.
-Those adapters are planned for **0.2.0** and will register through the same
-protocol. Clipboard history remains Snip's job.
-
-## Development
+## 测试
 
 ```sh
 cd packages/context
 node --test
 ```
 
-Plain ESM JavaScript, Node 22+, no runtime dependencies and no build step.
+## 许可证
 
-## License
-
-MIT. See [LICENSE](./LICENSE).
+MIT。
 
 ## DSH 兼容性
 

@@ -1,0 +1,8 @@
+{
+  "name": "dsh-os-kit",
+  "title": "Kit · Core Six-Module dsh-os Meta Bundle",
+  "summary": "Dependency-only Cordis meta bundle installing and mounting Act, Allow, Snip, Check, Kernel, and Shell in one command.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

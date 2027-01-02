@@ -1,0 +1,8 @@
+{
+  "name": "dsh-ring",
+  "title": "Ring · 审批 SLA 与不可变审计回执",
+  "summary": "面向 DeepSeek Harness 的审批 SLA、确认、升级与不可变审计回执模块，支持受 Allow Grant 门控的可选 webhook/ntfy 外发。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

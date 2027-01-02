@@ -1,0 +1,8 @@
+{
+  "name": "dsh-act",
+  "title": "Act · 强类型动作总线",
+  "summary": "面向 DeepSeek Harness 的强类型动作注册表与 Agent 动作总线，内置路径约束、授权校验、写入预览与原子撤销。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

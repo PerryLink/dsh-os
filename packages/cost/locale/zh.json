@@ -1,0 +1,8 @@
+{
+  "name": "dsh-price",
+  "title": "Cost · 成本适配器与预算门禁",
+  "summary": "面向 DeepSeek Harness 的可选成本适配器：透传计费器摘要并提供本地美元预算账本与调用前门禁。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

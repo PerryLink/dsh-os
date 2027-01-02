@@ -1,0 +1,13 @@
+{
+  "name": "Trace 长期记忆治理",
+  "summary": "面向 DeepSeek Harness 的可审计内存长期记忆治理协议，支持出处、冲突保护与引用校验。",
+  "tools": {
+    "trace_remember": "写入或更新带出处、置信度与敏感度标记的记忆",
+    "trace_search": "检索活跃记忆账本",
+    "trace_forget": "遗忘指定记忆并留下无正文墓碑",
+    "trace_list": "列出当前记忆条目与治理状态",
+    "trace_import_memento": "从 dsh-memento 导入记忆记录",
+    "trace_export_memento": "导出治理记忆为 trace-export-v1 / Memento 格式",
+    "trace_adapter_status": "查看 Memento 适配器与引用校验状态"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Trigger Event Fabric",
+  "summary": "In-memory event-to-action trigger fabric with deduplication, condition DSL, cooldowns, and agent/fs/webhook sources for DeepSeek Harness.",
+  "tools": {
+    "trigger_register": "Register a trigger with event matcher, condition DSL, and cooldownMs",
+    "trigger_list": "List registered triggers",
+    "trigger_fire": "Manually fire an event (untainted)",
+    "trigger_runs": "Inspect recent trigger runs and 2 KiB redacted payload projections",
+    "trigger_sources": "List agent / fs / webhook event source statuses",
+    "trigger_source_start": "Start an event source",
+    "trigger_source_stop": "Stop an event source"
+  }
+}

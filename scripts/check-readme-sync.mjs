@@ -1,181 +1,173 @@
-#!/usr/bin/env node
-// Multi-language README sync gate: dynamically discovers all README language
-// files in the repository (including the source README.md) and verifies
-// section-count parity, DSH install command parity (when present in source),
-// configuration key parity, and language switcher presence.
-// Read-only; zero third-party dependencies.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const README_RE = /^README(?:[-.](?:[a-z]{2}(?:-[a-zA-Z]{2})?))?\.md$/u
-const CONFIG_HEADING_RE = /^##\s+(?:Configuration|Config|Configuración|Configuração|配置|配置项|配置说明|कॉन्फ़िगरेशन|कॉन्फ़िगर)(?:\s|$)/iu
-const SEPARATOR_ROW_RE = /^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u
-const INSTALL_RE = /\b(?:dsh|dsh1024)\s+plugin\s+(?:--profile\s+\S+\s+add|install)\s+[^\r\n`"|)]+/gu
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const repoRoot = path.resolve(__dirname, '..')
 
-const HEADER_CELLS = new Set([
-  'key', 'flag', 'option', 'name', 'setting', 'field', 'parameter', 'param', 'env', 'variable', 'property',
-  '键', '配置键', '配置项', '参数', '选项', '字段', '属性', '名称', '变量',
-  'clave', 'opción', 'opcion', 'nombre', 'parámetro', 'parametro', 'campo', 'configuración', 'configuracion', 'ajuste',
-  'chave', 'opção', 'opcao', 'nome', 'parâmetro', 'parametro', 'configuração', 'configuracao',
-  'कुंजी', 'विकल्प', 'नाम', 'पैरामीटर', 'फ़ील्ड', 'सेटिंग',
-])
+const STANDARD_READMES = [
+  'README.md',
+  'README-zh-TW.md',
+  'README-en.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
 
-const discoverReadmes = (dir) => readdirSync(dir)
-  .filter((name) => README_RE.test(name))
-  .sort((a, b) => (a === 'README.md' ? -1 : b === 'README.md' ? 1 : a.localeCompare(b)))
+const CANONICAL_SWITCHER =
+  '[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)'
 
-const sectionCount = (text) => (text.match(/^## /gmu) ?? []).length
+const TARGETS = [
+  { dir: '.', isRoot: true, configKeys: [] },
+  { dir: 'packages/act', isRoot: false, configKeys: ['workdir', 'maxReadBytes', 'maxWriteBytes'] },
+  { dir: 'packages/allow', isRoot: false, configKeys: ['stateFile', 'exposeAdminTools'] },
+  { dir: 'packages/backup', isRoot: false, configKeys: ['allowedRoots', 'maxFiles', 'maxBytes', 'maxFileBytes', 'excludeSensitive'] },
+  { dir: 'packages/check', isRoot: false, configKeys: ['dshBin', 'profile', 'timeoutMs', 'maxRunsPerHour', 'maxCostUsd', 'allowedDshBins'] },
+  { dir: 'packages/context', isRoot: false, configKeys: ['providers'] },
+  { dir: 'packages/cost', isRoot: false, configKeys: ['stateFile'] },
+  { dir: 'packages/help', isRoot: false, configKeys: ['DSH_VERSION'] },
+  { dir: 'packages/kernel', isRoot: false, configKeys: ['stateFile', 'gatewayOnly', 'legacyTools'] },
+  { dir: 'packages/kit', isRoot: false, configKeys: [] },
+  { dir: 'packages/nest', isRoot: false, configKeys: ['stateFile'] },
+  { dir: 'packages/notify', isRoot: false, configKeys: ['dedupeWindowMs', 'now'] },
+  { dir: 'packages/ring', isRoot: false, configKeys: ['subject', 'requireGrant', 'channels'] },
+  { dir: 'packages/root', isRoot: false, configKeys: ['stateFile'] },
+  { dir: 'packages/seek', isRoot: false, configKeys: ['timeoutMs'] },
+  { dir: 'packages/shell', isRoot: false, configKeys: [] },
+  { dir: 'packages/snip', isRoot: false, configKeys: ['excludeSecrets', 'ttlMs', 'maxEntries', 'maxBytes', 'stateFile', 'taintTtlMs'] },
+  { dir: 'packages/stage', isRoot: false, configKeys: ['adapter'] },
+  { dir: 'packages/trace', isRoot: false, configKeys: ['verifyRefs', 'refVerifyMode', 'verifyTimeoutMs'] },
+  { dir: 'packages/trigger', isRoot: false, configKeys: ['debounceMs', 'maxBodyBytes', 'replayWindowMs', 'cooldownMs'] },
+]
 
-const extractInstallCommands = (text) => {
-  const matches = text.match(INSTALL_RE) ?? []
-  return [...new Set(matches.map((m) => m.replace(/\s+#.*$/u, '').trim()).filter(Boolean))]
-}
-
-const extractConfigSection = (text) => {
-  const lines = text.split(/\r?\n/u)
-  const start = lines.findIndex((line) => CONFIG_HEADING_RE.test(line.trim()))
-  if (start === -1) return null
-  const end = lines.findIndex((line, idx) => idx > start && /^##\s+/u.test(line))
-  return lines.slice(start + 1, end === -1 ? undefined : end)
-}
-
-const extractTableKeys = (sectionLines) => {
-  const keys = []
-  let hasTable = false
-  for (let i = 0; i < sectionLines.length; i++) {
-    const line = sectionLines[i].trim()
-    if (!line.startsWith('|')) continue
-    const nextLine = (sectionLines[i + 1] ?? '').trim()
-    if (SEPARATOR_ROW_RE.test(nextLine)) {
-      hasTable = true
-      i++
-      continue
-    }
-    if (SEPARATOR_ROW_RE.test(line)) continue
-    hasTable = true
-    const cells = line.split('|').map((cell) => cell.trim())
-    const rawKey = cells[1]
-    if (!rawKey || /^[\s:-]+$/u.test(rawKey)) continue
-    const normalized = rawKey.replace(/[*_`]/gu, '').trim().toLowerCase()
-    if (HEADER_CELLS.has(normalized)) continue
-    const tokens = [...rawKey.matchAll(/`([^`]+)`/gu)].map((m) => m[1].trim()).filter(Boolean)
-    if (tokens.length > 0) keys.push(...tokens)
-    else keys.push(rawKey.replace(/[*_]/gu, '').trim())
-  }
-  return { hasTable, keys: [...new Set(keys)] }
-}
-
-const extractProseConfigKeys = (sectionLines) => {
-  const keys = []
+function countH2(text) {
   let inFence = false
-  for (const rawLine of sectionLines) {
-    const line = rawLine.trim()
-    if (line.startsWith('```')) {
+  let count = 0
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trimEnd()
+    if (/^```/.test(line.trimStart())) {
       inFence = !inFence
       continue
     }
-    if (inFence) continue
-    if (!/^[-*]\s+/u.test(line)) continue
-    const firstToken = line.match(/^[-*]\s+`([a-zA-Z0-9_.-]+)`/u)
-    if (firstToken) keys.push(firstToken[1])
+    if (!inFence && /^##\s+/.test(line)) count += 1
   }
-  return [...new Set(keys)]
+  return count
 }
 
-const extractSwitcherTargets = (text) => {
-  const matches = [...text.matchAll(/\((README(?:[-.][a-zA-Z-]+)?\.md)\)/gu)]
-  return [...new Set(matches.map((m) => m[1]))]
-}
-
-const files = discoverReadmes(root)
-const failures = []
-
-if (!files.includes('README.md')) {
-  failures.push('README.md is missing')
-}
-if (files.length < 2) {
-  failures.push(`expected at least 2 README language files, found ${files.length}`)
-}
-
-const contents = new Map()
-for (const file of files) {
-  const filePath = path.join(root, file)
-  if (!existsSync(filePath)) {
-    failures.push(`${file} is missing`)
-    continue
+function extractInstallCommands(text) {
+  const cmds = new Set()
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim()
+    if (/^(dsh plugin --profile web add\s+\S+|npm install --save-dev\s+\S+)$/.test(line)) {
+      cmds.add(line)
+    }
   }
-  const text = readFileSync(filePath, 'utf8')
-  if (text.trim() === '') {
-    failures.push(`${file} is empty`)
-    continue
-  }
-  contents.set(file, text)
+  return [...cmds].sort()
 }
 
-const sourceText = contents.get('README.md')
-if (!sourceText) {
-  console.error('readme-sync failed:')
-  for (const f of failures) console.error(`  - ${f}`)
-  process.exit(1)
+const errors = []
+
+// Root legacy README-zh.md must remain preserved on disk
+const rootLegacyZh = path.join(repoRoot, 'README-zh.md')
+if (!existsSync(rootLegacyZh)) {
+  errors.push('Root legacy README-zh.md must be preserved on disk')
 }
 
-const expectedSections = sectionCount(sourceText)
-const expectedInstalls = extractInstallCommands(sourceText)
-const sourceConfigLines = extractConfigSection(sourceText)
-const sourceTable = sourceConfigLines ? extractTableKeys(sourceConfigLines) : { hasTable: false, keys: [] }
-const sourceProseKeys = !sourceTable.hasTable && sourceConfigLines ? extractProseConfigKeys(sourceConfigLines) : []
-const expectedKeys = sourceTable.hasTable ? sourceTable.keys : sourceProseKeys
-const sourceSwitcher = extractSwitcherTargets(sourceText)
+let checkedReadmes = 0
 
-for (const file of files) {
-  const text = contents.get(file)
-  if (!text) continue
+for (const target of TARGETS) {
+  const baseDir = path.join(repoRoot, target.dir)
+  const label = target.dir === '.' ? 'root' : target.dir
 
-  const count = sectionCount(text)
-  if (count !== expectedSections) {
-    failures.push(`${file}: ${count} '## ' sections, expected ${expectedSections}`)
-  }
-
-  for (const cmd of expectedInstalls) {
-    if (!text.includes(cmd)) {
-      failures.push(`${file}: missing install command "${cmd}"`)
+  // Check market docs
+  for (const relDoc of ['docs/MARKET-zh.md', 'docs/MARKET-en.md', 'docs/SCREENSHOT-STORYBOARD.md']) {
+    if (!existsSync(path.join(baseDir, relDoc))) {
+      errors.push(`[${label}] missing ${relDoc}`)
     }
   }
 
-  if (expectedKeys.length > 0) {
-    const fileConfigLines = extractConfigSection(text)
-    const fileTable = fileConfigLines ? extractTableKeys(fileConfigLines) : { hasTable: false, keys: [] }
-    if (sourceTable.hasTable && fileTable.hasTable) {
-      const targetSet = new Set(fileTable.keys)
-      for (const key of expectedKeys) {
-        if (!targetSet.has(key)) {
-          failures.push(`${file}: missing config table key "${key}"`)
-        }
+  // Check subpackage locale & package.json#files
+  if (!target.isRoot) {
+    for (const relLoc of ['locale/zh.json', 'locale/en.json']) {
+      if (!existsSync(path.join(baseDir, relLoc))) {
+        errors.push(`[${label}] missing ${relLoc}`)
       }
-    } else {
-      for (const key of expectedKeys) {
-        if (!text.includes(`\`${key}\``) && !text.includes(key)) {
-          failures.push(`${file}: missing config key "${key}"`)
-        }
+    }
+    const pkgPath = path.join(baseDir, 'package.json')
+    const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
+    const files = Array.isArray(pkg.files) ? pkg.files : []
+    if (files.includes('README-zh.md')) {
+      errors.push(`[${label}] package.json#files must NOT include legacy README-zh.md`)
+    }
+    for (const reqEntry of [...STANDARD_READMES, 'docs', 'locale']) {
+      if (!files.includes(reqEntry)) {
+        errors.push(`[${label}] package.json#files missing "${reqEntry}"`)
       }
     }
   }
 
-  if (sourceSwitcher.length > 0) {
-    const targetLinks = extractSwitcherTargets(text)
-    if (targetLinks.length === 0) {
-      failures.push(`${file}: missing language switcher links`)
+  const baseReadmePath = path.join(baseDir, 'README.md')
+  if (!existsSync(baseReadmePath)) {
+    errors.push(`[${label}] missing README.md`)
+    continue
+  }
+  const baseText = readFileSync(baseReadmePath, 'utf8')
+  const expectedH2 = countH2(baseText)
+  const expectedInstallCmds = extractInstallCommands(baseText)
+
+  for (const file of STANDARD_READMES) {
+    const filePath = path.join(baseDir, file)
+    if (!existsSync(filePath)) {
+      errors.push(`[${label}] missing ${file}`)
+      continue
+    }
+    const text = readFileSync(filePath, 'utf8')
+    if (text.trim().length === 0) {
+      errors.push(`[${label}] ${file} is empty`)
+      continue
+    }
+    checkedReadmes += 1
+
+    if (!text.includes(CANONICAL_SWITCHER)) {
+      errors.push(`[${label}] ${file} missing canonical 11-language switcher`)
+    }
+    if (text.includes('HTTPS_SCHEME://')) {
+      errors.push(`[${label}] ${file} still contains HTTPS_SCHEME:// placeholder`)
+    }
+
+    const h2 = countH2(text)
+    if (h2 !== expectedH2) {
+      errors.push(`[${label}] ${file} h2 section count ${h2} !== ${expectedH2}`)
+    }
+
+    for (const cmd of expectedInstallCmds) {
+      if (!text.includes(cmd)) {
+        errors.push(`[${label}] ${file} missing install command: ${cmd}`)
+      }
+    }
+
+    for (const key of target.configKeys) {
+      if (!text.includes(key)) {
+        errors.push(`[${label}] ${file} missing config key: ${key}`)
+      }
     }
   }
 }
 
-if (failures.length > 0) {
-  console.error('readme-sync failed:')
-  for (const failure of failures) console.error(`  - ${failure}`)
+if (errors.length > 0) {
+  console.error('check-readme-sync: FAILED')
+  for (const err of errors) {
+    console.error(`  - ${err}`)
+  }
   process.exit(1)
 }
 
-const installSummary = expectedInstalls.length > 0 ? `${expectedInstalls.length} install command(s)` : 'install command N/A'
-console.log(`readme-sync: all ${files.length} READMEs (${files.join(', ')}) share ${expectedSections} sections, ${installSummary}, and ${expectedKeys.length} config key(s)`)
+const subpkgCount = TARGETS.filter((t) => !t.isRoot).length
+console.log(
+  `check-readme-sync: PASS (${TARGETS.length} targets, ${checkedReadmes} standard READMEs, canonical 11-language switcher, section/install/config parity, root legacy README-zh.md preserved on disk, ${subpkgCount} subpackage files[] verified)`
+)

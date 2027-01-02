@@ -1,0 +1,8 @@
+{
+  "name": "dsh-allow",
+  "title": "Allow · 可撤销能力授权中心",
+  "summary": "面向 DeepSeek Harness 的两步审批与可撤销能力授权（Grant）中心，支持次数预算、原子落盘与审计日志。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

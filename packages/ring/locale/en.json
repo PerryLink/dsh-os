@@ -1,0 +1,8 @@
+{
+  "name": "dsh-ring",
+  "title": "Ring · Approval SLA & Immutable Audit Receipts",
+  "summary": "Approval SLA, acknowledgement, escalation, and immutable audit receipts for DeepSeek Harness with opt-in, Grant-gated webhook/ntfy delivery.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

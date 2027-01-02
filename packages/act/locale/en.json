@@ -1,0 +1,8 @@
+{
+  "name": "dsh-act",
+  "title": "Act · Typed Action Bus",
+  "summary": "Typed action registry and agent-facing action bus for DeepSeek Harness with path containment, grant checks, previews, and atomic undo.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

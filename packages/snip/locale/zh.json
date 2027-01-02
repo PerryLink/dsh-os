@@ -1,0 +1,15 @@
+{
+  "name": "Snip 本地剪贴板账本",
+  "summary": "面向 DeepSeek Harness 的本地优先可检索剪贴板账本，支持密钥脱敏与可选系统采集。",
+  "tools": {
+    "snip_add": "手动写入一条剪贴板条目",
+    "snip_capture": "主动采集一次系统剪贴板",
+    "snip_watch_start": "启动系统剪贴板轮询监听",
+    "snip_watch_stop": "停止系统剪贴板轮询监听",
+    "snip_search": "检索剪贴板历史并返回 os.result/v1 结果",
+    "snip_get": "按句柄读取完整内容并签发进程内 taintToken",
+    "snip_list": "列出近期剪贴板条目摘要",
+    "snip_forget": "删除指定剪贴板条目",
+    "snip_clear": "清空剪贴板账本"
+  }
+}

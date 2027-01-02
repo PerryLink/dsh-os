@@ -1,0 +1,8 @@
+{
+  "name": "dsh-price",
+  "title": "Cost · Cost Adapter & Budget Gate",
+  "summary": "Optional cost adapter for DeepSeek Harness with meter passthrough, local USD budget ledger, and pre-flight gate.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

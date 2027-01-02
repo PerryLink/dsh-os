@@ -1,163 +1,66 @@
 # Help · `dsh-help`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Read-only install doctor and first-run wizard for the dsh-os module family.
+> 面向 `dsh-os` 模块家族的只读安装诊断与首次运行向导（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.1.0 MVP.** Host seam `ctx.help` plus three agent tools. Help reads
-the current Cordis context and returns findings and command plans; it never
-installs a package, starts a process, writes a file or contacts a network.
+`dsh-help` 提供宿主服务 `ctx.help` 与三个只读 Agent 工具。它仅读取当前 Cordis 上下文并返回诊断结果与有序安装建议，**绝不执行安装、不启动子进程、不写文件、不访问网络**。
 
-The npm name `dsh-help` was available when this package was cut (checked
-2026-11-20). It is not a renamed or scoped fallback.
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners. This is an independent community package.
-
-## Install
+## 安装
 
 ```sh
 dsh plugin --profile web add dsh-help
 ```
 
-No runtime dependencies, no build step, Node.js 22.19+ (or 24.9+).
+零第三方运行时依赖，无需构建步骤，支持 Node.js 22.19+（或 24.9+）。
 
-## Host seam
+## 宿主服务 `ctx.help`
 
 ```js
 import { apply } from 'dsh-help'
 
-const help = apply(ctx) // calls ctx.provide('help', service)
-// or consume the seam:
+const help = apply(ctx) // 调用 ctx.provide('help', service)
+// 或通过上下文获取：
 const help = ctx.get('help')
 ```
 
-`apply` returns the service and registers the tools when `ctx.tools` is
-available. The service is usable without a tool registry.
+`apply(ctx)` 返回服务实例，并在 `ctx.tools` 可用时注册三个工具；无工具注册表时服务仍可独立调用。
 
-### Service API
+| 方法 | 返回结果 |
+| --- | --- |
+| `doctor()` | Node、DSH 版本（依次读取 `ctx.get('dshVersion')` 与 `process.env.DSH_VERSION`）、11 个 `dsh-os` 模块安装状态与建议命令。 |
+| `firstRun()` | 五步快速上手流程，每步附带可执行命令文本。 |
+| `installPlan(modules)` | 按依赖顺序生成的 `dsh plugin --profile web add ...` 命令清单（支持包名、产品名或服务名）。 |
 
-| Method | Result |
-|---|---|
-| `doctor()` | Node, DSH version, installed/missing dsh-os modules and suggested commands. |
-| `firstRun()` | The five-step quickstart, each step with a command. |
-| `installPlan(modules)` | Ordered `dsh plugin --profile web add ...` steps for package, product or service names. |
+## Agent 工具
 
-## Tools
+| 工具 | 参数 | 返回 |
+| --- | --- | --- |
+| `help_doctor` | 无 | 环境健康报告、缺失模块清单与安装建议（仅当 Node 达标且无缺失模块时 `ok: true`）。 |
+| `help_first_run` | 无 | 五步快速上手指引（安装 Check、生成运行日志、比对差异、安装 Allow/Act、查看组合配置）。 |
+| `help_install_plan` | `modules: string[]` | 去重且依赖安全排序后的命令与说明（`executes: false`，空数组返回空计划与提示，未知名称抛 `E_INVALID_ARGUMENT`）。 |
 
-| Tool | Parameters | Returns |
-|---|---|---|
-| `help_doctor` | none | Health report plus missing modules and install suggestions. |
-| `help_first_run` | none | Five quickstart steps. |
-| `help_install_plan` | `modules: string[]` | Ordered commands and dependency notes; never executes them. |
+三个工具均为只读，返回无损 JSON 文本。`help_install_plan` 会确保 `Check` 优先、`Allow` 排在 `Act` 之前。
 
-All three tools are read-only and return lossless JSON rendered as one text
-block.
+## 职责边界
 
-### `help_doctor`
+- **不执行安装**：仅输出命令建议，不派生任何进程，返回体恒含 `executes: false`。
+- **不访问网络**：不请求 npm 源、插件市场或更新接口。
+- **不写入用户数据**：不修改配置档、凭据、会话或磁盘文件，仅读取 `ctx` 与 `DSH_VERSION`。
+- **无隐藏状态**：每次调用均基于当前上下文即时重算。
 
-The report contains:
-
-- `node`: `{ version, required, ok }` for the declared Node range
-  `^22.19.0 || >=24.9.0`.
-- `dsh`: `{ version, source }`, read from `ctx.get('dshVersion')` first, then
-  `process.env.DSH_VERSION`; `unknown` when neither is set. An unknown DSH
-  version is reported but does not fail the report.
-- `modules`: all eleven dsh-os modules with `installed` flags, probed through
-  `ctx.get('act' | 'allow' | 'snip' | 'check' | 'nest' | 'triggers' |
-  'evidence' | 'trace' | 'stage' | 'ring' | 'env')`.
-- `installed` / `missing`: service names and missing-module details with one
-  `dsh plugin ... add ...` command each.
-- `suggestions`: install commands for missing modules, plus a Node or DSH
-  version hint when relevant.
-- `ok`: `true` only when Node is supported and no module is missing.
-- `summary`: a one-line human-readable result.
-
-```json
-{
-  "ok": false,
-  "node": { "version": "v24.22.1", "required": "^22.19.0 || >=24.9.0", "ok": true },
-  "dsh": { "version": "0.2.2-rc.4", "source": "ctx" },
-  "installed": ["check"],
-  "missing": [
-    {
-      "product": "Allow",
-      "package": "dsh-allow",
-      "service": "allow",
-      "command": "dsh plugin --profile web add dsh-allow"
-    }
-  ],
-  "suggestions": ["dsh plugin --profile web add dsh-allow"]
-}
-```
-
-### `help_first_run`
-
-Five steps, one command each:
-
-1. Install Check: `dsh plugin --profile web add dsh-canary`
-2. Generate a run: `dsh --profile headless --json "<task>" > run-baseline.ndjson`
-3. Diff two runs: `dsh-check diff --old run-baseline.json --new run-candidate.json`
-4. Install Act and Allow: `dsh plugin --profile web add dsh-allow && dsh plugin --profile web add dsh-act`
-5. Inspect the composed profile: `dsh --dump-config`
-
-Headless emits NDJSON. Check 0.1.x diffs run JSON (`dsh.check.run/v1`), so
-normalize one environment per file before step 3; the Check runner does this
-automatically from 0.2.0.
-
-### `help_install_plan`
-
-Accepts package names (`dsh-act`), products (`Act`) or services (`act`), in any
-order. The result is deterministic and dependency-safe:
-
-- Check is independent, so it is first when requested.
-- Allow precedes Act because Act checks Allow grants.
-- Other modules keep their canonical order.
-- Duplicate aliases are collapsed; unknown names throw `E_INVALID_ARGUMENT`.
-
-```js
-const plan = ctx.get('help').installPlan(['act', 'allow'])
-// {
-//   ok: true,
-//   profile: 'web',
-//   modules: ['allow', 'act'],
-//   packages: ['dsh-allow', 'dsh-act'],
-//   commands: [
-//     'dsh plugin --profile web add dsh-allow',
-//     'dsh plugin --profile web add dsh-act'
-//   ],
-//   executes: false,
-//   ...
-// }
-```
-
-An empty array returns an empty plan with a next-step hint instead of throwing.
-
-## Boundaries
-
-- **No installation.** Help only prints commands. Nothing is spawned and the
-  plan carries `executes: false`.
-- **No network.** No registry, marketplace or update check is contacted.
-- **No user-data writes.** Help does not write profiles, credentials, sessions
-  or configuration. It only reads the `ctx` seams named above.
-- **No hidden state.** Every call recomputes the report or plan from the
-  current context.
-
-## Tests
+## 测试
 
 ```sh
 cd packages/help
 node --test
 ```
 
-The suite covers the tool surface, the empty and fully-installed doctor cases,
-the DSH version precedence, Node range checks, the five quickstart steps,
-install-plan ordering, alias dedupe, the empty plan, invalid input, and a guard
-that the runtime imports no process-spawning or network module.
+## 许可证
 
-## License
-
-MIT.
+MIT。
 
 ## DSH 兼容性
 

@@ -1,263 +1,93 @@
 # Ring · `dsh-ring`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> **Approval SLA, not a notification app.** Raise a blocking approval, page on a
-> fixed t0–t3 schedule, stop on ack, record every step as a local receipt.
+> 面向 DeepSeek Harness 的审批 SLA、确认、升级与不可变审计回执模块，支持按需启用且受 Allow Grant 门控的 webhook/ntfy 外发（仓库当前版本：`0.4.1`，npm 已登记版本：`0.4.0`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.4.0 — delivery is Grant-gated.** Cases advance only through explicit
-`tick(now)` calls, and now also through the model-facing `ring_tick` tool. By
-default every step is a local receipt and **nothing leaves the process**: no
-channel is enabled, no URL is configured and no network socket is opened. When a
-human calls `ctx.ring.configureChannels({ webhook, ntfy, console })`, `tick()`
-and `notify()` may POST through those channels — but only with an Allow Grant
-for `ring:notify`. `notify()` needs the caller's `subject`; tick uses the
-configured service `subject`. A missing Grant denies (`E_DENIED` /
-`grant_required`) or writes a `blocked` receipt instead of sending. Every
-attempted send — success or failure — writes a `delivery` receipt with a
-`dedupeKey`. **v0 still does not approve remotely** — ack is not approval,
-`ring_notify` only alerts, and the final decision still comes from the Web/host
-approval seam.
+**Ring 是审批 SLA 账本，而非通知应用，也不支持远程审批。** 默认完全离线：不启用任何渠道、不配置 URL、不打开网络套接字，所有步骤均记录为本地不可变回执。确认（`ack`）不等于批准，`ring_notify` 仅作提醒，最终放行仍由 Web/宿主审批入口完成。
 
-This is the approval-paging package, not the unrelated zero-star `dsh-ring`
-sound-effect plugin that may occupy the same npm name. The package is now the bare `dsh-ring`
-mirror is planned.
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners.
-
-## Install
+## 安装
 
 ```sh
 dsh plugin --profile web add dsh-ring
-# or
-npm install dsh-ring
 ```
 
-Requires Node 22.19+ (or Node 24.9+). No runtime dependencies.
+零第三方运行时依赖，纯 ESM，支持 Node.js 22.19+（或 24.9+）。
 
-## Service
-
-The bundle provides `ctx.ring`:
+## 宿主服务 `ctx.ring`
 
 ```js
 const kase = ctx.ring.raise({ source: 'approval', risk: 'write' })
 
-// 1. Host side: authorize egress. Ring never issues Grants itself.
-//    Plugin config for automatic tick pages: { subject: 'ring:service' }.
+// 1. 宿主侧签发外发授权（Ring 自身永不签发 Grant）
 ctx.allow.issue({ subject: 'ring:service', capability: 'ring:notify', scope: '*' })
 
-// 2. Explicit channel opt-in. This call performs no network I/O.
+// 2. 显式配置渠道（配置本身不产生网络 I/O）
 ctx.ring.configureChannels({
   webhook: { url: 'https://hooks.example.com/ring', secret: process.env.RING_HMAC_SECRET },
   ntfy: { topic: 'ring-alerts', baseUrl: 'https://ntfy.sh', priority: 'high' },
 })
 
-await ctx.ring.tick(Date.now())                            // t0: pending -> notified
+await ctx.ring.tick(Date.now())
 await ctx.ring.notify(kase.id, { channel: 'webhook', subject: 'ring:service' })
-ctx.ring.ack(kase.id, { by: 'alice@example.com' })         // ack, not approve
-ctx.ring.resolve(kase.id, { decision: 'allowed-once' })    // final decision
+ctx.ring.ack(kase.id, { by: 'alice@example.com' })
+ctx.ring.resolve(kase.id, { decision: 'allowed-once' })
 const receipts = ctx.ring.receipts(kase.id)
 ```
 
-| Method | Purpose |
-|---|---|
-| `raise({ source, risk = 'write', ttlMs?, escalationChain? })` | Create a `pending` case. `source` is free-form (`approval`, `job`, `hook`, `act`, `manual`, …). `ttlMs` defaults to 60 minutes. |
-| `configureChannels({ webhook?, ntfy?, console? })` | Replace the configured channels and return `{ channels }`. Omitted entries are disabled; `{}` clears all. Configuration alone does no network I/O. |
-| `channels()` | Configured provider names in registry order. Empty by default. |
-| `notify(caseOrId, { channel?, subject? })` | Deliver one notification through a configured channel and resolve `{ delivery, deduped? }`. Omit `channel` to use the case's current chain label. `subject` is required while `requireGrant` is on (the default) and must hold a `ring:notify` Grant; a missing subject rejects with `E_INVALID_ARGUMENT`, a missing Grant with `E_DENIED` before anything is sent or recorded. Success **and** failure append a `delivery` receipt; a repeated successful case+channel+level returns `deduped: true` without sending or writing another receipt, while a failure rejects with `E_UNAVAILABLE` after its receipt is recorded. |
-| `tick(now?)` | Async. Advance every open case to `now`; returns a Promise of `{ now, receipts, cases, deliveries }`. Automatic delivery uses the plugin-level `subject` config and the same `ring:notify` Grant; without one it writes a `blocked` receipt and skips the send. At most one catch-up escalation per case per call. Configured channels are called best-effort and share the notify dedupe set. |
-| `ack(id, { by })` | Claim the case (`acked`), stop escalation, keep a receipt. |
-| `escalate(id, { to? })` | Move to `escalated` at a chain level (`1`, `"t2"`) or record a free-form target label. Omit `to` to advance one level. |
-| `resolve(id, { decision })` | Record the human outcome (`resolved`). An expired case must be re-paged first; a decision recorded after expiry is marked `late`. |
-| `list({ status? })` | Case snapshots, optionally filtered by one status or an array of statuses. |
-| `receipts(id)` | All receipts for a case, in insertion order. |
+提供 `raise`、`configureChannels`、`channels`、`notify`、`tick`、`ack`、`escalate`、`resolve`、`list`、`get` 与 `receipts` 方法。
 
-`raise`, `ack`, `escalate` and `resolve` return a defensive copy of the case;
-`get(id)` is also available for a single snapshot.
+## 通知渠道与 Grant 门控外发
 
-## Notification channels
+- **默认离线**：渠道注册表初始为空；可通过插件配置 `channels` 或 `configureChannels({ webhook?, ntfy?, console? })` 显式开启。`webhook` 支持 HMAC `X-Ring-Signature: sha256=<hex>` 与 5 秒超时；`ntfy` 默认指向 `https://ntfy.sh`；`console` 仅输出到本地标准输出。载荷不含理由、工具参数、路径、密钥或审批回调。
+- **Grant 门控**：每次外发前调用 `ctx.get('allow').check({ subject, capability: 'ring:notify', scope: '*' })`。`requireGrant` 默认为 `true`（仅测试/迁移可设 `false`），自动 `tick()` 使用插件配置的 `subject`，无授权时写入 `blocked` 回执而非外发；`notify()` / `ring_notify` 缺少主体抛 `E_INVALID_ARGUMENT`，缺少授权抛 `E_DENIED`（`subcode: 'grant_required'`）且不写回执。
 
-**Default: offline.** The channel registry starts empty. `tick()` then writes
-the same local receipts as 0.1.x and performs no fetch. There is no implicit
-discovery of environment variables, no default ntfy topic and no default
-webhook. Passing `channels` in the plugin config is also explicit and has the
-same semantics as calling `configureChannels()`.
+## SLA 状态机与不可变回执
 
-| Provider | Transport and limits |
-|---|---|
-| `webhook` | `POST` one JSON document to `url` with `AbortSignal.timeout(5000)` (override with `timeoutMs`). With `secret`, signs the exact request body and sends `X-Ring-Signature: sha256=<hex>`. A non-2xx response, timeout or network failure rejects with `E_UNAVAILABLE`. The URL may carry a token; it is never put into the payload, receipts, errors or logs, and `url` must not embed a username/password. |
-| `ntfy` | `POST <baseUrl>/<topic>` (default `baseUrl` `https://ntfy.sh`) with ntfy's `Priority`, `Title` and optional `Actions` headers. A topic is a bearer secret: it must be 1–64 URL-safe characters and must not contain credential syntax or a password. `baseUrl` must not embed a username/password. Default off. |
-| `console` | Append one `[dsh-ring] …` line to `process.stdout`. Local only, for tests and self-hosted setups; inject `write` to capture lines. Default off. |
+- **默认阶梯**：`t0 = 0 s (local)`、`t1 = 3 min (local)`、`t2 = 10 min (webhook)`、`t3 = 30 min (voice)`，60 分钟过期（`expired`）。已 `ack` 事项停止自动升级；过期事项仅能经显式 `escalate(id, { to })` 重新唤起并标为 `late`；每次 `tick` 最多补发一条最高到期级别升级。
+- **不可变回执**：`kind` 含 `delivery`、`blocked`、`escalation`、`ack`、`decision`、`expiry`，附稳定 `dedupeKey`（`<caseId>:t<level>:<channel>`），冻结追加存储并返回防御性副本。
 
-```js
-ctx.ring.configureChannels({
-  webhook: { url: 'https://hooks.example.com/ring', secret: 'shared-secret' },
-  ntfy: { topic: 'ring-alerts', priority: 'high', actions: 'view, Open, https://example.com/inbox' },
-  console: true,
-})
-```
+## Agent 工具
 
-Escalation labels map to providers: `local` → `console`, `webhook` → `webhook`,
-`voice` → `ntfy`. A tick step whose provider is not configured is receipt-only;
-it does not fall back to an unrelated channel. `tick().deliveries` contains one
-safe record per attempted send (`{ caseId, channel, ok, error?, status?, at,
-dedupeKey }`) and a failed send never rolls back the case state. `notify()` is
-the explicit operator/model path; it records a `delivery` receipt and throws
-`E_UNAVAILABLE` on failure.
-
-No channel is a remote approval path: payloads contain the case id, source,
-risk, state, level and a short generated body. They carry no reason text, tool
-arguments, paths, diffs, webhook URL or signing secret, and no channel accepts
-an `allow` or `deny` response.
-
-## Grant-gated egress
-
-An egress attempt asks Allow before it reaches a channel:
-
-```js
-ctx.get('allow').check({ subject, capability: 'ring:notify', scope: '*' })
-```
-
-Only an active Grant for `ring:notify` whose scope covers `*` allows a send.
-Channels define **where** a page may go; Grants decide **whether** it may go.
-Configuring a channel is not an authorization, and Ring never issues a Grant
-itself (the `allow_issue` tool is host/admin-only).
-
-| Path | Subject | Without a Grant |
-|---|---|---|
-| `notify()` / `ring_notify` | `options.subject` (the tool forwards `exec.subject`) | Rejects `E_DENIED`, `subcode: 'grant_required'`, `nextTools: [{ tool: 'allow_request', args: { subject, capability: 'ring:notify' } }]`. Nothing is sent and **no receipt is written**, because the page never executed. |
-| `tick()` / `ring_tick` | plugin config `subject` | The SLA still advances, but tick appends a `blocked` receipt (`reason: 'grant_required'`, `delivered: false`) instead of calling the channel. |
-
-`ring_notify` has no subject argument on purpose: the model cannot assert an
-identity. The tool only forwards `exec.subject`, and a missing or blank subject
-fails closed with `E_INVALID_ARGUMENT` — there is no `anonymous` fallback. The
-tick path has the same rule: with no configured `subject` it records `blocked`
-and never asks Allow with an invented identity. A missing Allow service, a
-non-matching scope, a revoked/exhausted Grant or a throwing `check()` all fail
-closed.
-
-`requireGrant` defaults to `true`. Passing `requireGrant: false` in the plugin
-config restores the pre-0.4 un-gated behavior and exists only for tests and
-staged migrations; do not use it in production.
-
-```js
-// Plugin config (host-controlled): the principal used by automatic tick pages.
-apply(ctx, { subject: 'ring:service', requireGrant: true })
-
-// Host-side Grant bootstrap (trusted code, not a model tool).
-ctx.allow.issue({ subject: 'agent:planner', capability: 'ring:notify', scope: '*' })
-```
-
-## SLA and states
-
-Default chain: **t0 = 0 s (local), t1 = 3 min (local), t2 = 10 min (webhook),
-t3 = 30 min (voice)**. A case expires after 60 minutes. The chain is a full
-replacement when passed to `raise`; entries may be numbers (`afterMs`) or
-`{ level?, afterMs, channel? }`.
-
-```
-pending --t0--> notified --ack--> acked --decision--> resolved
-   |               |                |
-   +--t1..t3------> escalated ------+ (ack stops further escalation)
-any open state --expiresAt--> expired --escalate(to)--> escalated --decision--> resolved
-```
-
-- `expired` and `resolved` are not touched by later ticks.
-- Acking, escalating or resolving a closed case throws `E_STATE`.
-- Expired is terminal for direct decisions: `ack()` and `resolve()` on an
-  expired case throw `E_STATE`. The only in-place way to reopen it is an
-  explicit late page — `escalate(id, { to })` — after which a decision is
-  accepted (and marked `late`); otherwise raise a new case. `tick` never
-  revives an expired case.
-- An acked case is never escalated automatically. A late page is never
-  repeated by `tick`; later ticks leave that page open for a decision.
-- Every tick records at most one escalation receipt — the highest due level —
-  so jumping straight to t3 emits t0 plus one t3 catch-up instead of a burst.
-- Tick delivery is best-effort: a slow or failing channel does not mutate the
-  SLA state, and one failed case does not stop other cases in the same tick.
-
-## Receipts
-
-```js
-{ id, caseId, kind, at, channel?, by?, to?, source?, ok?, error?, dedupeKey?, status? }
-```
-
-`kind` is one of `delivery`, `blocked`, `escalation` (t1–t3), `ack`,
-`decision` or `expiry`. `source` separates the notify path from the SLA state
-machine:
-
-| `kind` / `source` | Written by | Fields |
-|---|---|---|
-| `delivery` / `notify` | `notify()` / `ring_notify`, **success or failure** | `caseId`, `channel` (provider name), `ok`, `error`, `at`, `dedupeKey`, and `status` when the provider reports one |
-| `delivery` / `tick` | `tick()` / `ring_tick` t0 state step | `channel` (SLA label), `to`, `delivered`, plus `ok`/`error`/`dedupeKey` when a send was attempted |
-| `blocked` / `tick` | `tick()` when the `ring:notify` Grant is missing | `channel` (SLA label), `to`, `reason: 'grant_required'`, `delivered: false` — no send happened |
-| `escalation` / `tick` | `tick()` / `ring_escalate` | `channel` (SLA label), `to`; a manual escalate has no `source` |
-
-`channel` is the recorded SLA label on tick/escalation receipts and the
-provider name on notify receipts; `by` is the acknowledging principal; `to` is
-the SLA level or explicit escalation target. `dedupeKey` is
-`<caseId>:t<level>:<channel>` and is stable across repeated attempts at one
-level/channel. Receipts record what happened, including an HTTP failure; the
-send result itself is also returned by `notify().delivery` and
-`tick().deliveries`.
-
-Receipts are immutable, append-only evidence: stored entries are frozen and
-never rewritten, and every read (and every `tick()` result) returns defensive
-copies, so mutating a returned receipt cannot change the ledger.
-
-## Agent tools
-
-| Tool | Arguments |
-|---|---|
-| `ring_raise` | `source`, optional `risk`, `ttlMs`, `escalationChain` |
-| `ring_ack` | `id`, `by` |
-| `ring_escalate` | `id`, optional `to` |
-| `ring_list` | optional `status` |
+| 工具 | 参数 |
+| --- | --- |
+| `ring_raise` | `source`，可选 `risk`、`ttlMs`、`escalationChain` |
+| `ring_ack` | `id`、`by` |
+| `ring_escalate` | `id`，可选 `to` |
+| `ring_list` | 可选 `status` |
 | `ring_receipts` | `id` |
-| `ring_channels` | — |
-| `ring_notify` | `id`, optional `channel` (the calling `exec.subject` is sent to Allow; it is not a tool argument) |
-| `ring_tick` | optional `at` (epoch ms; default: service clock) |
+| `ring_channels` | 无 |
+| `ring_notify` | `id`，可选 `channel`（主体仅转发 `exec.subject`） |
+| `ring_tick` | 可选 `at`（毫秒时间戳） |
 
-Tools are plain `ToolDefinition` objects and return `{ case }`, `{ cases }`,
-`{ receipts }`, `{ channels }`, `{ delivery }` or the tick result
-`{ now, receipts, cases, deliveries }`. `ring_notify` writes a receipt for
-success and failure; `ring_tick` lets an agent advance the SLA itself, but
-neither can approve, deny or ack. `ring_notify` can only reach channels that a
-human already configured **and** only with a `ring:notify` Grant for the
-calling subject. There is deliberately no model-facing `ring_resolve`: the
-model can raise, list, page and acknowledge, but only the human/approval seam
-records the decision.
+刻意不提供面向模型的 `ring_resolve`，确保审批结论只能由人工/宿主入口记录。
 
-## Errors
+## 错误码
 
-| Code | Meaning |
-|---|---|
-| `E_STATE` | Illegal state transition (e.g. acking a resolved case, auto-escalating an expired one) |
-| `E_NOT_FOUND` | Unknown case id |
-| `E_INPUT` | Invalid argument, risk, status, timestamp, escalation target or channel configuration |
-| `E_INVALID_ARGUMENT` | `notify()` / `ring_notify` was called without a `subject` while `requireGrant` is on |
-| `E_DENIED` | No active `ring:notify` Grant for the subject. Carries `subcode: 'grant_required'` and `nextTools` pointing at `allow_request`; nothing was sent or recorded |
-| `E_TTL` | Invalid `ttlMs` |
-| `E_CHAIN` | Invalid or duplicate escalation chain |
-| `E_UNAVAILABLE` | The requested channel is not configured, or its delivery failed/timed out |
+| 错误码 | 含义 |
+| --- | --- |
+| `E_STATE` | 非法状态流转（如对已关闭/过期事项直接 `ack` 或 `resolve`） |
+| `E_NOT_FOUND` | 未知事项 `id` |
+| `E_INPUT` | 参数、风险、状态、时间戳、升级目标或渠道配置非法 |
+| `E_INVALID_ARGUMENT` | `requireGrant` 开启时调用 `notify()`/`ring_notify` 未提供 `subject` |
+| `E_DENIED` | 缺少有效的 `ring:notify` Grant（含 `subcode: 'grant_required'`） |
+| `E_TTL` / `E_CHAIN` | 非法 `ttlMs` 或非法/重复升级链 |
+| `E_UNAVAILABLE` | 渠道未配置、投递失败或超时 |
 
-## Scope
+## 职责边界
 
-0.4.0 gates every egress path — explicit `notify()` and automatic `tick()`
-delivery — behind the Allow `ring:notify` Grant, with `requireGrant: true` by
-default and a `blocked` receipt when a tick has no Grant. 0.3.0 added delivery
-receipts, per-case/channel dedupe and the `ring_tick` tool. 0.2.0 added opt-in
-webhook, ntfy and console delivery. It remains an SLA ledger: no persistence,
-no telemetry, no inbound web server, no remote approval and no automatic
-network access. The `net` capability is declared in the manifest but is inert
-until `configureChannels()` receives a channel **and** a Grant allows the send.
-Handler failures are bounded (default 5 s) and never become an approval
-decision.
+- 无持久化、无遥测、无入站 Web 服务、无远程审批、无自动联网；外发超时默认限制 5 秒且失败永不转化为审批结论。
 
-## License
+## 测试与许可证
 
-MIT.
+```sh
+cd packages/ring
+node --test
+```
+
+许可证：MIT。
 
 ## DSH 兼容性
 

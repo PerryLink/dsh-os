@@ -1,0 +1,8 @@
+{
+  "name": "dsh-allow",
+  "title": "Allow · Revocable Capability Grants",
+  "summary": "Revocable capability grants and audit-ready two-step permission center for DeepSeek Harness with use budgets and atomic persistence.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

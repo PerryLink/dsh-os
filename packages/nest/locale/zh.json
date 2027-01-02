@@ -1,0 +1,8 @@
+{
+  "name": "dsh-nest",
+  "title": "Nest · 版本化工作区配置档账本",
+  "summary": "面向 DeepSeek Harness 的版本化工作区配置档账本，统一记录上下文、权限预设、环境引用与默认值。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

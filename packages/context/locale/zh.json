@@ -1,0 +1,8 @@
+{
+  "name": "dsh-scene",
+  "title": "Context · 只读上下文提供者协议",
+  "summary": "面向 DeepSeek Harness 的只读上下文提供者注册表与并行快照协议，支持单点故障隔离。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dsh-os-kit",
+  "title": "Kit · 六合一 dsh-os 核心元套件",
+  "summary": "纯依赖型 Cordis 元套件，一条命令安装并挂载 Act、Allow、Snip、Check、Kernel 与 Shell 六个核心模块。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

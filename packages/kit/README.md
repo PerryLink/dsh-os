@@ -1,15 +1,12 @@
 # Kit · `dsh-os-kit`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> One install for the six core dsh-os modules: Act, Allow, Snip, Check, Kernel and Shell.
+> 一条命令安装并挂载六个核心 `dsh-os` 模块：Act、Allow、Snip、Check、Kernel 与 Shell（仓库当前版本：`0.10.1`，npm 已登记版本：`0.10.0`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.5.0 experimental — dependency-only meta bundle, no business code.**
+`dsh-os-kit` 是纯依赖型 Cordis 元套件（meta bundle），不包含任何业务代码、服务或 Agent 工具；其 `index.js` 仅保留空入口以符合包规范，所有能力均由以下六个独立版本化模块提供：
 
-`dsh-os-kit` is a thin Cordis bundle. It installs six independently versioned
-modules and mounts them through one insert patch:
-
-| Module | Package | Host seam |
+| 模块 | npm 包名 | 宿主服务 |
 | --- | --- | --- |
 | Act | `dsh-act` | `ctx.act` |
 | Allow | `dsh-allow` | `ctx.allow` |
@@ -18,28 +15,19 @@ modules and mounts them through one insert patch:
 | Kernel | `dsh-os-kernel` | `ctx.kernel` |
 | Shell | `dsh-os-shell` | `ctx.osShell` |
 
-The kit registers no service, no capability and no agent tool. Its `index.js`
-is an empty plugin entry kept so the package is a valid bundle; every behavior
-belongs to the six modules above. **The kit contains no business code.**
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners.
-
-## Install all six at once
+## 一次安装全部六个模块
 
 ```sh
 dsh plugin --profile web add dsh-os-kit
 ```
 
-The kit's dependencies bring in Act, Allow, Snip, Check, Kernel and Shell, and
-its `cordis.patch.yml` mounts all six in a single `insert`. The kit ships no
-`config`, so each module keeps its own defaults and can still be overridden by
-id from the profile's patch layer.
+套件依赖会拉取全部六个模块，并通过 `cordis.patch.yml` 的单次 `insert` 挂载；套件本身不携带 `config`，各模块保留默认值并可按 id 在配置档中覆盖。
 
-## Install individually
+## 按需单独安装
 
-Every module is also a standalone package, so you can install only what you
-need:
+每个模块均独立发布，也可仅安装所需子集：
 
 ```sh
 dsh plugin --profile web add dsh-act
@@ -50,37 +38,25 @@ dsh plugin --profile web add dsh-os-kernel
 dsh plugin --profile web add dsh-os-shell
 ```
 
-Use the kit for the whole set, or install only the modules you need. Modules
-added directly to the profile remain independent of the kit.
-
-## Removing the kit
+## 移除套件
 
 ```sh
 dsh plugin --profile web remove dsh-os-kit
 ```
 
-Removing the kit does **not** affect modules you installed individually: they
-are direct profile dependencies and stay installed. Modules that only arrived
-as kit dependencies may be pruned with the kit.
+移除套件不会影响你单独安装的直接依赖模块；仅作为套件间接依赖引入的模块可随套件一并清理。
 
-## The dependency exception
+## 依赖例外说明
 
-The dsh-os module contract forbids runtime dependencies. **The kit is the
-documented exception** (`"kit": true` in its manifest): it contains no runtime
-logic, and its six `dependencies` are exactly the modules it mounts. The ranges
-are compatible semver ranges, not pins: `dsh-act ^0.3.0`, `dsh-allow ^0.4.0`,
-`dsh-snip ^0.2.0`, `dsh-canary ^0.3.0`,
-`dsh-os-kernel ^0.2.0` and `dsh-os-shell ^0.3.0`, so each
-module keeps its own release cadence.
+`dsh-os` 模块契约禁止普通模块声明运行时依赖；**Kit 是显式声明的例外**（清单含 `"kit": true`），不含运行时逻辑，其六项 `dependencies` 对应上述六个模块并采用兼容语义化范围：`dsh-act ^0.7.0`、`dsh-allow ^0.4.0`、`dsh-snip ^0.4.0`、`dsh-canary ^0.4.0`、`dsh-os-kernel ^0.6.0`、`dsh-os-shell ^0.4.0`。
 
-## Requirements
+## 运行要求
 
-Node.js 22.19+ or 24.9+, and DSH `>=0.2.1-rc.2 <0.5.0-0`. The six modules must
-be resolvable; installing the kit handles that through its dependencies.
+Node.js 22.19+（或 24.9+）及 DSH `>=0.2.1-rc.2 <0.5.0-0`。
 
-## License
+## 许可证
 
-MIT.
+MIT。
 
 ## DSH 兼容性
 

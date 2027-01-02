@@ -1,0 +1,8 @@
+{
+  "name": "dsh-os-kernel",
+  "title": "Kernel · dsh-os 薄能力内核与安全网关",
+  "summary": "提供描述符协议、注册表、旧工具桥、六个 os_* 动词、Allow 授权桥、内容哈希污点门与可选幂等日志。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

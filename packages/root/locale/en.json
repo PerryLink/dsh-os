@@ -1,0 +1,11 @@
+{
+  "name": "Root Environment Profile Ledger",
+  "summary": "Named, inheritable, explainable environment profile ledger for DeepSeek Harness that never reads or writes process.env.",
+  "tools": {
+    "root_set": "Create or replace a named environment profile (stored at agent trust and scope)",
+    "root_get": "Read a single environment profile",
+    "root_list": "List all environment profiles",
+    "root_resolve": "Resolve a profile at the agent visibility ceiling",
+    "root_explain": "Explain a key's source, overrides, or deny reason at the agent ceiling"
+  }
+}

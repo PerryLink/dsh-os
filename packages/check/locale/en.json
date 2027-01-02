@@ -1,0 +1,8 @@
+{
+  "name": "dsh-canary",
+  "title": "Check · Upgrade Regression Canary",
+  "summary": "Paired-environment regression canary for DeepSeek Harness comparing result, trajectory, cost, and approvals.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

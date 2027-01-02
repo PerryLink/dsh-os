@@ -1,42 +1,28 @@
 # Notify · `dsh-buzz`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> **Route a notification, then prove what happened.** A channel registry and a
-> local delivery ledger for DeepSeek Harness — the wiring, not the channels.
+> 面向 DeepSeek Harness 的通知渠道注册表与本地投递台账（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.1.0 — routing and ledger only.** `ctx.notify` keeps registered
-channels, routes `send()` to them and records every attempt. **No real channel
-is implemented and nothing leaves the process.** IM/webhook, desktop and
-phone/voice adapters land in **0.2.0**. **Ring can use it to send escalation
-notifications** — register an adapter and call `send()` from its tick/escalate
-path; until 0.2.0 that path only writes the ledger.
+**当前仅提供路由与投递台账，不含真实外发渠道，数据不出进程。** `ctx.notify` 维护已注册渠道、按规则路由 `send()` 并记录每次尝试（可供 Ring 等模块接入升级通知）。npm 上的 `dsh-notify` 已被其他项目占用，因此本模块以 `dsh-buzz` 发布，产品名为 **Notify**。
 
-`dsh-notify` on npm is already taken by an unrelated package, so this module
-publishes as `dsh-buzz`. Product name: **Notify**.
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners.
-
-## Install
+## 安装
 
 ```sh
 dsh plugin --profile web add dsh-buzz
-# or
-npm install dsh-buzz
 ```
 
-Requires Node 22.19+ (or Node 24.9+). No runtime dependencies.
+零第三方运行时依赖，纯 ESM，支持 Node.js 22.19+（或 24.9+）。
 
-## Service
-
-The bundle provides `ctx.notify`:
+## 宿主服务 `ctx.notify`
 
 ```js
 ctx.notify.registerChannel({
   name: 'im',
   async send({ id, channel, title, body, priority }) {
-    // Adapter owns its transport. 0.1.0 ships no adapters.
+    // 传输由外部适配器自行实现；本包不内置真实渠道
   },
 })
 
@@ -48,71 +34,53 @@ await ctx.notify.send({
   dedupeKey: 'ring:4f2c:t2',
 })
 
-ctx.notify.history(20)   // newest first
+ctx.notify.history(20) // 最新在前
 ctx.notify.clear()
 ```
 
-| Method | Purpose |
-|---|---|
-| `registerChannel({ name, send })` | Register one adapter and return `{ name }`. `send` must be a function; a duplicate name throws `E_CONFLICT`. |
-| `channels()` | Registered channel names in registration order. |
-| `send({ channel, title, body?, priority?, dedupeKey? })` | Resolve `{ delivery, deduped }` after routing one notification. `priority` is `low`, `normal`, `high` or `urgent` (default `normal`). An unknown channel rejects with `E_UNAVAILABLE` and writes nothing. |
-| `history(limit = 50)` | Delivery records, newest first, at most `limit` (1–1000). |
-| `clear()` | Empty the ledger and dedupe memory; returns `{ cleared }`. Registered channels stay mounted. |
+| 方法 | 说明 |
+| --- | --- |
+| `registerChannel({ name, send })` | 注册适配器并返回 `{ name }`；重名抛 `E_CONFLICT`。 |
+| `channels()` | 按注册顺序返回已注册渠道名。 |
+| `send({ channel, title, body?, priority?, dedupeKey? })` | 路由通知并返回 `{ delivery, deduped }`；`priority` 支持 `low`/`normal`/`high`/`urgent`（默认 `normal`）；未知渠道抛 `E_UNAVAILABLE` 且不写台账。 |
+| `history(limit = 50)` | 返回最新在前的投递记录（上限 1–1000）。 |
+| `clear()` | 清空台账与去重记忆并返回 `{ cleared }`，已注册渠道保持挂载。 |
 
-Every delivery record is:
+每条投递记录格式为 `{ id, channel, ok, error, at }`，冻结存储且读取返回副本；**适配器抛出异常时记录到台账而不向外抛出**，仅路由或参数错误会 reject。
 
-```js
-{ id, channel, ok, error, at }
+## 去重与插件配置
+
+- **`dedupeKey` 全局幂等**：默认 5 分钟去重窗口内跨渠道仅投递一次，重复调用返回原 `delivery` 与 `deduped: true` 且不再次调用适配器；失败尝试同样占位；`clear()` 清空去重状态（仅进程内，不持久化）。
+- **插件配置**：支持 `dedupeWindowMs`（正数毫秒）与 `now`（测试用时钟函数）。
+
+## Agent 工具
+
+| 工具 | 参数 | 返回 |
+| --- | --- | --- |
+| `notify_send` | `channel`、`title`，可选 `body`、`priority`、`dedupeKey` | `{ delivery, deduped }` |
+| `notify_channels` | 无 | `{ channels }` |
+| `notify_history` | 可选 `limit` | `{ history }` |
+
+## 错误码
+
+| 错误码 | 含义 |
+| --- | --- |
+| `E_UNAVAILABLE` | 请求的渠道尚未注册 |
+| `E_CONFLICT` | 渠道名已存在 |
+| `E_INVALID_ARGUMENT` | 配置、渠道、标题、正文、优先级、去重键或数量上限非法 |
+
+## 职责边界
+
+- 纯路由器与本地台账：无网络访问、无持久化、无遥测、无内置真实渠道适配器；台账仅证明本地已尝试投递，不代表远端已送达。
+
+## 测试与许可证
+
+```sh
+cd packages/notify
+node --test
 ```
 
-`ok` is `true` when the adapter resolved; `error` is `null` on success or the
-error message when the adapter threw or rejected. Stored records are frozen and
-every read returns a copy. **An adapter failure is recorded, not thrown**, so
-the ledger keeps the evidence; only routing/input errors reject.
-
-## Dedupe
-
-`dedupeKey` is an idempotency key. Inside the dedupe window (default **5
-minutes**) a key is delivered **once**, across channels: the first routed
-attempt wins and a repeat returns the original `delivery` with `deduped: true`,
-without calling the adapter or appending a record. The window is global rather
-than per-channel, and a failed attempt still consumes the key for that window.
-`clear()` forgets keys. Dedupe state is process-local and not persisted.
-
-Plugin config: `dedupeWindowMs` (positive number) and `now` (clock function for
-tests).
-
-## Agent tools
-
-| Tool | Arguments |
-|---|---|
-| `notify_send` | `channel`, `title`, optional `body`, `priority`, `dedupeKey` |
-| `notify_channels` | — |
-| `notify_history` | optional `limit` |
-
-Tools are plain `ToolDefinition` objects. `notify_send` returns
-`{ delivery, deduped }`, `notify_channels` returns `{ channels }` and
-`notify_history` returns `{ history }`.
-
-## Errors
-
-| Code | Meaning |
-|---|---|
-| `E_UNAVAILABLE` | The requested channel is not registered |
-| `E_CONFLICT` | The channel name is already registered |
-| `E_INVALID_ARGUMENT` | Bad config, channel, title, body, priority, key or limit |
-
-## Scope
-
-0.1.0 is deliberately a router and a ledger, not a notification app: it has no
-network access, no persistence, no telemetry and no bundled adapters. 0.2.0
-adds the IM (webhook), desktop and phone/voice channel implementations. The
-ledger proves what was attempted, not that a remote service accepted it.
-
-## License
-
-MIT.
+许可证：MIT。
 
 ## DSH 兼容性
 

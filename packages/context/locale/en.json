@@ -1,0 +1,8 @@
+{
+  "name": "dsh-scene",
+  "title": "Context · Read-Only Context Provider Protocol",
+  "summary": "Read-only context provider protocol for DeepSeek Harness with parallel isolated snapshots.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

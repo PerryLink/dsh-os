@@ -1,0 +1,9 @@
+{
+  "name": "OS Shell Sidebar UI",
+  "summary": "Optional web sidebar UI shell, view contribution registry, and owner-only JSON HTTP bridge for DeepSeek Harness.",
+  "tools": {
+    "os_shell_views": "List registered OS Shell views",
+    "os_shell_open": "Request opening a registered view",
+    "os_shell_close": "Request closing an open view"
+  }
+}

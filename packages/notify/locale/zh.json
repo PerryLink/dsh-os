@@ -1,0 +1,8 @@
+{
+  "name": "dsh-buzz",
+  "title": "Notify · 通知渠道注册表与本地投递台账",
+  "summary": "面向 DeepSeek Harness 的通知渠道注册表、路由分发、全局去重与本地投递台账，数据不出进程。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

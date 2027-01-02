@@ -1,0 +1,8 @@
+{
+  "name": "dsh-nest",
+  "title": "Nest · Versioned Workspace Profile Ledger",
+  "summary": "Versioned workspace profile ledger for DeepSeek Harness storing context, permission presets, environment references, and defaults.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

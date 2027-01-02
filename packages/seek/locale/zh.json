@@ -1,0 +1,10 @@
+{
+  "name": "Seek 跨源证据检索",
+  "summary": "面向 DeepSeek Harness 的跨源证据检索与可验证 dsh:// 引用解析协议。",
+  "tools": {
+    "seek_search": "跨已注册提供方检索证据并返回 os.result/v1 分页结果",
+    "seek_resolve": "按 dsh://<source>/<id> 解析单条证据详情",
+    "seek_providers": "列出当前已注册的提供方及其能力状态",
+    "seek_register_defaults": "自动探测并注册可用的第一方提供方（locator / memento / trace）"
+  }
+}

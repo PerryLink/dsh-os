@@ -1,0 +1,10 @@
+{
+  "name": "Seek Cross-Source Evidence Search",
+  "summary": "Cross-source evidence search and verifiable dsh:// reference resolution for DeepSeek Harness.",
+  "tools": {
+    "seek_search": "Search registered providers and return an os.result/v1 page",
+    "seek_resolve": "Resolve one dsh://<source>/<id> reference to its full payload",
+    "seek_providers": "List registered providers and their capabilities",
+    "seek_register_defaults": "Auto-detect and register available first-party providers (locator / memento / trace)"
+  }
+}

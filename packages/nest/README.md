@@ -1,203 +1,73 @@
 # Nest · `dsh-nest`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Versioned workspace profiles for DeepSeek Harness: context, permissions,
-> environment and defaults.
+> 面向 DeepSeek Harness 的版本化工作区配置档账本：统一记录上下文、权限预设、环境引用与会话默认值（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.1.0 (MVP). A profile ledger, not an applier.** Nest 0.1.0 records
-and versions workspace profiles, previews changes with `diff`, and resolves a
-one-step inheritance chain (`global` → workspace). It does **not** yet read
-`nest.profile.yml` from disk or apply a profile to a DSH workspace, session,
-sandbox, environment or skill set. Wiring `apply()` into `ctx.workspaceProfile`
-and session startup is scoped for **0.2.0**.
+**本模块定位为已校验的版本化配置档账本（ledger），而非运行时策略执行器。** 它支持版本化存取、`diff` 变更预览与一步继承解析（`global` → 工作区）；尚不从磁盘自动发现 `nest.profile.yml`，也不直接向 DSH 会话、沙箱或环境变量下发配置。
 
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners.
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-In one sentence: **0.1.0 is the validated, versioned ledger that 0.2.0 will
-apply.**
-
-## Install
+## 安装
 
 ```sh
 dsh plugin --profile web add dsh-nest
 ```
 
-The bundle patch mounts the plugin and provides `ctx.nest`.
+纯 ESM，零第三方运行时依赖，支持 Node.js 22.19+（或 24.9+）。
 
-## Host service
+## 宿主服务 `ctx.nest`
 
 ```js
-import { GLOBAL } from 'dsh-nest'
+import { GLOBAL, NestService } from 'dsh-nest'
 
 const nest = ctx.get('nest')
+// 或独立实例化（可选 stateFile 持久化）：
+const localNest = new NestService({ stateFile: '/path/to/nest-state.json' })
 
-nest.set(GLOBAL, {
-  contextFiles: ['AGENTS.md'],
-  permissionPreset: 'read-only',
-  defaults: { model: 'deepseek-chat', reasoning: 'high' },
-  owners: ['team:core'],
-})
-
-nest.set('/work/acme', {
-  title: 'Acme',
-  contextFiles: ['AGENTS.md', 'docs/architecture.md'],
-  permissionPreset: 'workspace-write',
-  envProfile: 'root:acme-dev',
-  defaults: { reasoning: 'max' },
-  skills: ['pdf', 'office'],
-  lifecycle: { ttlDays: 30, archiveAfterDays: 90 },
-  owners: ['team:acme'],
-})
-
-nest.get('/work/acme')      // stored record, or null
-nest.list()                 // every stored record, sorted by path
-nest.resolve('/work/acme')  // effective profile + sources (read-only)
-nest.diff('/work/acme', { title: 'Acme 2' }) // field changes, no write
-nest.remove('/work/acme')   // true when it existed
+nest.set(GLOBAL, { contextFiles: ['AGENTS.md'], permissionPreset: 'read-only' })
+nest.set('/work/acme', { title: 'Acme', envProfile: 'root:acme-dev', skills: ['pdf'] })
+nest.resolve('/work/acme') // 仅读取，合并 global -> workspace
+nest.diff('/work/acme', { title: 'Acme 2' }) // 预览字段变化，不写入
 ```
 
-`NestService` is also exported for direct use:
+提供 `set`、`get`、`list`、`resolve`、`diff`、`remove` 六个方法；未传入 `stateFile` 时全部数据仅保存在进程内存中。
 
-```js
-import { NestService } from 'dsh-nest'
+## 配置档模式与继承
 
-const nest = new NestService({ stateFile: '/path/to/nest-state.json' })
-```
+- **字段校验**：支持 `path`（规范化绝对路径或 `"global"`）、`title`、`contextFiles`、`permissionPreset`、`envProfile`（引用标识，不存明文密钥）、`defaults`（`{ model?, reasoning? }`）、`skills`、`lifecycle`（`{ ttlDays?, archiveAfterDays? }`）、`owners` 与 `version`（≥ 1 整数）。相对路径、NUL 字符、未知字段或负天数均抛带稳定 `code` 的错误。
+- **一步继承（`resolve`）**：`GLOBAL`（`"global"`）作为基础档，标量字段由工作区覆盖，`contextFiles`/`skills`/`owners` 按全局优先去重求并集，`defaults`/`lifecycle` 浅合并；若两者均不存在则抛 `E_NOT_FOUND`。
 
-With no `stateFile`, everything lives in process memory. A relative
-`stateFile` is resolved by Node's `fs` against the current working directory;
-an absolute path is recommended.
+## 版本控制、差异预览与持久化
 
-## Profile schema
+- **乐观版本控制**：新档默认 `version: 1`，每次 `set()` 整体替换记录并递增 1 步；过期或不合法版本抛 `E_VERSION` 且原记录保持不变。
+- **`diff(path, patch)`**：按 `set()` 同等规则校验并规范化输入，返回 `{ path, created, hasChanges, changes, current, next }` 而不写入。
+- **原子持久化**：配置 `stateFile` 后，每次变更经临时文件 + `rename` 以 `0600` 权限原子落盘（父目录 `0700`），内容为明文未加密 JSON；快照损坏时抛 `E_STATE_INVALID`。
 
-| Field | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `path` | string | yes | Absolute workspace path, normalized; `profile.path` may be omitted. |
-| `title` | string | no | Non-empty display title. |
-| `contextFiles` | string[] | no (default `[]`) | Paths/globs the profile would inject in 0.2.0. |
-| `permissionPreset` | string | no | Intended preset name; not enforced in 0.1.0. |
-| `envProfile` | string | no | Reference such as `root:acme-dev`; never a secret value. |
-| `defaults` | `{ model?, reasoning? }` | no | Session defaults; unknown keys rejected. |
-| `skills` | string[] | no (default `[]`) | Skill names the profile would require. |
-| `lifecycle` | `{ ttlDays?, archiveAfterDays? }` | no | Non-negative day counts; declarative only. |
-| `owners` | string[] | no (default `[]`) | Owner identifiers such as `team:acme`. |
-| `version` | integer ≥ 1 | yes in stored records | Managed by the service; see below. |
+## Agent 工具
 
-Validation rejects relative paths, NULs, non-array array fields, empty array
-entries, unknown top-level fields, unknown `defaults`/`lifecycle` keys, negative
-day counts and invalid versions. Errors carry a stable `code`.
-
-## Inheritance and `resolve`
-
-The reserved key `GLOBAL` (`"global"`) is the base profile. `resolve(path)`
-applies the **one-step** chain `global` → workspace:
-
-- scalar fields (`title`, `permissionPreset`, `envProfile`) are overridden by
-  the workspace when present;
-- `contextFiles`, `skills` and `owners` are unioned, global entries first,
-  duplicates removed;
-- `defaults` and `lifecycle` are shallow-merged key by key.
-
-The result is:
-
-```js
-{
-  path: '/work/acme',
-  sources: { global: true, workspace: true },
-  profile: { /* effective profile; path is the requested workspace */ },
-}
-```
-
-`resolve()` never writes. If only `global` exists, an unknown workspace
-resolves to the inherited base (`sources.workspace === false`). If neither
-exists, it throws `E_NOT_FOUND`. `global` itself is a valid path and resolves
-to the stored base.
-
-## Versioning
-
-- A new profile starts at `version: 1` unless an explicit positive version is
-  supplied.
-- Every overwrite advances exactly one step: `next.version === current.version + 1`.
-- `set()` replaces the whole record; it is not a patch. Omitted optional fields
-  are removed and omitted arrays reset to `[]`. Use `diff()` to preview this.
-- Pass the current version (or omit it) on overwrite. Passing the already-next
-  version is also accepted. Any other value, including a stale version, fails
-  with `E_VERSION`; the stored record is untouched.
-
-## `diff`
-
-`diff(path, patch)` validates and normalizes `patch` exactly like `set`, but
-writes nothing. It returns:
-
-```js
-{
-  path: '/work/acme',
-  created: false,          // true when no record exists yet
-  hasChanges: true,
-  changes: [{ field: 'title', from: 'Acme', to: 'Acme 2' }],
-  current: { /* stored profile, or null */ },
-  next: { /* would-be profile, including the next version */ },
-}
-```
-
-`version` is metadata, not a diffed content field. A new record always reports
-`hasChanges: true` even for an empty patch.
-
-## Persistence
-
-Set `stateFile` to enable a JSON snapshot:
-
-```js
-new NestService({ stateFile: '/var/lib/dsh/nest.json' })
-```
-
-Each mutation writes the whole ledger through a temporary file plus `rename`
-(atomic replace on the same filesystem) with mode `0600`; the parent directory
-is created with mode `0700`. The snapshot is plain JSON and **not encrypted**.
-Malformed snapshots fail with `E_STATE_INVALID` instead of being silently
-dropped.
-
-## Agent tools
-
-The plugin registers five plain-object tools (no `@deepseek-ai/dsh-tools`
-dependency):
-
-| Tool | Arguments | Result |
+| 工具 | 参数 | 返回 |
 | --- | --- | --- |
-| `nest_set` | `path` (required), `profile` (required object) | `{ profile }` |
-| `nest_get` | `path` (required) | `{ profile }`; throws `E_NOT_FOUND` |
-| `nest_list` | none | `{ profiles }` |
-| `nest_diff` | `path` (required), `patch` | the `diff()` result |
-| `nest_remove` | `path` (required) | `{ path, removed }` |
+| `nest_set` | `path`（必填）、`profile`（必填对象） | `{ profile }` |
+| `nest_get` | `path`（必填） | `{ profile }`（不存在抛 `E_NOT_FOUND`） |
+| `nest_list` | 无 | `{ profiles }` |
+| `nest_diff` | `path`（必填）、`patch` | `diff()` 结果 |
+| `nest_remove` | `path`（必填） | `{ path, removed }` |
 
-Tools accept `"global"` anywhere a path is accepted. They only touch the Nest
-ledger; they do not modify the DSH workspace, files, grants or environment.
+所有工具均接受 `"global"`，且仅操作 Nest 账本，不改动工作区文件、授权或环境变量。
 
-## What 0.1.0 does not do
+## 职责边界
 
-- No `nest.profile.yml` discovery or filesystem watching.
-- No session/workspace integration, sandbox or permission enforcement.
-- No Root, Allow or Check calls; `permissionPreset`, `envProfile`, `defaults`
-  and `lifecycle` are stored as declarations only.
-- No network I/O, background timers, encryption or multi-machine sync.
+- 不扫描 `nest.profile.yml` 或监听文件系统；不执行沙箱/权限强制；不调用 Root、Allow 或 Check；无网络 I/O、后台定时器、加密或多机同步。
 
-Those are 0.2.0+ scope. Until then, treat Nest as the validated source of truth
-for profiles, not as an active policy engine.
-
-## Development
+## 测试与许可证
 
 ```sh
 cd packages/nest
 node --test
 ```
 
-Pure ESM JavaScript, Node 22+, no runtime dependencies and no build step.
-
-## License
-
-MIT. See [LICENSE](./LICENSE).
+许可证：MIT。
 
 ## DSH 兼容性
 

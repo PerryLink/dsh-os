@@ -1,0 +1,14 @@
+{
+  "name": "Stage Display & Window Topology",
+  "summary": "Display, window, and space topology protocol with relative zone layouts and undoable intent for DeepSeek Harness.",
+  "tools": {
+    "stage_topology": "Read the current planned display and window topology",
+    "stage_layout_set": "Define or update a named relative zone layout",
+    "stage_layout_apply": "Apply a layout validated against topologyHash",
+    "stage_layout_list": "List saved layout definitions",
+    "stage_undo": "Undo the most recent layout change",
+    "stage_live_topology": "Observe live window topology via the native adapter",
+    "stage_live_move": "Move an explicitly observed window id",
+    "stage_live_resize": "Resize an explicitly observed window id"
+  }
+}

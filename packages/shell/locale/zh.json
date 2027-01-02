@@ -1,0 +1,9 @@
+{
+  "name": "OS Shell 侧边栏壳层",
+  "summary": "面向 DeepSeek Harness 的可选 Web 侧边栏 UI 壳层、视图注册表与所有者专用 JSON HTTP 桥。",
+  "tools": {
+    "os_shell_views": "列出当前已注册的 OS Shell 视图",
+    "os_shell_open": "请求打开指定视图",
+    "os_shell_close": "请求关闭指定视图"
+  }
+}

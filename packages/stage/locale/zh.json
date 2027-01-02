@@ -1,0 +1,14 @@
+{
+  "name": "Stage 显示器与窗口拓扑",
+  "summary": "面向 DeepSeek Harness 的显示器、窗口与工作区拓扑协议，支持相对分区布局与可撤销意图。",
+  "tools": {
+    "stage_topology": "读取当前规划态显示器与窗口拓扑",
+    "stage_layout_set": "定义或更新命名相对分区布局",
+    "stage_layout_apply": "校验 topologyHash 并应用布局",
+    "stage_layout_list": "列出已保存的布局方案",
+    "stage_undo": "撤销最近一次布局变更",
+    "stage_live_topology": "通过原生适配器观测实时窗口拓扑",
+    "stage_live_move": "移动已观测到的显式窗口 ID",
+    "stage_live_resize": "调整已观测到的显式窗口 ID 尺寸"
+  }
+}

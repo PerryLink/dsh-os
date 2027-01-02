@@ -1,0 +1,8 @@
+{
+  "name": "dsh-os-kernel",
+  "title": "Kernel · Thin Capability Kernel & Safety Gateway",
+  "summary": "Thin capability kernel for dsh-os with descriptor protocol, registry, legacy tool bridge, six os_* verbs, Allow grant bridge, content-hash taint gate, and optional idempotency journal.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

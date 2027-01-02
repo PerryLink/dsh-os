@@ -1,207 +1,68 @@
-# dsh-os-kernel
+# Kernel · `dsh-os-kernel`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-**A thin capability kernel for dsh-os.** It is a routing and protocol layer,
-not an OS implementation: it stores no clipboard, opens no window, runs no
-check and writes no file. Modules keep their own services, storage and tests;
-they remain independently installable and removable.
+> 面向 `dsh-os` 的薄能力内核：描述符协议、注册表、旧工具桥、六个 `os_*` 动词、Allow 授权桥、内容哈希污点门与可选幂等日志（仓库当前版本：`0.6.1`，npm 已登记版本：`0.6.0`；未发布版本不代表 npm 最新版）。
 
-```
-descriptor  ->  registry  ->  six agent verbs
-   ^              |                |
-modules register  |          os_find / os_do / os_request
-or fromTool       |          os_observe / os_help / os_status
-                  |
-       ctx.tools.schemas/get -> refreshLegacy()
+`dsh-os-kernel` 是路由与协议层，而非操作系统实现：它不保存剪贴板、不打开窗口、不执行检查、不写业务文件。各模块保持独立服务、存储与测试，可单独安装与卸载。
+
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
+
+## 安装
+
+```sh
+dsh plugin --profile web add dsh-os-kernel
 ```
 
-## What it owns
+零第三方运行时依赖，纯 ESM，支持 Node.js 22.19+（或 24.9+）。
 
-1. **Descriptor protocol** — `validateDescriptor()` / `normalizeDescriptor()`
-   over the architecture §2 fields (`id`, `title`, `summary`, `whenToUse`,
-   `whenNotToUse`, `inputSchema`, `outputSchema`, `risk`, `permissions`,
-   `cost`, `idempotency`, `examples`, `returns`, `errors`, `version`, `tags`,
-   `handler`, `ui`, `aliases`, `deprecated`, `audience`).
-2. **Registry** — `register` / `list` / `search` / `resolve` / `invoke`;
-   filters by namespace (`capability`), `risk` and `tags`; lazy
-   `{ id, meta, load }` entries; `E_CONFLICT` on id/alias/version collisions;
-   handler errors normalized to the nine `E_*` classes.
-3. **KernelService** — the registry plus `refreshLegacy({scope})` and
-   `stats()` (see below).
-4. **Gateway** — six plain host `ToolDefinition`s:
-   - `os_find({intent, riskMax?, limit?})` → compact capability cards;
-   - `os_do({id, args, preview?, idempotencyKey?, grant?})` → `os.result/v1`;
-     `write`/`execute`/`destructive` capabilities without a grant return
-     `E_DENIED` with `remediation` and `nextTools: [os_request]`; writes of
-     previously-seen taint-source text also need the `:tainted` Grant (below);
-   - `os_request({id, args, reason, tainted?})` → `ctx.allow.request` for
-     capability `cap:<descriptor.id>` (or `cap:<id>:tainted` when
-     `tainted:true`; `E_UNAVAILABLE` when Allow is absent);
-   - `os_observe({requestId?, jobId?, handle?})` → refreshes a request from
-     Allow, and when approved consumes the Grant once and caches it;
-   - `os_help({task})` → 4 steps + candidate capabilities + risks;
-   - `os_status({})` → modules, `legacy` / `capabilities` counts, health,
-     version.
+## 核心能力
 
-## Permission bridge
+1. **描述符协议**：`validateDescriptor()` / `normalizeDescriptor()` 校验并规范化能力描述符（`id`、`title`、`summary`、`whenToUse`、`whenNotToUse`、`inputSchema`、`risk`、`permissions`、`handler` 等）。
+2. **注册表与 `KernelService`**：支持 `register`、`list`、`search`、`resolve`、`invoke`、延迟加载条目、冲突报错 `E_CONFLICT`、9 类标准化错误 `E_*`，以及 `refreshLegacy({ scope })` 与 `stats()`。
+3. **六个网关动词**：`os_find`（检索能力卡片）、`os_do`（执行并返回 `os.result/v1`）、`os_request`（向 `ctx.allow` 申请 `cap:<id>` 或 `cap:<id>:tainted`）、`os_observe`（刷新并单次消费缓存授权）、`os_help`（规划步骤与风险）、`os_status`（输出模块、`legacy` / `capabilities` 计数与健康状态）。
 
-One name crosses the bridge in both directions: `cap:<descriptor.id>` (for
-example `cap:act.fs.write`). `os_request` asks Allow for it, `allowedByHost`
-checks it, and the grant cached by `os_observe` is issued for it. A plain
-`<id>` grant does not match; module-owned grants stay separate (Act uses
-`act:invoke:<action>`).
+## 权限桥与内容哈希污点门
 
-The recovery loop is closed inside the kernel:
+- **Allow 权限桥**：统一使用 `cap:<descriptor.id>`（如 `cap:act.fs.write`）贯通 `os_request` → `os_observe`（单次消费并按 `subject + id + args 指纹` 缓存）→ `os_do`，不存储明文参数。
+- **内容哈希污点门**：对 `snip_get`、`seek_resolve`、`trigger_runs` 及携带 `taintToken` 的返回文本计算 SHA-256 摘要（内存中最多保留 256 条摘要，不记录明文）。当 `act.fs.write` 写入已登记摘要时，除基础授权外还须具备 `cap:act.fs.write:tainted` 授权或有效期内（5 分钟、单次使用）的 `taintToken`，否则返回 `E_DENIED`（`subcode: "grant_required"`）。该门禁仅针对精确文本复用，不替代宿主级来源追踪或沙箱。
 
-1. `os_do` on a gated capability returns `E_DENIED` + `nextTools: [os_request]`.
-2. `os_request` creates a one-use Allow Request and records the subject and an
-   args fingerprint in memory (never the args).
-3. `os_observe` pulls the latest request from Allow; when `approved`, it calls
-   `allow.check` once, consumes the Grant and caches it (`grantAvailable`).
-4. The next `os_do` with the same id, args and subject uses that cache — no
-   host injection. The approval is gone, so a replay or exhausted Grant stays
-   `E_DENIED`. The cache is bound to `subject + id + args fingerprint`, and
-   the Allow check omits `scope` so a narrowed approval still works.
+## 幂等日志与仅网关挂载
 
-## Content-hash taint gate (0.4.0)
+- **幂等日志**：`os_do` 内存复用 `idempotencyKey`；配置 `stateFile` 后以 `0600` 权限原子写入最多 500 条 `{ argsHash, result }`（不落盘原始参数），同键异参返回 `E_CONFLICT`。
+- **仅网关挂载**：在作用域挂载（agent preset 或 `agent.ctx`）中启用 `gatewayOnly: true` 可通过 `ctx.tools.restrict` 隐藏非 `os_*` 工具，同时旧工具桥仍从全局视图枚举 `legacy.<tool>` 供 `os_find`/`os_do` 调用；全局挂载会失败关闭。旧宿主不支持 `schemas`/`get` 时可用 `legacyTools` 显式传入。
 
-`tainted: true` is a claim, not evidence. The gateway instead records the
-SHA-256 of every `text`/`content` field returned by a taint source —
-`snip_get`, `seek_resolve`, `trigger_runs` — and of text in any result that
-carries a `taintToken`. Only the digest, source id, token and timestamps are
-kept; the text is hashed and discarded, and no plaintext is logged.
-
-For `act.fs.write` (or `legacy.act_invoke` with `args.id === "fs.write"`), the
-gateway hashes `args.text` / `args.content` (nested under `args.args` for
-`act_invoke`). If the digest is registered, the write needs **the base Grant
-plus one of**:
-
-- `ctx.allow.check({ subject, capability: "cap:act.fs.write:tainted" })`,
-  normally through `os_request({ id, args, reason, tainted: true })` →
-  `os_observe` → `os_do`; or
-- a fresh `taintToken` returned with that exact text — single use, bound to
-  the digest, valid for five minutes.
-
-Otherwise `os_do` returns `E_DENIED` with `subcode: "grant_required"`,
-`details.permission: "cap:act.fs.write:tainted"` and `nextTools:
-[os_request]`. Taint evidence is stripped before the handler runs. The digest
-stays registered after its token is used or expires, so later writes still
-need the tainted Grant. The registry is in-process and bounded to 256
-digests.
-
-**Limit: exact-text reuse only.** Rewriting the content, copying a substring,
-or re-fetching it through another path yields a different digest and passes
-this gate. Full provenance needs host-supplied source metadata carried with
-the content; the kernel does not inspect model reasoning, and a module remains
-callable outside the gateway. The gate raises the cost of replaying a
-prompt-injected snippet; it is not a sandbox. Ordinary reads such as
-`act.fs.read` do not seed the registry.
-
-## Idempotency journal
-
-`os_do` reuses `idempotencyKey` in memory; `config.stateFile` makes it survive
-a restart:
-
-```js
-apply(ctx, { stateFile: '/absolute/path/kernel-idempotency.json' })
-```
-
-The journal stores `{ argsHash, result }` per subject + capability + key,
-writes atomically with mode `0600`, and is bounded to 500 entries. Args are
-never stored. A replay returns the original `OsResult` before consuming a new
-grant; different args under the same key return `E_CONFLICT`. A write failure
-keeps the result and appends a warning instead of claiming persistence.
-
-## Gateway-only mount
-
-`config.gatewayOnly: true` hides every inherited non-`os_*` tool for one agent
-scope via `ctx.tools.restrict({ deny: [...] })`. It requires a scoped mount (an
-agent preset or `agent.ctx`); a global mount fails closed because it would mask
-every agent. The legacy bridge keeps enumerating the global view, so hidden
-tools remain reachable as `legacy.<tool>` capabilities through
-`os_find`/`os_do`.
-
-See [`docs/presets/os-gateway.md`](../../docs/presets/os-gateway.md) and
-[`docs/presets/os-gateway.cordis.yml`](../../docs/presets/os-gateway.cordis.yml).
-DSH presets are plugin lists; `toolFilter` (`ToolRestriction`) is the
-subagent-level restriction, not a preset YAML key.
-
-## Mount
+## 挂载与旧工具桥
 
 ```js
 import { apply } from 'dsh-os-kernel'
-// ctx.tools must exist (inject: ['tools']); apply() provides ctx.kernel
-const kernel = apply(ctx)          // six tools registered into ctx.tools
-// Optional: apply(ctx, { gatewayOnly: true }) inside an agent preset,
-// or apply(ctx, { stateFile: '/abs/kernel-idempotency.json' }).
-await kernel.refreshLegacy()       // optional: os_find/os_status do this lazily
-kernel.register({
-  id: 'snip.search', title: 'Search clippings', summary: 'Find a copied item.',
-  whenToUse: ['The user refers to something copied earlier.'],
-  whenNotToUse: ['The user wants the current clipboard.'],
-  inputSchema: { type: 'object', additionalProperties: false, required: ['query'], properties: { query: { type: 'string' } } },
-  risk: 'read', handler: async ({ query }) => ctx.snip.search(query),
+
+const kernel = apply(ctx, {
+  // stateFile: '/absolute/path/kernel-idempotency.json',
+  // gatewayOnly: true,
+  // legacyTools: [],
 })
+await kernel.refreshLegacy() // 可选：首次 os_find / os_status 会延迟触发
 ```
 
-## Legacy tools (73+)
+`refreshLegacy({ scope })` 自动跳过 `os_*`，将其他工具以 `fromTool()` 适配为 `legacy.<tool>`（描述符始终优先于旧工具，不抢占已有别名），并统一封装为 `os.result/v1` 信封。
 
-`KernelService.refreshLegacy({scope})` bridges the old tool surface without
-touching any module:
+## 职责边界
 
-1. Enumerates visible schemas with `ctx.tools.schemas(scope)` and fetches each
-   definition with `ctx.tools.get(name, scope)`.
-2. Skips `os_*` (the kernel's own verbs) and adapts every other tool with
-   `fromTool()` as `legacy.<tool name>` (`risk` inferred from name/description;
-   `legacyOptions` overrides it).
-3. Is idempotent: repeated refreshes keep the existing entry. An occupied
-   `legacy.<name>` id is never overwritten, and an alias already owned by a
-   descriptor is not stolen — descriptors always win, the legacy entry keeps
-   its `legacy.` namespace.
-4. Silently does nothing when `ctx.tools` exposes no `schemas`/`get` (older
-   hosts); `config.legacyTools` still works as an explicit fallback.
+- **薄内核**：无业务模块、无网络访问；唯一可选持久化为 `stateFile` 幂等日志。
+- **模块解耦**：内核不导入任何业务模块；各模块可在无内核时独立运行。
+- **独立封装**：零运行时依赖，内置 `lib/envelope.js` 镜像 `os.result/v1`。
 
-`apply()` does not enumerate eagerly. The first `os_find` or `os_status` calls
-`refreshLegacy({ scope: exec.agent })`; a direct `os_do` on an unknown
-`legacy.*` id does the same. Under `gatewayOnly` the bridge enumerates the
-global view instead, because the agent's own tool view is intentionally
-restricted to the six verbs. After that the gateway searches descriptors and
-legacy tools together, so `os_find` returns top-k cards from both surfaces and
-`os_status` reports `{ legacy: N, capabilities: M, total }`.
-
-Legacy payloads are normalized through the kernel's local `ok()` / `err()`
-pair (the same `os.result/v1` / OsError envelope as the contract): a returned
-`{ ok: true, ... }` is unwrapped, `{ ok: false, error }` becomes an `OsError`,
-and raw values are wrapped. Unknown error codes are aliased to the nine
-classes with `details.legacyCode`.
-
-## Boundary
-
-- **Kernel is thin.** It has no business modules and no network. The only
-  optional persistence is the idempotency journal above.
-- **Modules stay independent.** A module may register a descriptor when the
-  kernel is present (`ctx.get('kernel')?.register`) and must still work when it
-  is absent. The kernel never imports a module.
-- **Zero runtime dependencies**, plain ESM. `lib/state.js` uses only Node
-  built-ins (`node:fs`, `node:path`) and only when `config.stateFile` is set;
-  `lib/envelope.js` mirrors `dsh-os-contract`'s `ok()`/`err()`
-  helpers instead of importing them, so the package stays standalone. Its
-  success schema remains the published `os.result/v1`.
-- **No publish** in this package's scripts; release is owned by the monorepo.
-
-## Tests
+## 测试
 
 ```sh
+cd packages/kernel
 node --test
 ```
 
-Covers descriptors, registry CRUD/conflict/search/lazy invoke, `fromTool`,
-the six verbs, legacy bridge and envelopes, the permission bridge against the
-real `dsh-allow` service (`cap:<id>`, observe refresh, one-shot grant, args
-binding), the content-hash taint gate (blocked/dual-grant/token/forged/expired/
-ordinary/recovery loop), idempotency across a restart, `gatewayOnly` and the
-shipped preset.
+## 许可证
+
+MIT。
 
 ## DSH 兼容性
 

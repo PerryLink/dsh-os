@@ -1,0 +1,8 @@
+{
+  "name": "dsh-help",
+  "title": "Help · 只读安装诊断与首次运行向导",
+  "summary": "面向 dsh-os 模块家族的只读安装诊断、首次运行指引与依赖安全排序安装命令建议。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

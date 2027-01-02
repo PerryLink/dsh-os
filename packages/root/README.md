@@ -1,40 +1,22 @@
 # Root · `dsh-runtime-env`
 
-> **SDK Library · 非 DSH 终端插件**（供开发者/架构师通过 npm 引用，无 \dsh.bundle\，不通过插件市场直接安装）
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Named, explainable environment profiles for DeepSeek Harness.
+> 面向 DeepSeek Harness 的命名、可解释环境配置档账本（仓库当前版本：`0.1.3`，npm 已登记版本：`0.1.2`；未发布版本不代表 npm 最新版）。
 
-**Status: 0.1.2 MVP：环境账本/解释器；注入在 0.2.0。**
+**Root 仅作为环境配置账本与解释器，绝不读写 `process.env`。** `ctx.env` 与五个 `root_*` 工具负责记录命名环境配置档（含继承、拒绝规则与逐键来源），并解析出单一有效视图；它不修改当前进程、Shell、子进程、代理或 `.env` 文件。
 
-Root 0.1.2 ships the Host service `ctx.env` and five `root_*` agent tools. It
-records named environment profiles with inheritance, deny rules and per-key
-provenance, and resolves them into a single effective view.
+**与 DeepSeek 无隶属关系。** DeepSeek 与 DeepSeek Harness 为其各自所有者的商标。本包为独立社区开源项目。
 
-**Root never reads or writes `process.env`.** Profiles are declarative
-ledger entries; resolving one does not apply it to the current process, a
-shell, an agent or a child process. Materialization (launcher/shell injection,
-proxy installation, credential resolution) is planned for 0.2.0. Treat this
-release as the data model and interpreter that later application layers build
-on.
-
-Root is not a dotfiles manager: it does not write shell rc files, edit the
-registry or manage `.env` files. It answers "what should the environment be,
-where did each value come from, and what was denied?".
-
-**Not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are trademarks
-of their respective owners.
-
-## Install
+## 安装
 
 ```sh
 dsh plugin --profile web add dsh-runtime-env
 ```
 
-Plain ESM, Node.js 22+, no runtime dependencies and no build step.
+纯 ESM，零第三方运行时依赖，支持 Node.js 22.19+（或 24.9+）。
 
-## Service
-
-The plugin provides `ctx.env`:
+## 宿主服务 `ctx.env`
 
 ```js
 const env = ctx.get('env')
@@ -42,7 +24,7 @@ const env = ctx.get('env')
 env.set('base', {
   vars: { NODE_ENV: 'development' },
   secretRefs: { OPENAI_API_KEY: 'cred:openai' },
-  proxy: { http: 'http://127.0.0.1:7890', noProxy: 'localhost,127.0.0.1' },
+  proxy: { https: 'https://127.0.0.1:7890', noProxy: 'localhost,127.0.0.1' },
   pathPrepend: ['/opt/homebrew/bin'],
   inherit: null,
   deny: ['AWS_*'],
@@ -58,156 +40,47 @@ env.set('acme-dev', {
   scope: 'workspace',
 })
 
-env.get('acme-dev')      // full profile (deep copy) or undefined
-env.list()               // all profiles in insertion order (deep copies)
-env.remove('acme-dev')   // true | false
-
 env.resolve('acme-dev')
 env.explain('acme-dev', 'NODE_ENV')
 ```
 
-| Method | Result |
-| --- | --- |
-| `set(name, profile)` | Normalized profile (deep copy); throws a coded error on invalid input |
-| `get(name)` | Deep copy of one profile, or `undefined` |
-| `list()` | Deep copies of all profiles, in insertion order |
-| `remove(name)` | `true` when a profile was removed, otherwise `false` |
-| `resolve(name, { layer }?)` | Effective view: `{ vars, secretRefs, proxy, pathPrepend, sources, denied }` |
-| `explain(name, key)` | Provenance of one key, or why deny removed it |
+提供 `set`、`get`、`list`、`remove`、`resolve(name, { layer }?)` 与 `explain(name, key)`，均返回深拷贝或结构化来源说明。
 
-## Profile
+## 配置档模式与解析
 
-```js
-{
-  name: 'acme-dev',                    // supplied by set(); must match if present
-  vars: { NODE_ENV: 'test' },          // Record<string, string>; keys ^[A-Z_][A-Z0-9_]*$
-  secretRefs: { TOKEN: 'cred:acme' },  // reference names only, never values
-  proxy: { http, https, noProxy },     // all optional, at least one when proxy is set
-  pathPrepend: ['./node_modules/.bin'],
-  inherit: 'base',                     // parent profile name or null
-  deny: ['AWS_*', '*_TOKEN'],          // case-insensitive glob patterns
-  trust: 'workspace',                  // user | workspace | agent (default user)
-  scope: 'workspace',                  // user | workspace | agent (defaults to trust)
-}
-```
+- **字段校验**：变量名须匹配 `^[A-Z_][A-Z0-9_]*$`；`vars` 会筛查疑似密钥（命中抛 `secret_in_vars`，应改用 `secretRefs` 引用名）；`proxy` 禁止嵌入用户名/密码；`deny` 支持大小写不敏感通配符（`A-Z a-z 0-9 _ . * -`，最长 128 字符）；未知字段直接拒绝。
+- **继承与可见性上限**：`resolve()` 按根祖先到目标顺序合并 `vars`/`secretRefs`、`proxy`（逐字段）、`pathPrepend`（去重保序）与 `deny`（并集剔除并记入 `denied`）。`{ layer }` 按 `user < workspace < agent` 限制可见性，越权抛 `layer_forbidden`；`explain()` 对被拒绝键绝不暴露其值。
 
-- Variable names must match `^[A-Z_][A-Z0-9_]*$`; values must be single-line
-  strings without control characters.
-- Values in `vars` are screened for secrets (`sk-...`, `ghp_...` /
-  `github_pat_...`, `AKIA...` / `ASIA...`, PEM private keys and
-  `password=...`). A hit fails with `secret_in_vars` and nothing is stored;
-  put a reference in `secretRefs` instead.
-- `vars` and `secretRefs` share one environment namespace, so one profile
-  cannot define the same key twice. Inheritance may move a key between the two
-  maps; the later layer wins.
-- `secretRefs` values are credential reference names, not secrets. Root never
-  resolves them and never stores a value; put secret material in the
-  credentials store, not in `vars`.
-- `proxy.http` and `proxy.https` must be single-line URLs without embedded
-  userinfo (`http://user:pass@host` is rejected).
-- `pathPrepend` entries must be non-empty single-line strings and are
-  de-duplicated.
-- `deny` patterns are limited to `A-Z a-z 0-9 _ . * -` (at most 128
-  characters); anything else fails with `invalid_deny`.
-- `inherit` may point to a profile that is registered later; a missing parent
-  fails at `resolve`/`explain` time, not at `set` time.
-- Unknown profile fields are rejected so typos do not silently disappear.
-
-## Resolution
-
-`resolve(name)` walks `inherit` links from the root ancestor to the requested
-profile and composes them in that order:
-
-1. **vars / secretRefs** — later profiles override earlier ones. The returned
-   `sources` map records the winning profile for every effective key.
-2. **proxy** — merged field by field (`http`, `https`, `noProxy`); `null` when
-   no visible profile sets any field.
-3. **pathPrepend** — inherited entries first, then the profile's own, with
-   duplicates removed while preserving order.
-4. **deny** — the union of every visible profile's patterns. Matching is
-   case-insensitive and `*` matches any run of characters. Matching keys are
-   removed from the effective result and listed in `denied`.
-
-```js
-env.resolve('acme-dev')
-// {
-//   vars: { NODE_ENV: 'test' },
-//   secretRefs: { OPENAI_API_KEY: 'cred:openai' },
-//   proxy: { http: 'http://127.0.0.1:7890', noProxy: 'localhost,127.0.0.1' },
-//   pathPrepend: ['/opt/homebrew/bin', './node_modules/.bin'],
-//   sources: { NODE_ENV: 'acme-dev', OPENAI_API_KEY: 'base' },
-//   denied: []   // e.g. ['AWS_KEY'] when a defined key matched AWS_*
-// }
-```
-
-`{ layer }` is an optional visibility ceiling. The order is
-`user < workspace < agent`: a profile is visible when its `trust` rank is at or
-below the requested layer. Resolving a profile above the ceiling fails with
-`layer_forbidden`. Omit `layer` to resolve the whole chain.
-
-`explain(name, key)` returns `{ profile, key, found, denied, deniedBy }` plus,
-when defined and not denied, `kind` (`var` or `secretRef`), `source`, `trust`,
-`scope`, `overridden` (shadowed profile names) and either `value` (vars) or
-`secretRef`. Denied keys never expose their value in `explain`.
-
-Stable error codes include `invalid_profile`, `invalid_var_name`,
-`invalid_secret_ref`, `secret_in_vars`, `invalid_proxy`, `invalid_deny`,
-`invalid_profile_name`, `profile_not_found`, `inherit_cycle`,
-`layer_forbidden`, `invalid_layer`, `state_invalid` and `state_write_failed`.
-
-## Persistence
-
-Set an optional JSON state file:
+## 持久化
 
 ```js
 apply(ctx, { stateFile: '/home/me/.dsh/root/profiles.json' })
 ```
 
-Profiles are written atomically (temporary file in the same directory, then
-rename, mode `0600`) after every successful `set`/`remove`. A failed write rolls
-the in-memory change back. The format is `{ "version": 1, "profiles": [...] }`;
-corrupt or invalid state fails loudly with `state_invalid` instead of silently
-discarding data.
+配置 `stateFile` 后每次 `set`/`remove` 以 `0600` 权限原子落盘（写失败自动回滚内存变更）；格式为 `{ "version": 1, "profiles": [...] }`，损坏状态抛 `state_invalid`。
 
-## Agent tools
+## Agent 工具
 
-| Tool | Purpose |
+| 工具 | 说明 |
 | --- | --- |
-| `root_set` | Create or replace a profile (`name` + `profile`); always stores `trust: agent`, `scope: agent` |
-| `root_get` | Read one profile; throws `profile_not_found` |
-| `root_list` | List all profiles |
-| `root_resolve` | Resolve one profile at the agent visibility ceiling (no `layer` argument) |
-| `root_explain` | Explain one key's source, overrides or deny decision at the agent ceiling |
+| `root_set` | 创建或替换配置档（固定存为 `trust: agent`、`scope: agent`） |
+| `root_get` | 读取单个配置档（不存在抛 `profile_not_found`） |
+| `root_list` | 列出所有配置档 |
+| `root_resolve` | 在 `agent` 可见性上限下解析配置档（不接受 `layer` 参数） |
+| `root_explain` | 在 `agent` 上限下解释单键来源、覆盖链或拒绝原因 |
 
-All five tools are ledger operations: they never modify `process.env`. The
-plugin injects the `tools` service for registration but the service itself is
-usable without it. The service API still accepts an explicit `layer` for
-trusted in-process callers; agent tools never accept one.
+## 职责与安全边界
 
-## Security and limitations (0.1.2)
+- 不注入环境变量、不安装代理、不解析真实凭据；`root_set` 无法创建高于 `agent` 信任级的配置档；`vars` 密钥筛查为尽力防御，不能替代专用凭据库。
 
-- No environment injection, no proxy installation, no credential resolution.
-  **Nothing in this release changes what a shell, child process or HTTP client
-  sees.**
-- `trust`/`scope` gate visibility for agent tools: `root_resolve` and
-  `root_explain` always apply the `agent` ceiling, and `root_set` cannot create
-  a higher-trust profile. In-process code that calls the service directly can
-  still pass `layer`; that path is trusted host code.
-- Values in `vars` that look like secrets are rejected. Detection is
-  best-effort, so this lowers the chance of a pasted credential landing in the
-  profile snapshot — it is not a substitute for a credential store.
-- No snapshot, diff, CLI, Settings UI, TOFU pinning or team baselines yet.
-
-## Test
+## 测试与许可证
 
 ```sh
 cd packages/root
 node --test
 ```
 
-## License
-
-MIT.
+许可证：MIT。
 
 ## DSH 兼容性
 

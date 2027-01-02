@@ -1,0 +1,8 @@
+{
+  "name": "dsh-help",
+  "title": "Help · Read-Only Install Doctor & First-Run Wizard",
+  "summary": "Read-only install diagnostics, first-run guidance, and dependency-ordered install command plans for the dsh-os module family.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

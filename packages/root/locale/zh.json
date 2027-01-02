@@ -1,0 +1,11 @@
+{
+  "name": "Root 环境配置台账",
+  "summary": "面向 DeepSeek Harness 的命名、可继承、可解释环境配置台账，绝不读写 process.env。",
+  "tools": {
+    "root_set": "创建或替换命名环境配置（固定为 agent 信任与作用域）",
+    "root_get": "读取指定环境配置",
+    "root_list": "列出全部环境配置",
+    "root_resolve": "在 agent 上限下解析环境配置的有效视图",
+    "root_explain": "在 agent 上限下解释单个键的来源、覆盖或拒绝原因"
+  }
+}

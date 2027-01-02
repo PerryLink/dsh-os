@@ -1,0 +1,15 @@
+{
+  "name": "Snip Local Clipboard Ledger",
+  "summary": "Local-first searchable clipboard ledger with secret redaction and opt-in OS capture for DeepSeek Harness.",
+  "tools": {
+    "snip_add": "Manually add a clipboard entry",
+    "snip_capture": "Capture once from the OS clipboard",
+    "snip_watch_start": "Start polling the OS clipboard",
+    "snip_watch_stop": "Stop polling the OS clipboard",
+    "snip_search": "Search clipboard history in an os.result/v1 envelope",
+    "snip_get": "Read full content by handle and mint a process-local taintToken",
+    "snip_list": "List recent clipboard entry summaries",
+    "snip_forget": "Remove one clipboard entry",
+    "snip_clear": "Clear the clipboard ledger"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dsh-canary",
+  "title": "Check · 升级金丝雀回归检测器",
+  "summary": "面向 DeepSeek Harness 的四维成对运行回归检测器（结果/轨迹/成本/审批），支持 CLI 与 Cordis 插件集成。",
+  "meta": {
+    "detail": "docs/MARKET-zh.md"
+  }
+}

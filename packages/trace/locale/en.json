@@ -1,0 +1,13 @@
+{
+  "name": "Trace Memory Governance",
+  "summary": "Auditable in-memory long-term memory governance with provenance, conflict protection, and ref verification for DeepSeek Harness.",
+  "tools": {
+    "trace_remember": "Store or update a memory entry with provenance, confidence, and sensitivity",
+    "trace_search": "Search active memory entries",
+    "trace_forget": "Forget an entry while leaving a text-free tombstone",
+    "trace_list": "List current memory entries and governance state",
+    "trace_import_memento": "Import records from dsh-memento",
+    "trace_export_memento": "Export governed memory in trace-export-v1 / Memento format",
+    "trace_adapter_status": "Inspect Memento adapter and ref-verification status"
+  }
+}

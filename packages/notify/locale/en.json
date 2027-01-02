@@ -1,0 +1,8 @@
+{
+  "name": "dsh-buzz",
+  "title": "Notify · Channel Registry & Local Delivery Ledger",
+  "summary": "Channel registry, routing, global deduplication, and in-process delivery ledger for DeepSeek Harness notifications.",
+  "meta": {
+    "detail": "docs/MARKET-en.md"
+  }
+}

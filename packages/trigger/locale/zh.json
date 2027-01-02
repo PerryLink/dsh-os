@@ -1,0 +1,13 @@
+{
+  "name": "Trigger 事件触发织网",
+  "summary": "面向 DeepSeek Harness 的内存事件触发织网，支持去重、条件 DSL、冷却与 agent/fs/webhook 事件源。",
+  "tools": {
+    "trigger_register": "注册带事件匹配、条件 DSL 与 cooldownMs 的触发器",
+    "trigger_list": "列出已注册触发器",
+    "trigger_fire": "手动触发一次事件（无污染标记）",
+    "trigger_runs": "查看近期触发执行记录与 2 KiB 脱敏载荷投影",
+    "trigger_sources": "列出 agent / fs / webhook 事件源状态",
+    "trigger_source_start": "启动指定事件源",
+    "trigger_source_stop": "停止指定事件源"
+  }
+}
