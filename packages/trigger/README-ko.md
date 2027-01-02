@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 중복 제거, 조건 DSL, 쿨다운 및 `agent` / `fs` / `webhook` 소스를 지원하는 DeepSeek Harness용 인메모리 이벤트-액션 트리거 패브릭(현재 저장소 버전: `0.4.1`, npm 등록 버전: `0.4.0`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> 중복 제거, 조건 DSL, 쿨다운 및 `agent` / `fs` / `webhook` 소스를 지원하는 DeepSeek Harness용 인메모리 이벤트-액션 트리거 패브릭(현재 저장소 버전: `0.4.2`, npm 등록 버전: `0.4.1`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **Trigger는 `ctx.triggers`와 7개의 `trigger_*` 도구를 통해 이벤트를 액션으로 라우팅하며, 중복 제거가 포함된 at-least-once 전달, 트리거별 `cooldownMs`, 2 KiB 제한 마스킹 페이로드 투영 및 소스 오염 전파를 제공합니다.**
 

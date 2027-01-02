@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Concesiones de capacidades revocables (Grants) y centro de permisos auditable para DeepSeek Harness (versión actual del repositorio: `0.4.1`; versión registrada publicada: `0.4.0` — las versiones no publicadas no se presentan como la última versión de npm).
+> Concesiones de capacidades revocables (Grants) y centro de permisos auditable para DeepSeek Harness (versión actual del repositorio: `0.4.2`; versión registrada publicada: `0.4.1` — las versiones no publicadas no se presentan como la última versión de npm).
 
 `dsh-allow` expone el punto de conexión `ctx.allow` y herramientas de modelo (`request`/`wait`/`list`/`check`), en memoria por defecto con persistencia JSON atómica opcional (`fsync`). Las aprobaciones siguen un protocolo en dos pasos: el modelo solo puede crear una `Request` pendiente, únicamente un humano decide con `approve`/`deny`, y la aprobación emite en la misma escritura atómica un `Grant` con presupuesto de usos (1 por defecto, consumido atómicamente antes de ejecutar la acción).
 

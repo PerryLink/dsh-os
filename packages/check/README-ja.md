@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けのアップグレード回帰カナリア検出ツール（リポジトリ現在バージョン：`0.4.1`、npm 登録済みバージョン：`0.4.0`。未公開バージョンを npm 最新版とは主張しません）。
+> DeepSeek Harness 向けのアップグレード回帰カナリア検出ツール（リポジトリ現在バージョン：`0.4.2`、npm 登録済みバージョン：`0.4.1`。未公開バージョンを npm 最新版とは主張しません）。
 
 `dsh-canary`（製品名 **Check**）は**アップデート確認ツールではなくアップグレードカナリア**です。ベースラインと候補の 2 回の実行を `result`・`trajectory`・`cost`・`approvals` の 4 軸で比較し、実際の回帰時のみ CI を失敗させます。`check_compare` は `dsh.check.diff/v1` に有界 `os.result/v1` エンベロープを付加し、`dsh-check run` はタスクごとに `dsh --profile headless --json` を実行します（実ランナーには DSH checkout/CLI とモデルキーが必要、`check_run` は Allow Grant・予算・監査対象）。
 

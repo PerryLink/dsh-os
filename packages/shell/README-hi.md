@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness के लिए वैकल्पिक वेब साइडबार UI शेल, व्यू रजिस्ट्री और स्वामी-केवल JSON HTTP ब्रिज (वर्तमान रिपो संस्करण: `0.4.1`; पंजीकृत npm संस्करण: `0.4.0`; अप्रकाशित रिपो संस्करण npm नवीनतम नहीं हैं)।
+> DeepSeek Harness के लिए वैकल्पिक वेब साइडबार UI शेल, व्यू रजिस्ट्री और स्वामी-केवल JSON HTTP ब्रिज (वर्तमान रिपो संस्करण: `0.4.2`; पंजीकृत npm संस्करण: `0.4.1`; अप्रकाशित रिपो संस्करण npm नवीनतम नहीं हैं)।
 
 **OS Shell बिना बिल्ड चरण के `ctx.osShell` व्यू रजिस्ट्री, हस्तलिखित React क्लाइंट बंडल (`ui/client.js`, `dsh.client.platform: "web"`) और स्वामी-केवल JSON HTTP ब्रिज प्रदान करता है।** इसका **OS** साइडबार पैनल Approvals, Activity, Act, Snip और Check के पाँच टैब एक साथ लाता है।
 

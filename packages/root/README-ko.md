@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness용 이름 기반·설명 가능한 환경 프로필 원장(현재 저장소 버전: `0.1.3`, npm 등록 버전: `0.1.2`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> DeepSeek Harness용 이름 기반·설명 가능한 환경 프로필 원장(현재 저장소 버전: `0.1.4`, npm 등록 버전: `0.1.3`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **Root는 환경 프로필 원장이자 해석기이며 `process.env`를 읽거나 쓰지 않습니다.** `ctx.env`와 5개의 `root_*` 도구는 상속, 거부 규칙, 키별 출처가 포함된 이름 기반 프로필을 기록하고 프로세스·셸·프록시·`.env` 파일을 변경하지 않은 채 단일 유효 뷰로 해석합니다.
 

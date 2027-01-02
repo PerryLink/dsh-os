@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Optional web sidebar UI shell, view contribution registry, and owner-only JSON HTTP bridge for DeepSeek Harness (current repo version: `0.4.1`; registered npm version: `0.4.0`; unpublished repo versions are not npm latest).
+> Optional web sidebar UI shell, view contribution registry, and owner-only JSON HTTP bridge for DeepSeek Harness (current repo version: `0.4.2`; registered npm version: `0.4.1`; unpublished repo versions are not npm latest).
 
 **OS Shell provides a `ctx.osShell` view registry, a hand-written React client bundle (`ui/client.js`, `dsh.client.platform: "web"`, no build step), and an owner-only JSON HTTP bridge.** Its **OS** sidebar panel brings Approvals, Activity, Act, Snip, and Check together in one surface.
 

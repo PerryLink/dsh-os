@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Adaptateur de coûts optionnel pour DeepSeek Harness : relais de compteur, registre local de budgets USD et garde pré-exécution (version actuelle du dépôt : `0.1.1` ; version enregistrée publiée : `0.1.0` — les versions non publiées ne sont pas présentées comme la dernière version npm).
+> Adaptateur de coûts optionnel pour DeepSeek Harness : relais de compteur, registre local de budgets USD et garde pré-exécution (version actuelle du dépôt : `0.1.2` ; version enregistrée publiée : `0.1.1` — les versions non publiées ne sont pas présentées comme la dernière version npm).
 
 **Ce module est un adaptateur, pas un compteur.** Associez-le à `dsh-cost-meter` pour les résumés de dépenses ; `dsh-price` (nom du produit **Cost**) gère uniquement les budgets USD locaux et la garde pré-exécution — il **ne compte jamais les tokens, ne tarife pas les appels, ne stocke pas l'historique de dépenses et n'effectue aucune requête réseau**.
 

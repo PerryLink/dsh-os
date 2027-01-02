@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの監査可能なインメモリ長期記憶ガバナンス（`dsh-memory-protocol/v1`、`trace/1`）。来歴追跡、信頼度ベース競合保護、機密伏字、`dsh://` 参照検証に対応（現在のリポジトリ版: `0.3.1`、npm 登録版: `0.3.0`。未公開のリポジトリ版は npm 最新版ではありません）。
+> DeepSeek Harness 向けの監査可能なインメモリ長期記憶ガバナンス（`dsh-memory-protocol/v1`、`trace/1`）。来歴追跡、信頼度ベース競合保護、機密伏字、`dsh://` 参照検証に対応（現在のリポジトリ版: `0.3.2`、npm 登録版: `0.3.1`。未公開のリポジトリ版は npm 最新版ではありません）。
 
 **Trace は `ctx.trace` と 7 つの `trace_*` ツールにより長期記憶へガバナンスガードレールを追加します。来歴・`ttlMs` 期限・信頼度競合保護・本文なしトゥームストーンを備え、`dsh-memento` や `dsh-seek` と任意連携できます。**
 

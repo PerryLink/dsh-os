@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的唯讀上下文提供者協定（倉庫目前版本：`0.1.1`，npm 已登記版本：`0.1.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的唯讀上下文提供者協定（倉庫目前版本：`0.1.2`，npm 已登記版本：`0.1.1`；未發布版本不代表 npm 最新版）。
 
 `dsh-scene`（產品名 **Context**）提供 `ctx.context` 提供者註冊表與並行快照契約：每個提供者可回傳 `app`、`window`、`selection`、`clipboard`、`files` 的任意子集，`snapshot()` 按提供者名稱合併並隔離單點失敗。本版本僅包含提供者協定與顯式標記的合成演示提供者，**不讀取作業系統剪貼簿**（剪貼簿歷史由 `dsh-snip` 負責），也不執行真實視窗/選區抓取。
 

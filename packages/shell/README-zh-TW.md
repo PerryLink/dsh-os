@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的可選 Web 側邊欄 UI 殼層、檢視註冊表與擁有者專用 JSON HTTP 橋接（倉庫目前版本：`0.4.1`；npm 登記版本：`0.4.0`；未發佈的倉庫版本並非 npm 最新版）。
+> 面向 DeepSeek Harness 的可選 Web 側邊欄 UI 殼層、檢視註冊表與擁有者專用 JSON HTTP 橋接（倉庫目前版本：`0.4.2`；npm 登記版本：`0.4.1`；未發佈的倉庫版本並非 npm 最新版）。
 
 **OS Shell 在不引入前端建置步驟的前提下，為 DeepSeek Harness 提供 `ctx.osShell` 檢視註冊表、手寫 React 用戶端套件（`ui/client.js`，`dsh.client.platform: "web"`）以及僅限擁有者存取的 JSON HTTP 橋接。** 側邊欄 **OS** 面板集中顯示審批、活動稽核、動作呼叫、剪貼簿與自檢五個分頁。
 

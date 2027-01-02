@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Local-first searchable clipboard ledger with `clipboard://<id>` handles, secret redaction, and opt-in OS capture for DeepSeek Harness (current repo version: `0.4.1`; registered npm version: `0.4.0`; unpublished repo versions are not npm latest).
+> Local-first searchable clipboard ledger with `clipboard://<id>` handles, secret redaction, and opt-in OS capture for DeepSeek Harness (current repo version: `0.4.2`; registered npm version: `0.4.1`; unpublished repo versions are not npm latest).
 
 **Snip maintains a searchable local clipboard history through `ctx.snip` and nine `snip_*` tools, keeping OS capture off by default, redacting secrets (`[redacted:<reason>]`), and marking every entry `tainted: true` with `taintSource: "clipboard"`.**
 

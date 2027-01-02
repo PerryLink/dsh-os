@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Schreibgeschützter Installations-Doktor und Erststart-Assistent für die `dsh-os`-Modulfamilie (aktuelle Repo-Version: `0.1.1`; registrierte npm-Version: `0.1.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Schreibgeschützter Installations-Doktor und Erststart-Assistent für die `dsh-os`-Modulfamilie (aktuelle Repo-Version: `0.1.2`; registrierte npm-Version: `0.1.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 `dsh-help` stellt den Host-Dienst `ctx.help` sowie drei schreibgeschützte Agent-Tools bereit. Es liest den aktuellen Cordis-Kontext und liefert Diagnosen sowie geordnete Befehlspläne — **ohne jemals Pakete zu installieren, Prozesse zu starten, Dateien zu schreiben oder das Netzwerk zu kontaktieren**.
 

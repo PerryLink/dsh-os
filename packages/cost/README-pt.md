@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Adaptador de custos opcional para DeepSeek Harness: passthrough de medidor, livro local de orçamentos em USD e portão pré-voo (versão atual do repositório: `0.1.1`; versão registrada publicada: `0.1.0` — versões não publicadas não são declaradas como mais recentes no npm).
+> Adaptador de custos opcional para DeepSeek Harness: passthrough de medidor, livro local de orçamentos em USD e portão pré-voo (versão atual do repositório: `0.1.2`; versão registrada publicada: `0.1.1` — versões não publicadas não são declaradas como mais recentes no npm).
 
 **Este módulo é um adaptador, não um medidor.** Use com `dsh-cost-meter` para resumos de gastos; `dsh-price` (nome do produto **Cost**) cuida apenas de orçamentos locais em USD e do portão pré-voo — **nunca conta tokens, calcula preços, guarda histórico de gastos ou faz requisições de rede**.
 

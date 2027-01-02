@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Diagnostic d'installation en lecture seule et assistant de premier démarrage pour la famille de modules `dsh-os` (version actuelle du dépôt : `0.1.1` ; version enregistrée sur npm : `0.1.0` ; les versions non publiées ne représentent pas la dernière version npm).
+> Diagnostic d'installation en lecture seule et assistant de premier démarrage pour la famille de modules `dsh-os` (version actuelle du dépôt : `0.1.2` ; version enregistrée sur npm : `0.1.1` ; les versions non publiées ne représentent pas la dernière version npm).
 
 `dsh-help` expose le service hôte `ctx.help` et trois outils d'agent en lecture seule. Il inspecte le contexte Cordis courant et renvoie des diagnostics ainsi que des plans de commandes ordonnés — **sans jamais installer de paquets, lancer de processus, écrire de fichiers ni accéder au réseau**.
 

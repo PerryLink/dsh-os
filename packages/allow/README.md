@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的可撤销能力授权（Grant）与可审计权限中心（仓库当前版本：`0.4.1`，npm 已登记版本：`0.4.0`；未发布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的可撤销能力授权（Grant）与可审计权限中心（仓库当前版本：`0.4.2`，npm 已登记版本：`0.4.1`；未发布版本不代表 npm 最新版）。
 
 `dsh-allow` 提供宿主接口 `ctx.allow` 以及面向模型的 `request`/`wait`/`list`/`check` 工具；默认内存存储，支持可选的原子 JSON 文件持久化（含 `fsync`）。审批采用两步协议：模型只能发起待审批的 `Request`，只有人类可调用 `approve`/`deny` 做出决定，且批准会在同一次原子写入中生成带次数预算（默认 1 次，执行前原子扣减）的 `Grant`。
 

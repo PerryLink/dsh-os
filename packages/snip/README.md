@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的本地优先可检索剪贴板账本，支持 `clipboard://<id>` 句柄、凭据脱敏与可选系统剪贴板采集（仓库当前版本：`0.4.1`；npm 登记版本：`0.4.0`；未发布的仓库版本并非 npm 最新版）。
+> 面向 DeepSeek Harness 的本地优先可检索剪贴板账本，支持 `clipboard://<id>` 句柄、凭据脱敏与可选系统剪贴板采集（仓库当前版本：`0.4.2`；npm 登记版本：`0.4.1`；未发布的仓库版本并非 npm 最新版）。
 
 **Snip 通过 `ctx.snip` 与九个 `snip_*` 工具维护可检索的本地剪贴板历史，默认关闭系统采集并启用密钥脱敏（`[redacted:<reason>]`），所有条目强制标记 `tainted: true` 与 `taintSource: "clipboard"`。**
 

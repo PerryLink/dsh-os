@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness를 위한 읽기 전용 컨텍스트 프로바이더 프로토콜(저장소 현재 버전: `0.1.1`, npm 등록 버전: `0.1.0` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
+> DeepSeek Harness를 위한 읽기 전용 컨텍스트 프로바이더 프로토콜(저장소 현재 버전: `0.1.2`, npm 등록 버전: `0.1.1` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
 
 `dsh-scene`(제품명 **Context**)은 `ctx.context` 프로바이더 레지스트리와 병렬 스냅샷 계약을 제공합니다. 각 프로바이더는 `app`, `window`, `selection`, `clipboard`, `files` 중 원하는 부분집합을 반환하며, `snapshot()`은 프로바이더 이름별로 병합하고 개별 오류를 격리합니다. **OS 클립보드는 절대 읽지 않습니다**(클립보드 기록은 `dsh-snip` 담당).
 

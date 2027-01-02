@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的跨源证据检索与可验证 `dsh://` 引用解析协议（仓库当前版本：`0.5.1`；npm 登记版本：`0.5.0`；未发布的仓库版本并非 npm 最新版）。
+> 面向 DeepSeek Harness 的跨源证据检索与可验证 `dsh://` 引用解析协议（仓库当前版本：`0.5.2`；npm 登记版本：`0.5.1`；未发布的仓库版本并非 npm 最新版）。
 
 **Seek 通过 `ctx.evidence` 与四个 `seek_*` 工具聚合多来源证据，为每条命中生成可验证的 `dsh://<source>/<id>` 引用，并以 `os.result/v1` 信封返回。** 所有归并命中均带 `tainted: true` 与 `taintSource` 标记，支持 `Promise.allSettled` 局部容错与可选的第一方提供方自动探测。
 

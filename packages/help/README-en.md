@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Read-only install doctor and first-run wizard for the `dsh-os` module family (current repo version: `0.1.1`; registered npm version: `0.1.0`; unpublished repo versions are not npm latest).
+> Read-only install doctor and first-run wizard for the `dsh-os` module family (current repo version: `0.1.2`; registered npm version: `0.1.1`; unpublished repo versions are not npm latest).
 
 `dsh-help` provides the `ctx.help` host seam and three read-only agent tools. It inspects the current Cordis context and returns findings and ordered command plans — **never installing packages, spawning processes, writing files, or contacting a network**.
 

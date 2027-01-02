@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的可稽核記憶體長期記憶治理協定（`dsh-memory-protocol/v1`、`trace/1`），支援出處追蹤、信心度衝突保護、敏感遮罩與 `dsh://` 引用驗證（倉庫目前版本：`0.3.1`；npm 登記版本：`0.3.0`；未發佈的倉庫版本並非 npm 最新版）。
+> 面向 DeepSeek Harness 的可稽核記憶體長期記憶治理協定（`dsh-memory-protocol/v1`、`trace/1`），支援出處追蹤、信心度衝突保護、敏感遮罩與 `dsh://` 引用驗證（倉庫目前版本：`0.3.2`；npm 登記版本：`0.3.1`；未發佈的倉庫版本並非 npm 最新版）。
 
 **Trace 透過 `ctx.trace` 與七個 `trace_*` 工具為長期記憶加上治理護欄：每筆記憶皆記錄來源出處與 `ttlMs` 過期時間，低信心度寫入觸發衝突保護，遺忘後僅保留無本文墓碑，並可與 `dsh-memento` 與 `dsh-seek` 協同運作。**
 

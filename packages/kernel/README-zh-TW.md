@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 `dsh-os` 的薄能力核心：描述符協定、註冊表、舊工具橋、六個 `os_*` 動詞、Allow 授權橋、內容雜湊汙點門與可選冪等日誌（倉庫目前版本：`0.6.1`，npm 已登記版本：`0.6.0`；未發布版本不代表 npm 最新版）。
+> 面向 `dsh-os` 的薄能力核心：描述符協定、註冊表、舊工具橋、六個 `os_*` 動詞、Allow 授權橋、內容雜湊汙點門與可選冪等日誌（倉庫目前版本：`0.6.2`，npm 已登記版本：`0.6.1`；未發布版本不代表 npm 最新版）。
 
 `dsh-os-kernel` 是路由與協定層，而非作業系統實作：它不保存剪貼簿、不開啟視窗、不執行檢查、不寫業務檔案。各模組維持獨立服務、儲存與測試，可單獨安裝與解除安裝。
 

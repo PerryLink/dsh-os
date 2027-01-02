@@ -13,5 +13,5 @@ Cross-source evidence search for DeepSeek Harness that unifies files, memory, an
 - Isolating untrusted cross-source snippets for downstream security policies
 
 ## Version & Compatibility
-- Current repo version: `0.5.1` (registered npm version: `0.5.0`)
+- Current repo version: `0.5.2` (registered npm version: `0.5.1`)
 - Adapted for DeepSeek Harness `0.4.0-rc.1` (`engines.dsh`: `>=0.2.1-rc.2 <0.5.0-0`), zero runtime dependencies, MIT license.

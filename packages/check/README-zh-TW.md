@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的升級金絲雀回歸檢測器（倉庫目前版本：`0.4.1`，npm 已登記版本：`0.4.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的升級金絲雀回歸檢測器（倉庫目前版本：`0.4.2`，npm 已登記版本：`0.4.1`；未發布版本不代表 npm 最新版）。
 
 `dsh-canary`（產品名 **Check**）是**升級金絲雀而非更新檢查器**：圍繞結果（result）、軌跡（trajectory）、成本（cost）與審批（approvals）四個維度比對基線與候選兩次成對執行，僅在出現真實回歸時使 CI 失敗。`check_compare` 保留 `dsh.check.diff/v1` 報告並附加有界 `os.result/v1` 信封；`dsh-check run` 透過 `dsh --profile headless --json` 逐任務執行並輸出可比對的 `run-<id>.json`（真實執行器需要 DSH checkout/CLI 與模型金鑰；Agent 工具 `check_run` 須 Allow Grant、受預算限制並記錄稽核）。
 

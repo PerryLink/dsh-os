@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness용 승인 SLA·확인·에스컬레이션·불변 감사 영수증 모듈(선택 활성화 및 Allow Grant 게이트 기반 webhook/ntfy 전송 지원; 저장소 현재 버전: `0.4.1`, npm 등록 버전: `0.4.0`; 미배포 버전은 npm 최신판이 아닙니다).
+> DeepSeek Harness용 승인 SLA·확인·에스컬레이션·불변 감사 영수증 모듈(선택 활성화 및 Allow Grant 게이트 기반 webhook/ntfy 전송 지원; 저장소 현재 버전: `0.4.2`, npm 등록 버전: `0.4.1`; 미배포 버전은 npm 최신판이 아닙니다).
 
 **Ring은 승인 SLA 원장이며 알림 앱이나 원격 승인 경로가 아닙니다.** 기본값은 완전 오프라인으로 채널 비활성·URL 미설정·소켓 미개방 상태에서 로컬 불변 영수증만 기록합니다. `ack`는 승인이 아니며 `ring_notify`는 알림만 수행하고 최종 결정은 Web/호스트 승인 지점이 담당합니다.
 

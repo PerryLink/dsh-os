@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的命名、可解释环境配置档账本（仓库当前版本：`0.1.3`，npm 已登记版本：`0.1.2`；未发布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的命名、可解释环境配置档账本（仓库当前版本：`0.1.4`，npm 已登记版本：`0.1.3`；未发布版本不代表 npm 最新版）。
 
 **Root 仅作为环境配置账本与解释器，绝不读写 `process.env`。** `ctx.env` 与五个 `root_*` 工具负责记录命名环境配置档（含继承、拒绝规则与逐键来源），并解析出单一有效视图；它不修改当前进程、Shell、子进程、代理或 `.env` 文件。
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的強型別動作註冊表與 Agent 動作匯流排（倉庫目前版本：`0.7.1`，npm 已登記版本：`0.7.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的強型別動作註冊表與 Agent 動作匯流排（倉庫目前版本：`0.7.2`，npm 已登記版本：`0.7.1`；未發布版本不代表 npm 最新版）。
 
 `dsh-act` 是**動作匯流排（action bus）**而非倉庫任務執行器：外掛只需註冊一次強型別的 `ActionDescriptor`，人類、Agent 與前端即可透過同一註冊表與同一套授權校驗、預覽（preview）及復原（undo）管線呼叫相同動作。內建動作相容 `echo` / `now` / `list`，並提供 `fs.read` / `fs.write` / `fs.list` / `fs.undo` 四個檔案系統動作，以及污點寫入雙授權門禁與有界 `os.result/v1` 回傳信封。
 

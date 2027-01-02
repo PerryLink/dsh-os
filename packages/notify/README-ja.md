@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向け通知チャネルレジストリとローカル配信台帳（リポジトリ現在版：`0.1.1`、npm 登録版：`0.1.0`；未公開版は npm 最新版ではありません）。
+> DeepSeek Harness 向け通知チャネルレジストリとローカル配信台帳（リポジトリ現在版：`0.1.2`、npm 登録版：`0.1.1`；未公開版は npm 最新版ではありません）。
 
 **ルーティングとローカル台帳のみを提供し、実チャネルは未実装・プロセス外送信なしです。** `ctx.notify` は登録済みチャネルを管理し `send()` をルーティングして各試行を記録します（Ring のエスカレーション連携にも対応）。npm 上の `dsh-notify` は別プロジェクトが使用中のため、製品名 **Notify**、パッケージ名 `dsh-buzz` として公開されています。
 

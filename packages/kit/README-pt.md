@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Uma única instalação para os seis módulos centrais do `dsh-os`: Act, Allow, Snip, Check, Kernel e Shell (versão atual do repositório: `0.10.1`; versão registrada no npm: `0.10.0`; versões não publicadas não são a mais recente no npm).
+> Uma única instalação para os seis módulos centrais do `dsh-os`: Act, Allow, Snip, Check, Kernel e Shell (versão atual do repositório: `0.10.2`; versão registrada no npm: `0.10.1`; versões não publicadas não são a mais recente no npm).
 
 `dsh-os-kit` é um meta-pacote Cordis somente de dependências, sem código de negócio, serviços ou ferramentas de agente. Seu `index.js` é apenas uma entrada vazia e todo o comportamento vem dos seis módulos abaixo:
 

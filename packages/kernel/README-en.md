@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Thin capability kernel for `dsh-os`: descriptor protocol, registry, legacy tool bridge, six `os_*` verbs, Allow grant bridge, content-hash taint gate, and optional idempotency journal (current repo version: `0.6.1`; registered npm version: `0.6.0`; unpublished repo versions are not npm latest).
+> Thin capability kernel for `dsh-os`: descriptor protocol, registry, legacy tool bridge, six `os_*` verbs, Allow grant bridge, content-hash taint gate, and optional idempotency journal (current repo version: `0.6.2`; registered npm version: `0.6.1`; unpublished repo versions are not npm latest).
 
 `dsh-os-kernel` is a routing and protocol layer, not an OS implementation: it stores no clipboard, opens no window, runs no check, and writes no business files. Modules retain independent services, storage, and tests and remain independently installable and removable.
 

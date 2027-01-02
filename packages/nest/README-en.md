@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Versioned workspace profile ledger for DeepSeek Harness: context, permission presets, environment references, and session defaults (current repo version: `0.1.1`; registered npm version: `0.1.0`; unpublished repo versions are not npm latest).
+> Versioned workspace profile ledger for DeepSeek Harness: context, permission presets, environment references, and session defaults (current repo version: `0.1.2`; registered npm version: `0.1.1`; unpublished repo versions are not npm latest).
 
 **This module is a validated, versioned profile ledger — not an active runtime applier.** It stores versioned workspace profiles, previews edits via `diff`, and resolves one-step inheritance (`global` → workspace). It does not yet discover `nest.profile.yml` or apply profiles to DSH sessions, sandboxes, or environment variables.
 

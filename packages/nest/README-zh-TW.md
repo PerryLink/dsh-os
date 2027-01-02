@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的版本化工作區設定檔帳本：統一記錄上下文、權限預設、環境參照與工作階段預設值（倉庫目前版本：`0.1.1`，npm 已登記版本：`0.1.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的版本化工作區設定檔帳本：統一記錄上下文、權限預設、環境參照與工作階段預設值（倉庫目前版本：`0.1.2`，npm 已登記版本：`0.1.1`；未發布版本不代表 npm 最新版）。
 
 **本模組定位為已驗證的版本化設定檔帳本（ledger），而非執行期策略執行器。** 它支援版本化存取、`diff` 變更預覽與一步繼承解析（`global` → 工作區）；尚不從磁碟自動探索 `nest.profile.yml`，也不直接向 DSH 工作階段、沙箱或環境變數下發設定。
 

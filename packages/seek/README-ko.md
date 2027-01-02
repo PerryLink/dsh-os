@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness용 크로스-소스 증거 검색 및 검증 가능한 `dsh://` 참조 해석 프로토콜(현재 저장소 버전: `0.5.1`, npm 등록 버전: `0.5.0`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> DeepSeek Harness용 크로스-소스 증거 검색 및 검증 가능한 `dsh://` 참조 해석 프로토콜(현재 저장소 버전: `0.5.2`, npm 등록 버전: `0.5.1`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **Seek는 `ctx.evidence`와 4개의 `seek_*` 도구를 통해 여러 소스의 증거를 집계하고, 검증 가능한 `dsh://<source>/<id>` 참조를 `os.result/v1` 봉투로 반환합니다.** 병합된 모든 결과에는 `tainted: true`와 `taintSource`가 표시되며, `Promise.allSettled` 기반 부분 결과 반환과 선택적 1차 제공자 자동 감지를 지원합니다.
 

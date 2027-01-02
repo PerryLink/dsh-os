@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> `dsh-os` モジュール群向けの読み取り専用インストール診断・初回実行ウィザード（リポジトリ現在版：`0.1.1`、npm 登録版：`0.1.0`；未公開版は npm 最新版ではありません）。
+> `dsh-os` モジュール群向けの読み取り専用インストール診断・初回実行ウィザード（リポジトリ現在版：`0.1.2`、npm 登録版：`0.1.1`；未公開版は npm 最新版ではありません）。
 
 `dsh-help` はホストサービス `ctx.help` と 3 つの読み取り専用エージェントツールを提供します。現在の Cordis コンテキストを読み取って診断結果と順序付きインストール計画を返すのみで、**インストール実行・子プロセス起動・ファイル書き込み・ネットワーク通信は一切行いません**。
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Tejido en memoria de disparadores de eventos a acciones con deduplicación, DSL de condiciones, tiempos de enfriamiento y fuentes `agent` / `fs` / `webhook` para DeepSeek Harness (versión actual del repositorio: `0.4.1`; versión registrada en npm: `0.4.0`; las versiones no publicadas del repositorio no son la última en npm).
+> Tejido en memoria de disparadores de eventos a acciones con deduplicación, DSL de condiciones, tiempos de enfriamiento y fuentes `agent` / `fs` / `webhook` para DeepSeek Harness (versión actual del repositorio: `0.4.2`; versión registrada en npm: `0.4.1`; las versiones no publicadas del repositorio no son la última en npm).
 
 **Trigger enruta eventos hacia acciones mediante `ctx.triggers` y siete herramientas `trigger_*`, con entrega al menos una vez con deduplicación, `cooldownMs` por disparador, proyecciones de carga redactadas limitadas a 2 KiB y propagación de contaminación desde las fuentes.**
 

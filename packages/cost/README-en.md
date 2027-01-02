@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Optional cost adapter for DeepSeek Harness: meter passthrough plus a local USD budget ledger and pre-flight gate (repository version: `0.1.1`; published registry record: `0.1.0` — unreleased repository versions are not claimed as npm latest).
+> Optional cost adapter for DeepSeek Harness: meter passthrough plus a local USD budget ledger and pre-flight gate (repository version: `0.1.2`; published registry record: `0.1.1` — unreleased repository versions are not claimed as npm latest).
 
 **This module is an adapter, not a meter.** Pair with `dsh-cost-meter` for spend summaries; `dsh-price` (product name **Cost**) handles only local USD budgets and the pre-flight gate — it **never counts tokens, prices calls, stores spend history, or makes network requests**.
 

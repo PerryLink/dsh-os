@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 알림을 위한 채널 레지스트리 및 로컬 전달 원장(저장소 현재 버전: `0.1.1`, npm 등록 버전: `0.1.0`; 미배포 버전은 npm 최신판이 아닙니다).
+> DeepSeek Harness 알림을 위한 채널 레지스트리 및 로컬 전달 원장(저장소 현재 버전: `0.1.2`, npm 등록 버전: `0.1.1`; 미배포 버전은 npm 최신판이 아닙니다).
 
 **라우팅과 로컬 원장만 제공하며 실제 외부 채널은 구현되어 있지 않고 데이터가 프로세스 밖으로 나가지 않습니다.** `ctx.notify`는 등록된 채널을 관리하고 `send()`를 라우팅하며 모든 시도를 기록합니다. npm의 `dsh-notify`는 다른 패키지가 사용 중이므로 제품명 **Notify**, 패키지명 `dsh-buzz`로 배포됩니다.
 

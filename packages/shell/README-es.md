@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Shell de interfaz web lateral opcional, registro de vistas y puente HTTP JSON solo para el propietario en DeepSeek Harness (versión actual del repositorio: `0.4.1`; versión registrada en npm: `0.4.0`; las versiones no publicadas del repositorio no son la última en npm).
+> Shell de interfaz web lateral opcional, registro de vistas y puente HTTP JSON solo para el propietario en DeepSeek Harness (versión actual del repositorio: `0.4.2`; versión registrada en npm: `0.4.1`; las versiones no publicadas del repositorio no son la última en npm).
 
 **OS Shell ofrece un registro de vistas `ctx.osShell`, un paquete cliente React escrito a mano (`ui/client.js`, `dsh.client.platform: "web"`, sin paso de compilación) y un puente HTTP JSON exclusivo del propietario.** Su panel lateral **OS** reúne Approvals, Activity, Act, Snip y Check en un solo lugar.
 

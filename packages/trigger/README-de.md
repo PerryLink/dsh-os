@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> In-Memory-Event-zu-Aktion-Trigger-Fabric mit Deduplizierung, Bedingungs-DSL, Cooldowns und `agent` / `fs` / `webhook`-Quellen für DeepSeek Harness (aktuelle Repo-Version: `0.4.1`; registrierte npm-Version: `0.4.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> In-Memory-Event-zu-Aktion-Trigger-Fabric mit Deduplizierung, Bedingungs-DSL, Cooldowns und `agent` / `fs` / `webhook`-Quellen für DeepSeek Harness (aktuelle Repo-Version: `0.4.2`; registrierte npm-Version: `0.4.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Trigger leitet Ereignisse über `ctx.triggers` und sieben `trigger_*`-Tools an Aktionen weiter: At-least-once-Zustellung mit Deduplizierung, `cooldownMs` pro Trigger, auf 2 KiB begrenzte geschwärzte Payload-Projektion und Taint-Weitergabe von Quellen.**
 

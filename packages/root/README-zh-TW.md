@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的命名、可解釋環境設定檔帳本（倉庫目前版本：`0.1.3`，npm 已登記版本：`0.1.2`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的命名、可解釋環境設定檔帳本（倉庫目前版本：`0.1.4`，npm 已登記版本：`0.1.3`；未發布版本不代表 npm 最新版）。
 
 **Root 僅作為環境設定帳本與解譯器，絕不讀寫 `process.env`。** `ctx.env` 與五個 `root_*` 工具負責記錄命名環境設定檔（含繼承、拒絕規則與逐鍵來源），並解析出單一有效檢視；它不修改目前行程、Shell、子行程、代理或 `.env` 檔案。
 

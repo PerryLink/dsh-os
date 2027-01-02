@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Read-only context provider protocol for DeepSeek Harness (repository version: `0.1.1`; published registry record: `0.1.0` — unreleased repository versions are not claimed as npm latest).
+> Read-only context provider protocol for DeepSeek Harness (repository version: `0.1.2`; published registry record: `0.1.1` — unreleased repository versions are not claimed as npm latest).
 
 `dsh-scene` (product name **Context**) ships the `ctx.context` provider registry and parallel snapshot contract: each provider supplies any subset of `app`, `window`, `selection`, `clipboard`, and `files`, and `snapshot()` merges them by provider name with per-provider failure isolation. This release ships only the protocol and a synthetic demo provider; **Context does not read the OS clipboard** (clipboard history belongs to `dsh-snip`) and does not read real active windows or selections.
 

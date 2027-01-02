@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的本地優先可檢索剪貼簿帳本，支援 `clipboard://<id>` 句柄、憑證遮罩與可選系統剪貼簿擷取（倉庫目前版本：`0.4.1`；npm 登記版本：`0.4.0`；未發佈的倉庫版本並非 npm 最新版）。
+> 面向 DeepSeek Harness 的本地優先可檢索剪貼簿帳本，支援 `clipboard://<id>` 句柄、憑證遮罩與可選系統剪貼簿擷取（倉庫目前版本：`0.4.2`；npm 登記版本：`0.4.1`；未發佈的倉庫版本並非 npm 最新版）。
 
 **Snip 透過 `ctx.snip` 與九個 `snip_*` 工具維護可檢索的本地剪貼簿歷史，預設關閉系統擷取並啟用金鑰遮罩（`[redacted:<reason>]`），所有項目強制標記 `tainted: true` 與 `taintSource: "clipboard"`。**
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Channel registry and local delivery ledger for DeepSeek Harness notifications (current repo version: `0.1.1`; registered npm version: `0.1.0`; unpublished repo versions are not npm latest).
+> Channel registry and local delivery ledger for DeepSeek Harness notifications (current repo version: `0.1.2`; registered npm version: `0.1.1`; unpublished repo versions are not npm latest).
 
 **Routing and ledger only — no real channel is implemented and nothing leaves the process.** `ctx.notify` manages registered channels, routes `send()`, and records every attempt (and can be wired into Ring escalations). Because `dsh-notify` on npm is taken by an unrelated package, this module publishes as `dsh-buzz` under product name **Notify**.
 

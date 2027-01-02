@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的内存事件触发织网，支持去重、条件 DSL、冷却时间以及 `agent` / `fs` / `webhook` 三类真实事件源（仓库当前版本：`0.4.1`；npm 登记版本：`0.4.0`；未发布的仓库版本并非 npm 最新版）。
+> 面向 DeepSeek Harness 的内存事件触发织网，支持去重、条件 DSL、冷却时间以及 `agent` / `fs` / `webhook` 三类真实事件源（仓库当前版本：`0.4.2`；npm 登记版本：`0.4.1`；未发布的仓库版本并非 npm 最新版）。
 
 **Trigger 通过 `ctx.triggers` 与七个 `trigger_*` 工具将事件路由至动作：提供带去重的至少一次语义、按触发器隔离的 `cooldownMs` 冷却、2 KiB 上限脱敏载荷投影以及事件源污染标记传播。**
 

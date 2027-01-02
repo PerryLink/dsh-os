@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness를 위한 업그레이드 회귀 카나리 감지기(저장소 현재 버전: `0.4.1`, npm 등록 버전: `0.4.0` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
+> DeepSeek Harness를 위한 업그레이드 회귀 카나리 감지기(저장소 현재 버전: `0.4.2`, npm 등록 버전: `0.4.1` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
 
 `dsh-canary`(제품명 **Check**)는 **업데이트 체커가 아닌 업그레이드 카나리**입니다. 기준 실행과 후보 실행을 `result`, `trajectory`, `cost`, `approvals` 4개 차원으로 비교해 실제 회귀가 발생할 때만 CI를 실패시킵니다. `check_compare`는 `dsh.check.diff/v1`에 유계 `os.result/v1` 봉투를 추가하며, `dsh-check run`은 태스크마다 `dsh --profile headless --json`을 실행합니다(실제 러너에는 DSH checkout/CLI와 모델 키가 필요하며 `check_run`은 Allow Grant·예산·감사 대상).
 

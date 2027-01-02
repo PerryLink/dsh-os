@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Gobernanza auditable de memoria a largo plazo en memoria (`dsh-memory-protocol/v1`, `trace/1`) con procedencia, protección de conflictos por confianza, redacción de secretos y verificación de referencias `dsh://` para DeepSeek Harness (versión actual del repositorio: `0.3.1`; versión registrada en npm: `0.3.0`; las versiones no publicadas del repositorio no son la última en npm).
+> Gobernanza auditable de memoria a largo plazo en memoria (`dsh-memory-protocol/v1`, `trace/1`) con procedencia, protección de conflictos por confianza, redacción de secretos y verificación de referencias `dsh://` para DeepSeek Harness (versión actual del repositorio: `0.3.2`; versión registrada en npm: `0.3.1`; las versiones no publicadas del repositorio no son la última en npm).
 
 **Trace añade controles de gobernanza a la memoria a largo plazo mediante `ctx.trace` y siete herramientas `trace_*`: procedencia, caducidad `ttlMs`, protección contra sobrescrituras de menor confianza, lápidas sin texto al olvidar e integración opcional con `dsh-memento` y `dsh-seek`.**
 

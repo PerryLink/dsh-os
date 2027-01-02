@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Benanntes, nachvollziehbares Umgebungsprofil-Ledger für DeepSeek Harness (aktuelle Repo-Version: `0.1.3`; registrierte npm-Version: `0.1.2`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Benanntes, nachvollziehbares Umgebungsprofil-Ledger für DeepSeek Harness (aktuelle Repo-Version: `0.1.4`; registrierte npm-Version: `0.1.3`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Root ist ein Umgebungsprofil-Ledger und Interpreter — es liest oder schreibt niemals `process.env`.** `ctx.env` und fünf `root_*`-Tools erfassen benannte Profile mit Vererbung, Sperrregeln und Herkunft pro Schlüssel und lösen sie in eine effektive Sicht auf, ohne Prozesse, Shells, Proxys oder `.env`-Dateien zu verändern.
 

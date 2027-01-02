@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registre typé d'actions et bus d'actions orienté agent pour DeepSeek Harness (version actuelle du dépôt : `0.7.1` ; version enregistrée publiée : `0.7.0` — les versions non publiées du dépôt ne sont pas présentées comme la dernière version npm).
+> Registre typé d'actions et bus d'actions orienté agent pour DeepSeek Harness (version actuelle du dépôt : `0.7.2` ; version enregistrée publiée : `0.7.1` — les versions non publiées du dépôt ne sont pas présentées comme la dernière version npm).
 
 Act est un **bus d'actions**, pas un exécuteur de tâches de dépôt : les plugins enregistrent une fois des `ActionDescriptor` typés, et humains, agents et interfaces invoquent les mêmes actions via un registre unique avec contrôle de Grants, aperçu (preview) et annulation (undo). Il préserve `echo` / `now` / `list`, ajoute `fs.read` / `fs.write` / `fs.list` / `fs.undo`, une double vérification sur les écritures contaminées et des enveloppes `os.result/v1`.
 

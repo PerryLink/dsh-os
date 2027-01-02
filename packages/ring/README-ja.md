@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向け承認 SLA・確認・エスカレーション・不変監査レシートモジュール（オプトインかつ Allow Grant 制御の webhook/ntfy 送信対応；リポジトリ現在版：`0.4.1`、npm 登録版：`0.4.0`；未公開版は npm 最新版ではありません）。
+> DeepSeek Harness 向け承認 SLA・確認・エスカレーション・不変監査レシートモジュール（オプトインかつ Allow Grant 制御の webhook/ntfy 送信対応；リポジトリ現在版：`0.4.2`、npm 登録版：`0.4.1`；未公開版は npm 最新版ではありません）。
 
 **Ring は承認 SLA 台帳であり、通知アプリでもリモート承認経路でもありません。** 既定は完全オフラインでチャネル無効・URL 未設定・ソケット非開放のままローカル不変レシートのみ記録します。`ack` は承認ではなく、`ring_notify` は通知のみで最終判断は Web/ホスト側承認口が行います。
 

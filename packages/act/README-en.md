@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Typed action registry and agent-facing action bus for DeepSeek Harness (repository version: `0.7.1`; published registry record: `0.7.0` — unreleased repository versions are not claimed as npm latest).
+> Typed action registry and agent-facing action bus for DeepSeek Harness (repository version: `0.7.2`; published registry record: `0.7.1` — unreleased repository versions are not claimed as npm latest).
 
 Act is an **action bus**, not a repository task runner: plugins register typed `ActionDescriptor`s once, and humans, agents, and front-ends invoke the same actions through one registry and one grant, preview, and undo pipeline. Built-in actions keep `echo` / `now` / `list` compatible, add four filesystem actions (`fs.read` / `fs.write` / `fs.list` / `fs.undo`), enforce dual grants on tainted writes, and return bounded `os.result/v1` envelopes.
 

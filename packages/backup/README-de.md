@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Schreibgeschützte Dateisystem-Snapshot-Manifeste mit Zulassungsliste und Wiederherstellungspläne für DeepSeek Harness (aktuelle Repository-Version: `0.2.1`; veröffentlichter Registereintrag: `0.2.0` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
+> Schreibgeschützte Dateisystem-Snapshot-Manifeste mit Zulassungsliste und Wiederherstellungspläne für DeepSeek Harness (aktuelle Repository-Version: `0.2.2`; veröffentlichter Registereintrag: `0.2.1` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
 
 `dsh-timecapsule` (Produktname **Backup**) ist ein **schreibgeschütztes Inventar- und Planungswerkzeug, keine Backup-Engine**: Es erfasst Metadaten-Manifeste, vergleicht zwei Manifeste und erstellt Wiederherstellungspläne (`add`/`overwrite`/`delete`), **ohne jemals Dateien zu kopieren, zu verschieben, zu löschen oder zu schreiben**.
 

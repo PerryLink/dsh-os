@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Diagnóstico de instalação somente leitura e assistente de primeira execução para a família de módulos `dsh-os` (versão atual do repositório: `0.1.1`; versão registrada no npm: `0.1.0`; versões não publicadas não são a mais recente no npm).
+> Diagnóstico de instalação somente leitura e assistente de primeira execução para a família de módulos `dsh-os` (versão atual do repositório: `0.1.2`; versão registrada no npm: `0.1.1`; versões não publicadas não são a mais recente no npm).
 
 `dsh-help` fornece o serviço de host `ctx.help` e três ferramentas de agente somente leitura. Ele lê o contexto Cordis atual e retorna achados e planos ordenados de comandos — **nunca instala pacotes, inicia processos, grava arquivos ou acessa a rede**.
 

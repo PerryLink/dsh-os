@@ -1,6 +1,6 @@
 {
   "name": "dsh-os-kit",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "Thin meta bundle that installs and mounts the six core dsh-os modules: Act, Allow, Snip, Check, Kernel and Shell.",
   "type": "module",
   "main": "index.js",

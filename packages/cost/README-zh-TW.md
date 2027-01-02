@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的可選成本適配器：計費器透傳、本地美元預算帳本與呼叫前門禁（倉庫目前版本：`0.1.1`，npm 已登記版本：`0.1.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的可選成本適配器：計費器透傳、本地美元預算帳本與呼叫前門禁（倉庫目前版本：`0.1.2`，npm 已登記版本：`0.1.1`；未發布版本不代表 npm 最新版）。
 
 **本模組是適配器，不是計費器（adapter, not a meter）。** 請按需搭配 `dsh-cost-meter`；`dsh-price`（產品名 **Cost**）只負責本地美元預算與呼叫前門禁（pre-flight gate），**不統計 token、不算單價、不維護消費流水、不發起網路請求**。
 

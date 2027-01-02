@@ -1,6 +1,6 @@
 {
   "name": "dsh-stage",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Display, window and space topology protocol for DeepSeek Harness agents, with native macOS/Windows adapters and reversible layouts.",
   "type": "module",
   "main": "index.js",

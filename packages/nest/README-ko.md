@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness용 버전 관리 워크스페이스 프로필 원장: 컨텍스트, 권한 프리셋, 환경 참조 및 기본값을 통합 기록(저장소 현재 버전: `0.1.1`, npm 등록 버전: `0.1.0`; 미배포 버전은 npm 최신판이 아닙니다).
+> DeepSeek Harness용 버전 관리 워크스페이스 프로필 원장: 컨텍스트, 권한 프리셋, 환경 참조 및 기본값을 통합 기록(저장소 현재 버전: `0.1.2`, npm 등록 버전: `0.1.1`; 미배포 버전은 npm 최신판이 아닙니다).
 
 **이 모듈은 검증된 버전 관리 프로필 원장(ledger)이며 런타임 정책 적용기가 아닙니다.** 버전 저장, `diff` 변경 미리보기 및 1단계 상속 해석(`global` → 워크스페이스)을 제공하며, `nest.profile.yml` 자동 탐색이나 세션·샌드박스·환경 변수 적용은 아직 수행하지 않습니다.
 

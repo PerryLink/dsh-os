@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 출처 추적, 신뢰도 기반 충돌 보호, 시크릿 마스킹, `dsh://` 참조 검증을 제공하는 DeepSeek Harness용 감사 가능 인메모리 장기 기억 거버넌스(`dsh-memory-protocol/v1`, `trace/1`)(현재 저장소 버전: `0.3.1`, npm 등록 버전: `0.3.0`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> 출처 추적, 신뢰도 기반 충돌 보호, 시크릿 마스킹, `dsh://` 참조 검증을 제공하는 DeepSeek Harness용 감사 가능 인메모리 장기 기억 거버넌스(`dsh-memory-protocol/v1`, `trace/1`)(현재 저장소 버전: `0.3.2`, npm 등록 버전: `0.3.1`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **Trace는 `ctx.trace`와 7개의 `trace_*` 도구로 장기 기억에 거버넌스 가드레일을 추가합니다. 출처·`ttlMs` 만료·신뢰도 충돌 보호·본문 없는 툼스톤을 지원하며 `dsh-memento` 및 `dsh-seek`와 선택적으로 연동합니다.**
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 디스플레이 상대 구역 레이아웃, 실행 취소 가능한 의도 기록, 선택적 실험 네이티브 어댑터를 제공하는 DeepSeek Harness용 디스플레이·창·공간 토폴로지 프로토콜(현재 저장소 버전: `0.2.1`, npm 등록 버전: `0.2.0`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> 디스플레이 상대 구역 레이아웃, 실행 취소 가능한 의도 기록, 선택적 실험 네이티브 어댑터를 제공하는 DeepSeek Harness용 디스플레이·창·공간 토폴로지 프로토콜(현재 저장소 버전: `0.2.2`, npm 등록 버전: `0.2.1`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **Stage는 `ctx.stage`와 8개의 `stage_*` 도구로 디스플레이와 창 토폴로지를 관리하며, `workArea` 기준 `0..1` 상대 구역 좌표, `topologyHash`로 보호되는 실행 취소 가능한 레이아웃 의도, 기본값 `mock`인 선택적 네이티브 어댑터를 제공합니다.**
 

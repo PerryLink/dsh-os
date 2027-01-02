@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> छह मुख्य `dsh-os` मॉड्यूल (Act, Allow, Snip, Check, Kernel, Shell) के लिए एकल इंस्टॉल (वर्तमान रिपॉजिटरी संस्करण: `0.10.1`; पंजीकृत npm संस्करण: `0.10.0`; अप्रकाशित संस्करण npm नवीनतम नहीं है)।
+> छह मुख्य `dsh-os` मॉड्यूल (Act, Allow, Snip, Check, Kernel, Shell) के लिए एकल इंस्टॉल (वर्तमान रिपॉजिटरी संस्करण: `0.10.2`; पंजीकृत npm संस्करण: `0.10.1`; अप्रकाशित संस्करण npm नवीनतम नहीं है)।
 
 `dsh-os-kit` एक निर्भरता-मात्र Cordis मेटा बंडल है जिसमें कोई बिज़नेस कोड, सेवा या एजेंट टूल नहीं है। इसका `index.js` केवल खाली एंट्री रखता है; सभी क्षमताएँ नीचे दिए गए छह स्वतंत्र मॉड्यूल प्रदान करते हैं:
 

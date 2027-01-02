@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Typisierte Aktionsregistrierung und Agenten-Aktionsbus für DeepSeek Harness (aktuelle Repository-Version: `0.7.1`; veröffentlichter Registereintrag: `0.7.0` — unveröffentlichte Repository-Versionen werden nicht als neueste npm-Version bezeichnet).
+> Typisierte Aktionsregistrierung und Agenten-Aktionsbus für DeepSeek Harness (aktuelle Repository-Version: `0.7.2`; veröffentlichter Registereintrag: `0.7.1` — unveröffentlichte Repository-Versionen werden nicht als neueste npm-Version bezeichnet).
 
 Act ist ein **Aktionsbus**, kein Repository-Task-Runner: Plugins registrieren einmal typisierte `ActionDescriptor`-Definitionen, und Menschen, Agenten sowie Frontends rufen dieselben Aktionen über eine gemeinsame Registrierung mit Grant-Prüfung, Vorschau (preview) und Rückgängigmachen (undo) auf. Es bleibt kompatibel zu `echo` / `now` / `list`, bietet `fs.read` / `fs.write` / `fs.list` / `fs.undo`, ein doppeltes Grant-Gate für kontaminierte Schreibvorgänge und `os.result/v1`-Umschläge.
 

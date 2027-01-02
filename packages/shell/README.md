@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的可选 Web 侧边栏 UI 壳层、视图注册表与所有者专用 JSON HTTP 桥（仓库当前版本：`0.4.1`；npm 登记版本：`0.4.0`；未发布的仓库版本并非 npm 最新版）。
+> 面向 DeepSeek Harness 的可选 Web 侧边栏 UI 壳层、视图注册表与所有者专用 JSON HTTP 桥（仓库当前版本：`0.4.2`；npm 登记版本：`0.4.1`；未发布的仓库版本并非 npm 最新版）。
 
 **OS Shell 在不引入前端构建步骤的前提下，为 DeepSeek Harness 提供 `ctx.osShell` 视图注册表、手写 React 客户端包（`ui/client.js`，`dsh.client.platform: "web"`）以及仅限所有者访问的 JSON HTTP 桥。** 侧边栏 **OS** 面板集中展示审批、活动审计、动作调用、剪贴板与自检五个标签页。
 

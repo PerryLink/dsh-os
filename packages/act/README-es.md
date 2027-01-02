@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registro tipado de acciones y bus de acciones para agentes en DeepSeek Harness (versión actual del repositorio: `0.7.1`; versión registrada publicada: `0.7.0` — las versiones no publicadas del repositorio no se presentan como la última versión de npm).
+> Registro tipado de acciones y bus de acciones para agentes en DeepSeek Harness (versión actual del repositorio: `0.7.2`; versión registrada publicada: `0.7.1` — las versiones no publicadas del repositorio no se presentan como la última versión de npm).
 
 Act es un **bus de acciones**, no un ejecutor de tareas de repositorio: los plugins registran `ActionDescriptor` tipados una sola vez y humanos, agentes y front-ends invocan las mismas acciones mediante un registro único con verificación de Grants, vista previa (preview) y deshacer (undo). Mantiene compatibilidad con `echo` / `now` / `list`, añade `fs.read` / `fs.write` / `fs.list` / `fs.undo`, doble Grant para escrituras contaminadas y sobres `os.result/v1`.
 

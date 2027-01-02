@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> SLA de aprobaciones, acuse, escalado y recibos de auditoría inmutables para DeepSeek Harness con envío opcional por webhook/ntfy controlado por Grant de Allow (versión actual del repositorio: `0.4.1`; versión registrada en npm: `0.4.0`; las versiones no publicadas no son la última de npm).
+> SLA de aprobaciones, acuse, escalado y recibos de auditoría inmutables para DeepSeek Harness con envío opcional por webhook/ntfy controlado por Grant de Allow (versión actual del repositorio: `0.4.2`; versión registrada en npm: `0.4.1`; las versiones no publicadas no son la última de npm).
 
 **Ring es un registro de SLA de aprobaciones, no una app de notificaciones ni una vía de aprobación remota.** Por defecto funciona completamente sin conexión: sin canales activos, sin URL ni sockets, registrando recibos locales inmutables. `ack` no aprueba, `ring_notify` solo alerta y la decisión final proviene siempre de la interfaz Web/host.
 

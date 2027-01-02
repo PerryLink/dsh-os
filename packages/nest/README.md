@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的版本化工作区配置档账本：统一记录上下文、权限预设、环境引用与会话默认值（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的版本化工作区配置档账本：统一记录上下文、权限预设、环境引用与会话默认值（仓库当前版本：`0.1.2`，npm 已登记版本：`0.1.1`；未发布版本不代表 npm 最新版）。
 
 **本模块定位为已校验的版本化配置档账本（ledger），而非运行时策略执行器。** 它支持版本化存取、`diff` 变更预览与一步继承解析（`global` → 工作区）；尚不从磁盘自动发现 `nest.profile.yml`，也不直接向 DSH 会话、沙箱或环境变量下发配置。
 

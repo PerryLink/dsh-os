@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的審批 SLA、確認、升級與不可變稽核回執模組，支援按需啟用且受 Allow Grant 門控的 webhook/ntfy 外發（倉庫目前版本：`0.4.1`，npm 已登記版本：`0.4.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的審批 SLA、確認、升級與不可變稽核回執模組，支援按需啟用且受 Allow Grant 門控的 webhook/ntfy 外發（倉庫目前版本：`0.4.2`，npm 已登記版本：`0.4.1`；未發布版本不代表 npm 最新版）。
 
 **Ring 是審批 SLA 帳本，而非通知應用，也不支援遠端審批。** 預設完全離線：不啟用任何管道、不設定 URL、不開啟網路通訊端，所有步驟均記錄為本地不可變回執。確認（`ack`）不等於核准，`ring_notify` 僅作提醒，最終放行仍由 Web/宿主審批入口完成。
 

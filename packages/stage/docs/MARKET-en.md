@@ -13,5 +13,5 @@ A display and window topology protocol for DeepSeek Harness with `0..1` zone lay
 - Controlled desktop arrangement without exposing window title content to agents
 
 ## Version & Compatibility
-- Current repo version: `0.2.1` (registered npm version: `0.2.0`)
+- Current repo version: `0.2.2` (registered npm version: `0.2.1`)
 - Adapted for DeepSeek Harness `0.4.0-rc.1` (`engines.dsh`: `>=0.2.1-rc.2 <0.5.0-0`), zero runtime dependencies, MIT license.

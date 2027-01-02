@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの名前付き・説明可能な環境プロファイル台帳（現在のリポジトリ版: `0.1.3`、npm 登録版: `0.1.2`。未公開のリポジトリ版は npm 最新版ではありません）。
+> DeepSeek Harness 向けの名前付き・説明可能な環境プロファイル台帳（現在のリポジトリ版: `0.1.4`、npm 登録版: `0.1.3`。未公開のリポジトリ版は npm 最新版ではありません）。
 
 **Root は環境プロファイルの台帳兼インタープリタであり、`process.env` を読み書きしません。** `ctx.env` と 5 つの `root_*` ツールにより、継承・拒否ルール・キー単位の来歴を持つ名前付きプロファイルを記録し、プロセス・シェル・プロキシ・`.env` ファイルを変更せずに単一の有効ビューへ解決します。
 

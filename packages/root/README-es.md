@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registro de perfiles de entorno con nombre y trazabilidad para DeepSeek Harness (versión actual del repositorio: `0.1.3`; versión registrada en npm: `0.1.2`; las versiones no publicadas del repositorio no son la última en npm).
+> Registro de perfiles de entorno con nombre y trazabilidad para DeepSeek Harness (versión actual del repositorio: `0.1.4`; versión registrada en npm: `0.1.3`; las versiones no publicadas del repositorio no son la última en npm).
 
 **Root es un registro e intérprete de perfiles de entorno: nunca lee ni escribe `process.env`.** `ctx.env` y cinco herramientas `root_*` registran perfiles con herencia, reglas de denegación y procedencia por clave, resolviéndolos en una vista efectiva sin modificar procesos, shells, proxies ni archivos `.env`.
 

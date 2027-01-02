@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Approval SLA, acknowledgement, escalation, and immutable audit receipts for DeepSeek Harness with opt-in, Allow-Grant-gated webhook/ntfy delivery (current repo version: `0.4.1`; registered npm version: `0.4.0`; unpublished repo versions are not npm latest).
+> Approval SLA, acknowledgement, escalation, and immutable audit receipts for DeepSeek Harness with opt-in, Allow-Grant-gated webhook/ntfy delivery (current repo version: `0.4.2`; registered npm version: `0.4.1`; unpublished repo versions are not npm latest).
 
 **Ring is an approval SLA ledger — not a notification app, and not a remote approval path.** Default is completely offline: no channel is enabled, no URL is configured, no socket is opened, and every step writes an immutable local receipt. `ack` is not approval, `ring_notify` only alerts, and final decisions still come from the Web/host approval seam.
 

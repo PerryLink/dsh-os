@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness용 선택형 웹 사이드바 UI 셸, 뷰 레지스트리 및 소유자 전용 JSON HTTP 브리지(현재 저장소 버전: `0.4.1`, npm 등록 버전: `0.4.0`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> DeepSeek Harness용 선택형 웹 사이드바 UI 셸, 뷰 레지스트리 및 소유자 전용 JSON HTTP 브리지(현재 저장소 버전: `0.4.2`, npm 등록 버전: `0.4.1`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **OS Shell은 별도 프런트엔드 빌드 없이 `ctx.osShell` 뷰 레지스트리, 수기 작성 React 클라이언트 번들(`ui/client.js`, `dsh.client.platform: "web"`), 그리고 소유자 전용 JSON HTTP 브리지를 제공합니다.** **OS** 사이드바 패널에 Approvals, Activity, Act, Snip, Check 5개 탭을 통합합니다.
 

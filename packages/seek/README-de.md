@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Quellenübergreifende Evidenzsuche und überprüfbare `dsh://`-Referenzauflösung für DeepSeek Harness (aktuelle Repo-Version: `0.5.1`; registrierte npm-Version: `0.5.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Quellenübergreifende Evidenzsuche und überprüfbare `dsh://`-Referenzauflösung für DeepSeek Harness (aktuelle Repo-Version: `0.5.2`; registrierte npm-Version: `0.5.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Seek aggregiert Evidenz über mehrere Quellen hinweg über `ctx.evidence` und vier `seek_*`-Tools und liefert überprüfbare `dsh://<source>/<id>`-Referenzen in einem `os.result/v1`-Envelope.** Jeder zusammengeführte Treffer wird mit `tainted: true` und `taintSource` markiert, Teilergebnisse bleiben über `Promise.allSettled` bei Fehlern erhalten, und optionale First-Party-Provider werden automatisch erkannt.
 

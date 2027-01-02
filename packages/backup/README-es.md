@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Manifiestos de instantáneas de sistema de archivos de solo lectura con lista blanca y planes de restauración para DeepSeek Harness (versión actual del repositorio: `0.2.1`; versión registrada publicada: `0.2.0` — las versiones no publicadas no se presentan como la última versión de npm).
+> Manifiestos de instantáneas de sistema de archivos de solo lectura con lista blanca y planes de restauración para DeepSeek Harness (versión actual del repositorio: `0.2.2`; versión registrada publicada: `0.2.1` — las versiones no publicadas no se presentan como la última versión de npm).
 
 `dsh-timecapsule` (nombre de producto **Backup**) es una **herramienta de inventario y planificación de solo lectura, no un motor de copias de seguridad**: registra manifiestos de metadatos, compara dos manifiestos y calcula planes de restauración (`add`/`overwrite`/`delete`), **sin copiar, mover, eliminar ni escribir nunca en el destino**.
 

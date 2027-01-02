@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Kernel enxuto de capacidades para `dsh-os`: protocolo de descritores, registro, ponte de ferramentas legadas, seis verbos `os_*`, ponte de permissões Allow, barreira de contaminação por hash de conteúdo e diário opcional de idempotência (versão atual do repositório: `0.6.1`; versão registrada no npm: `0.6.0`; versões não publicadas não são a mais recente no npm).
+> Kernel enxuto de capacidades para `dsh-os`: protocolo de descritores, registro, ponte de ferramentas legadas, seis verbos `os_*`, ponte de permissões Allow, barreira de contaminação por hash de conteúdo e diário opcional de idempotência (versão atual do repositório: `0.6.2`; versão registrada no npm: `0.6.1`; versões não publicadas não são a mais recente no npm).
 
 `dsh-os-kernel` é uma camada de roteamento e protocolo, não um sistema operacional: não armazena área de transferência, não abre janelas, não executa checagens nem grava arquivos de negócio. Cada módulo permanece independente.
 

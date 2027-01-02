@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registre local-first et interrogeable du presse-papiers avec poignées `clipboard://<id>`, masquage des secrets et capture OS optionnelle pour DeepSeek Harness (version actuelle du dépôt : `0.4.1` ; version enregistrée sur npm : `0.4.0` ; les versions non publiées du dépôt ne sont pas la dernière version npm).
+> Registre local-first et interrogeable du presse-papiers avec poignées `clipboard://<id>`, masquage des secrets et capture OS optionnelle pour DeepSeek Harness (version actuelle du dépôt : `0.4.2` ; version enregistrée sur npm : `0.4.1` ; les versions non publiées du dépôt ne sont pas la dernière version npm).
 
 **Snip tient un historique local interrogeable du presse-papiers via `ctx.snip` et neuf outils `snip_*`, avec la capture OS désactivée par défaut, le masquage des secrets (`[redacted:<reason>]`) et le marquage obligatoire `tainted: true` avec `taintSource: "clipboard"`.**
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの任意 Web サイドバー UI シェル、ビュー登録表、およびオーナー専用 JSON HTTP ブリッジ（現在のリポジトリ版: `0.4.1`、npm 登録版: `0.4.0`。未公開のリポジトリ版は npm 最新版ではありません）。
+> DeepSeek Harness 向けの任意 Web サイドバー UI シェル、ビュー登録表、およびオーナー専用 JSON HTTP ブリッジ（現在のリポジトリ版: `0.4.2`、npm 登録版: `0.4.1`。未公開のリポジトリ版は npm 最新版ではありません）。
 
 **OS Shell はビルド工程なしで `ctx.osShell` ビュー登録表、手書き React クライアントバンドル（`ui/client.js`、`dsh.client.platform: "web"`）、およびオーナー専用 JSON HTTP ブリッジを提供します。** サイドバーの **OS** パネルに Approvals・Activity・Act・Snip・Check の 5 タブを集約します。
 

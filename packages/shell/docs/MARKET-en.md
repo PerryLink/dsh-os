@@ -13,5 +13,5 @@ A zero-build web sidebar UI shell for DeepSeek Harness unifying Approvals, Activ
 - Searching clipboard history and checking the latest diagnostic status from one panel
 
 ## Version & Compatibility
-- Current repo version: `0.4.1` (registered npm version: `0.4.0`)
+- Current repo version: `0.4.2` (registered npm version: `0.4.1`)
 - Adapted for DeepSeek Harness `0.4.0-rc.1` (`engines.dsh`: `>=0.2.1-rc.2 <0.5.0-0`), zero runtime dependencies, MIT license.

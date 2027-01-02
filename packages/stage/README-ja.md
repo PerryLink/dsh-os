@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けのディスプレイ・ウィンドウ・スペースのトポロジプロトコル（相対ゾーンレイアウト、取り消し可能な意図記録、任意の実験的ネイティブアダプタ対応。現在のリポジトリ版: `0.2.1`、npm 登録版: `0.2.0`。未公開のリポジトリ版は npm 最新版ではありません）。
+> DeepSeek Harness 向けのディスプレイ・ウィンドウ・スペースのトポロジプロトコル（相対ゾーンレイアウト、取り消し可能な意図記録、任意の実験的ネイティブアダプタ対応。現在のリポジトリ版: `0.2.2`、npm 登録版: `0.2.1`。未公開のリポジトリ版は npm 最新版ではありません）。
 
 **Stage は `ctx.stage` と 8 つの `stage_*` ツールでディスプレイとウィンドウのトポロジを管理し、`workArea` に対する `0..1` 相対ゾーン座標、`topologyHash` で検証される取り消し可能なレイアウト意図、既定 `mock` の任意ネイティブアダプタを提供します。**
 

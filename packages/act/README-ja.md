@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの型付きアクションレジストリ兼エージェント用アクションバス（リポジトリ現在バージョン：`0.7.1`、npm 登録済みバージョン：`0.7.0`。未公開バージョンを npm 最新版とは主張しません）。
+> DeepSeek Harness 向けの型付きアクションレジストリ兼エージェント用アクションバス（リポジトリ現在バージョン：`0.7.2`、npm 登録済みバージョン：`0.7.1`。未公開バージョンを npm 最新版とは主張しません）。
 
 `dsh-act` はリポジトリのタスクランナーではなく**アクションバス**です。プラグインが型付き `ActionDescriptor` を一度登録すれば、人間・エージェント・フロントエンドが単一のレジストリと単一の権限確認・プレビュー・取り消し（undo）パイプライン経由で同じアクションを呼び出せます。`echo` / `now` / `list` の互換性を保ちつつ、`fs.read` / `fs.write` / `fs.list` / `fs.undo`、汚染書き込み二重 Grant ゲート、および有界な `os.result/v1` エンベロープを提供します。
 

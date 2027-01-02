@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 6개 핵심 `dsh-os` 모듈(Act, Allow, Snip, Check, Kernel, Shell)을 한 번에 설치·마운트(저장소 현재 버전: `0.10.1`, npm 등록 버전: `0.10.0`; 미배포 버전은 npm 최신판이 아닙니다).
+> 6개 핵심 `dsh-os` 모듈(Act, Allow, Snip, Check, Kernel, Shell)을 한 번에 설치·마운트(저장소 현재 버전: `0.10.2`, npm 등록 버전: `0.10.1`; 미배포 버전은 npm 최신판이 아닙니다).
 
 `dsh-os-kit`은 비즈니스 코드·서비스·도구가 없는 순수 의존성 Cordis 메타 번들입니다. `index.js`는 빈 진입점만 유지하며 모든 기능은 아래 6개의 독립 모듈이 제공합니다.
 

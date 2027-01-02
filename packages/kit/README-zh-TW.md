@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 一條指令安裝並掛載六個核心 `dsh-os` 模組：Act、Allow、Snip、Check、Kernel 與 Shell（倉庫目前版本：`0.10.1`，npm 已登記版本：`0.10.0`；未發布版本不代表 npm 最新版）。
+> 一條指令安裝並掛載六個核心 `dsh-os` 模組：Act、Allow、Snip、Check、Kernel 與 Shell（倉庫目前版本：`0.10.2`，npm 已登記版本：`0.10.1`；未發布版本不代表 npm 最新版）。
 
 `dsh-os-kit` 是純相依型 Cordis 元套件（meta bundle），不包含任何業務程式碼、服務或 Agent 工具；其 `index.js` 僅保留空入口以符合套件規範，所有能力均由以下六個獨立版本化模組提供：
 

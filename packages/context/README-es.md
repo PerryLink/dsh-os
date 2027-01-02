@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Protocolo de proveedores de contexto de solo lectura para DeepSeek Harness (versión actual del repositorio: `0.1.1`; versión registrada publicada: `0.1.0` — las versiones no publicadas no se presentan como la última versión de npm).
+> Protocolo de proveedores de contexto de solo lectura para DeepSeek Harness (versión actual del repositorio: `0.1.2`; versión registrada publicada: `0.1.1` — las versiones no publicadas no se presentan como la última versión de npm).
 
 `dsh-scene` (nombre de producto **Context**) ofrece el registro `ctx.context` y el contrato de instantáneas paralelas: cada proveedor aporta cualquier subconjunto de `app`, `window`, `selection`, `clipboard` y `files`, y `snapshot()` los combina por nombre aislando los fallos individuales. **Context no lee el portapapeles del sistema** (el historial corresponde a `dsh-snip`) ni accede a ventanas o selecciones reales.
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的可选成本适配器：计费器透传、本地美元预算账本与调用前门禁（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的可选成本适配器：计费器透传、本地美元预算账本与调用前门禁（仓库当前版本：`0.1.2`，npm 已登记版本：`0.1.1`；未发布版本不代表 npm 最新版）。
 
 **本模块是适配器，不是计费器（adapter, not a meter）。** 请按需搭配 `dsh-cost-meter`；`dsh-price`（产品名 **Cost**）只负责本地美元预算与调用前门禁（pre-flight gate），**不统计 token、不算单价、不维护消费流水、不发起网络请求**。
 

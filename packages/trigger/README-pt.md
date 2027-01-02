@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Malha em memória de gatilhos evento-para-ação com deduplicação, DSL de condições, cooldown e fontes `agent` / `fs` / `webhook` para o DeepSeek Harness (versão atual no repositório: `0.4.1`; versão registrada no npm: `0.4.0`; versões não publicadas do repositório não são a última do npm).
+> Malha em memória de gatilhos evento-para-ação com deduplicação, DSL de condições, cooldown e fontes `agent` / `fs` / `webhook` para o DeepSeek Harness (versão atual no repositório: `0.4.2`; versão registrada no npm: `0.4.1`; versões não publicadas do repositório não são a última do npm).
 
 **Trigger roteia eventos para ações via `ctx.triggers` e sete ferramentas `trigger_*`, oferecendo entrega at-least-once com deduplicação, `cooldownMs` por gatilho, projeções redigidas de carga limitadas a 2 KiB e propagação de contaminação das fontes.**
 

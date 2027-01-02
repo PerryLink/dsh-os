@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的通知管道註冊表與本地投遞台帳（倉庫目前版本：`0.1.1`，npm 已登記版本：`0.1.0`；未發布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的通知管道註冊表與本地投遞台帳（倉庫目前版本：`0.1.2`，npm 已登記版本：`0.1.1`；未發布版本不代表 npm 最新版）。
 
 **目前僅提供路由與投遞台帳，不含真實外發管道，資料不出行程。** `ctx.notify` 維護已註冊管道、依規則路由 `send()` 並記錄每次嘗試（可供 Ring 等模組接入升級通知）。npm 上的 `dsh-notify` 已被其他專案佔用，因此本模組以 `dsh-buzz` 發布，產品名為 **Notify**。
 

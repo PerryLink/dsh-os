@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness के लिए अपग्रेड रिग्रेशन कैनरी डिटेक्टर (रिपॉजिटरी वर्तमान संस्करण: `0.4.1`, npm पंजीकृत संस्करण: `0.4.0` — अप्रकाशित संस्करण को npm नवीनतम नहीं माना जाता)।
+> DeepSeek Harness के लिए अपग्रेड रिग्रेशन कैनरी डिटेक्टर (रिपॉजिटरी वर्तमान संस्करण: `0.4.2`, npm पंजीकृत संस्करण: `0.4.1` — अप्रकाशित संस्करण को npm नवीनतम नहीं माना जाता)।
 
 `dsh-canary` (उत्पाद नाम **Check**) एक **अपग्रेड कैनरी है, अपडेट चेकर नहीं**: यह `result`, `trajectory`, `cost` और `approvals` चार आयामों में बेसलाइन और कैंडिडेट रन की तुलना करता है और केवल वास्तविक रिग्रेशन पर CI को विफल करता है। `check_compare` `dsh.check.diff/v1` के साथ `os.result/v1` एनवेलप जोड़ता है, और `dsh-check run` प्रत्येक टास्क के लिए `dsh --profile headless --json` चलाता है।
 

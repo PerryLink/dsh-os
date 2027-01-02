@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Freigabe-SLA, Bestätigung, Eskalation und unveränderliche Audit-Belege für DeepSeek Harness mit optionalem, per Allow-Grant abgesichertem Webhook-/ntfy-Versand (aktuelle Repo-Version: `0.4.1`; registrierte npm-Version: `0.4.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Freigabe-SLA, Bestätigung, Eskalation und unveränderliche Audit-Belege für DeepSeek Harness mit optionalem, per Allow-Grant abgesichertem Webhook-/ntfy-Versand (aktuelle Repo-Version: `0.4.2`; registrierte npm-Version: `0.4.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Ring ist ein Freigabe-SLA-Ledger — keine Benachrichtigungs-App und kein Remote-Freigabepfad.** Standardmäßig arbeitet es vollständig offline: keine aktiven Kanäle, keine URL, keine Sockets, nur lokale unveränderliche Belege. `ack` ist keine Freigabe, `ring_notify` alarmiert nur, und die endgültige Entscheidung trifft stets die Web-/Host-Freigabe.
 

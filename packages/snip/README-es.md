@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registro local-first y buscable del portapapeles con identificadores `clipboard://<id>`, redacción de secretos y captura opcional del SO para DeepSeek Harness (versión actual del repositorio: `0.4.1`; versión registrada en npm: `0.4.0`; las versiones no publicadas del repositorio no son la última en npm).
+> Registro local-first y buscable del portapapeles con identificadores `clipboard://<id>`, redacción de secretos y captura opcional del SO para DeepSeek Harness (versión actual del repositorio: `0.4.2`; versión registrada en npm: `0.4.1`; las versiones no publicadas del repositorio no son la última en npm).
 
 **Snip mantiene un historial local buscable del portapapeles mediante `ctx.snip` y nueve herramientas `snip_*`, con la captura del SO desactivada por defecto, redacción de secretos (`[redacted:<reason>]`) y etiquetado obligatorio `tainted: true` y `taintSource: "clipboard"`.**
 

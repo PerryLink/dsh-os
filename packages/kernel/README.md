@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 `dsh-os` 的薄能力内核：描述符协议、注册表、旧工具桥、六个 `os_*` 动词、Allow 授权桥、内容哈希污点门与可选幂等日志（仓库当前版本：`0.6.1`，npm 已登记版本：`0.6.0`；未发布版本不代表 npm 最新版）。
+> 面向 `dsh-os` 的薄能力内核：描述符协议、注册表、旧工具桥、六个 `os_*` 动词、Allow 授权桥、内容哈希污点门与可选幂等日志（仓库当前版本：`0.6.2`，npm 已登记版本：`0.6.1`；未发布版本不代表 npm 最新版）。
 
 `dsh-os-kernel` 是路由与协议层，而非操作系统实现：它不保存剪贴板、不打开窗口、不执行检查、不写业务文件。各模块保持独立服务、存储与测试，可单独安装与卸载。
 

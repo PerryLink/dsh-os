@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Read-only, allowlisted filesystem snapshot manifests and restore plans for DeepSeek Harness (repository version: `0.2.1`; published registry record: `0.2.0` — unreleased repository versions are not claimed as npm latest).
+> Read-only, allowlisted filesystem snapshot manifests and restore plans for DeepSeek Harness (repository version: `0.2.2`; published registry record: `0.2.1` — unreleased repository versions are not claimed as npm latest).
 
 `dsh-timecapsule` (product name **Backup**) is a **read-only inventory and planning tool, not a backup execution engine**: it records file metadata manifests, diffs two manifests, and computes restore plans (`add`/`overwrite`/`delete` paths), **never copying, moving, deleting, or writing to any restore target**. Every root and target must sit inside `allowedRoots`, sensitive paths are excluded by default, hard caps cannot be raised by callers, and each snapshot leaves an audit record without file names.
 

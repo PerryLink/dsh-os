@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Schreibgeschütztes Kontext-Provider-Protokoll für DeepSeek Harness (aktuelle Repository-Version: `0.1.1`; veröffentlichter Registereintrag: `0.1.0` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
+> Schreibgeschütztes Kontext-Provider-Protokoll für DeepSeek Harness (aktuelle Repository-Version: `0.1.2`; veröffentlichter Registereintrag: `0.1.1` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
 
 `dsh-scene` (Produktname **Context**) liefert die `ctx.context`-Provider-Registrierung und den parallelen Snapshot-Vertrag: Jeder Provider liefert eine beliebige Teilmenge aus `app`, `window`, `selection`, `clipboard` und `files`, und `snapshot()` führt sie nach Provider-Namen mit Fehlerisolierung zusammen. **Context liest niemals die OS-Zwischenablage** (Zwischenablageverlauf gehört zu `dsh-snip`) und liest keine echten Fenster oder Textauswahlen.
 

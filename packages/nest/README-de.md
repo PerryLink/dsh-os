@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Versioniertes Workspace-Profil-Register für DeepSeek Harness: Kontext, Berechtigungs-Presets, Umgebungsreferenzen und Sitzungsstandards (aktuelle Repo-Version: `0.1.1`; registrierte npm-Version: `0.1.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Versioniertes Workspace-Profil-Register für DeepSeek Harness: Kontext, Berechtigungs-Presets, Umgebungsreferenzen und Sitzungsstandards (aktuelle Repo-Version: `0.1.2`; registrierte npm-Version: `0.1.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Dieses Modul ist ein validiertes, versioniertes Profil-Register — keine aktive Laufzeit-Policy-Engine.** Es speichert Profile, zeigt Änderungen per `diff` an und löst eine einstufige Vererbung (`global` → Workspace) auf; `nest.profile.yml`-Erkennung und Sitzungs-/Sandbox-Anwendung sind noch nicht enthalten.
 

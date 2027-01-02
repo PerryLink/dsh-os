@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的显示器、窗口与工作区拓扑协议，支持相对分区布局、可撤销意图记录与可选实验性原生适配器（仓库当前版本：`0.2.1`；npm 登记版本：`0.2.0`；未发布的仓库版本并非 npm 最新版）。
+> 面向 DeepSeek Harness 的显示器、窗口与工作区拓扑协议，支持相对分区布局、可撤销意图记录与可选实验性原生适配器（仓库当前版本：`0.2.2`；npm 登记版本：`0.2.1`；未发布的仓库版本并非 npm 最新版）。
 
 **Stage 通过 `ctx.stage` 与八个 `stage_*` 工具管理显示器与窗口拓扑，使用相对 `workArea` 的 `0..1` 分区坐标、带 `topologyHash` 校验的可撤销布局意图，以及默认 `mock`、按需启用的原生窗口适配器。**
 

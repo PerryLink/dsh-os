@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Named, explainable environment profile ledger for DeepSeek Harness (current repo version: `0.1.3`; registered npm version: `0.1.2`; unpublished repo versions are not npm latest).
+> Named, explainable environment profile ledger for DeepSeek Harness (current repo version: `0.1.4`; registered npm version: `0.1.3`; unpublished repo versions are not npm latest).
 
 **Root is an environment profile ledger and interpreter — it never reads or writes `process.env`.** `ctx.env` and five `root_*` tools record named profiles with inheritance, deny rules, and per-key provenance, resolving them into one effective view without mutating processes, shells, proxies, or `.env` files.
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness를 위한 읽기 전용 허용 루트 기반 파일시스템 스냅샷 매니페스트 및 복원 계획 생성기(저장소 현재 버전: `0.2.1`, npm 등록 버전: `0.2.0` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
+> DeepSeek Harness를 위한 읽기 전용 허용 루트 기반 파일시스템 스냅샷 매니페스트 및 복원 계획 생성기(저장소 현재 버전: `0.2.2`, npm 등록 버전: `0.2.1` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
 
 `dsh-timecapsule`(제품명 **Backup**)은 **백업 실행 엔진이 아닌 읽기 전용 인벤토리 및 계획 도구**입니다. 파일 메타데이터 매니페스트를 기록하고, 두 매니페스트를 비교하며, 복원 시 추가·덮어쓰기·삭제될 경로를 계산하지만 **복사·이동·삭제·쓰기는 절대 수행하지 않습니다**.
 

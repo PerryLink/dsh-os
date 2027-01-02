@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Detector canario de regresiones de actualización para DeepSeek Harness (versión actual del repositorio: `0.4.1`; versión registrada publicada: `0.4.0` — las versiones no publicadas no se presentan como la última versión de npm).
+> Detector canario de regresiones de actualización para DeepSeek Harness (versión actual del repositorio: `0.4.2`; versión registrada publicada: `0.4.1` — las versiones no publicadas no se presentan como la última versión de npm).
 
 `dsh-canary` (nombre de producto **Check**) es un **canario de actualización, no un comprobador de versiones**: compara dos ejecuciones emparejadas (línea base vs. candidata) en cuatro dimensiones (`result`, `trajectory`, `cost` y `approvals`) y hace fallar CI únicamente ante regresiones reales. `check_compare` mantiene `dsh.check.diff/v1` y añade un sobre `os.result/v1`; `dsh-check run` ejecuta `dsh --profile headless --json` por tarea (el ejecutor real requiere DSH checkout/CLI y clave de modelo; `check_run` requiere Allow Grant, presupuesto y auditoría).
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registro tipado de ações e barramento de ações para agentes no DeepSeek Harness (versão atual do repositório: `0.7.1`; versão registrada publicada: `0.7.0` — versões não publicadas no repositório não são declaradas como mais recentes no npm).
+> Registro tipado de ações e barramento de ações para agentes no DeepSeek Harness (versão atual do repositório: `0.7.2`; versão registrada publicada: `0.7.1` — versões não publicadas no repositório não são declaradas como mais recentes no npm).
 
 Act é um **barramento de ações**, não um executor de tarefas de repositório: plugins registram `ActionDescriptor` tipados uma única vez e humanos, agentes e front-ends invocam as mesmas ações por meio de um único registro com validação de Grants, pré-visualização (preview) e desfazer (undo). Mantém compatibilidade com `echo` / `now` / `list`, adiciona `fs.read` / `fs.write` / `fs.list` / `fs.undo`, dupla concessão para escritas contaminadas e envelopes `os.result/v1`.
 

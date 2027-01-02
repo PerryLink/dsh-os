@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Busca de evidências entre fontes e resolução verificável de referências `dsh://` para o DeepSeek Harness (versão atual no repositório: `0.5.1`; versão registrada no npm: `0.5.0`; versões não publicadas do repositório não são a última do npm).
+> Busca de evidências entre fontes e resolução verificável de referências `dsh://` para o DeepSeek Harness (versão atual no repositório: `0.5.2`; versão registrada no npm: `0.5.1`; versões não publicadas do repositório não são a última do npm).
 
 **Seek agrega evidências de múltiplas fontes via `ctx.evidence` e quatro ferramentas `seek_*`, emitindo referências verificáveis `dsh://<source>/<id>` em um envelope `os.result/v1`.** Cada item mesclado recebe `tainted: true` e `taintSource`, resultados parciais sobrevivem a falhas via `Promise.allSettled` e provedores nativos opcionais podem ser autodetectados.
 

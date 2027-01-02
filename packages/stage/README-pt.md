@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Protocolo de topologia de telas, janelas e espaços com layouts relativos por zonas, intenção reversível e adaptadores nativos opcionais para o DeepSeek Harness (versão atual no repositório: `0.2.1`; versão registrada no npm: `0.2.0`; versões não publicadas do repositório não são a última do npm).
+> Protocolo de topologia de telas, janelas e espaços com layouts relativos por zonas, intenção reversível e adaptadores nativos opcionais para o DeepSeek Harness (versão atual no repositório: `0.2.2`; versão registrada no npm: `0.2.1`; versões não publicadas do repositório não são a última do npm).
 
 **Stage gerencia topologia de telas e janelas via `ctx.stage` e oito ferramentas `stage_*`, com zonas relativas `0..1` sobre `workArea`, intenções reversíveis validadas por `topologyHash` e adaptadores nativos experimentais opcionais (`mock` por padrão).**
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの任意コストアダプタ：メーター参照、ローカル USD 予算台帳、実行前ゲート（リポジトリ現在バージョン：`0.1.1`、npm 登録済みバージョン：`0.1.0`。未公開バージョンを npm 最新版とは主張しません）。
+> DeepSeek Harness 向けの任意コストアダプタ：メーター参照、ローカル USD 予算台帳、実行前ゲート（リポジトリ現在バージョン：`0.1.2`、npm 登録済みバージョン：`0.1.1`。未公開バージョンを npm 最新版とは主張しません）。
 
 **本モジュールはメーターではなくアダプタです。** サマリー取得には `dsh-cost-meter` を併用してください。`dsh-price`（製品名 **Cost**）はローカル USD 予算と実行前ゲートのみを担い、**トークン集計・課金計算・履歴保存・ネットワーク通信は行いません**。
 

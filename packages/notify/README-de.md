@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Kanal-Registry und lokales Zustellungs-Ledger für DeepSeek-Harness-Benachrichtigungen (aktuelle Repo-Version: `0.1.1`; registrierte npm-Version: `0.1.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Kanal-Registry und lokales Zustellungs-Ledger für DeepSeek-Harness-Benachrichtigungen (aktuelle Repo-Version: `0.1.2`; registrierte npm-Version: `0.1.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Nur Routing und lokales Ledger — es ist kein realer Kanal implementiert und nichts verlässt den Prozess.** `ctx.notify` verwaltet registrierte Kanäle, routet `send()` und protokolliert jeden Versuch. Da `dsh-notify` auf npm vergeben ist, erscheint dieses Modul als `dsh-buzz` (Produktname **Notify**).
 

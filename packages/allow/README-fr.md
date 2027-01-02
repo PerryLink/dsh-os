@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Octrois de capacités révocables (Grants) et centre d'autorisations auditable pour DeepSeek Harness (version actuelle du dépôt : `0.4.1` ; version enregistrée publiée : `0.4.0` — les versions non publiées ne sont pas présentées comme la dernière version npm).
+> Octrois de capacités révocables (Grants) et centre d'autorisations auditable pour DeepSeek Harness (version actuelle du dépôt : `0.4.2` ; version enregistrée publiée : `0.4.1` — les versions non publiées ne sont pas présentées comme la dernière version npm).
 
 `dsh-allow` expose le point d'intégration hôte `ctx.allow` et les outils modèle (`request`/`wait`/`list`/`check`), en mémoire par défaut avec persistance JSON atomique optionnelle (`fsync`). Les approbations suivent un protocole en deux étapes : le modèle ne peut créer qu'une `Request` en attente, seul un humain décide via `approve`/`deny`, et l'approbation crée dans la même écriture atomique un `Grant` muni d'un budget d'utilisations (1 par défaut, consommé atomiquement avant exécution).
 

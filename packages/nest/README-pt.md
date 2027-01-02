@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Livro-razão versionado de perfis de workspace para DeepSeek Harness: contexto, predefinições de permissão, referências de ambiente e padrões de sessão (versão atual do repositório: `0.1.1`; versão registrada no npm: `0.1.0`; versões não publicadas não são a mais recente no npm).
+> Livro-razão versionado de perfis de workspace para DeepSeek Harness: contexto, predefinições de permissão, referências de ambiente e padrões de sessão (versão atual do repositório: `0.1.2`; versão registrada no npm: `0.1.1`; versões não publicadas não são a mais recente no npm).
 
 **Este módulo é um registro validado e versionado de perfis — não um aplicador ativo em runtime.** Armazena perfis, visualiza mudanças com `diff` e resolve herança em um passo (`global` → workspace); ainda não descobre `nest.profile.yml` nem aplica perfis a sessões ou sandboxes.
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Revocable capability grants and an audit-ready permission center for DeepSeek Harness (repository version: `0.4.1`; published registry record: `0.4.0` — unreleased repository versions are not claimed as npm latest).
+> Revocable capability grants and an audit-ready permission center for DeepSeek Harness (repository version: `0.4.2`; published registry record: `0.4.1` — unreleased repository versions are not claimed as npm latest).
 
 `dsh-allow` provides the `ctx.allow` host seam and model tools (`request`/`wait`/`list`/`check`), in-memory by default with optional atomic JSON persistence (`fsync`). Approvals follow a two-step protocol: a model can only open a pending `Request`, only a human decides via `approve`/`deny`, and approval mints a use-budgeted `Grant` (default 1 use, consumed atomically before action execution) in the same write.
 

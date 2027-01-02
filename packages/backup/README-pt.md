@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Manifestos de snapshot de sistema de arquivos somente leitura com lista de permissões e planos de restauração para DeepSeek Harness (versão atual do repositório: `0.2.1`; versão registrada publicada: `0.2.0` — versões não publicadas não são declaradas como mais recentes no npm).
+> Manifestos de snapshot de sistema de arquivos somente leitura com lista de permissões e planos de restauração para DeepSeek Harness (versão atual do repositório: `0.2.2`; versão registrada publicada: `0.2.1` — versões não publicadas não são declaradas como mais recentes no npm).
 
 `dsh-timecapsule` (nome do produto **Backup**) é uma **ferramenta somente leitura de inventário e planejamento, não um motor de backup**: registra manifestos de metadados, compara dois manifestos e gera planos de restauração (`add`/`overwrite`/`delete`), **sem nunca copiar, mover, excluir ou gravar no destino**.
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Display, window, and space topology protocol with display-relative zone layouts, undoable intent, and opt-in native adapters for DeepSeek Harness (current repo version: `0.2.1`; registered npm version: `0.2.0`; unpublished repo versions are not npm latest).
+> Display, window, and space topology protocol with display-relative zone layouts, undoable intent, and opt-in native adapters for DeepSeek Harness (current repo version: `0.2.2`; registered npm version: `0.2.1`; unpublished repo versions are not npm latest).
 
 **Stage manages display and window topology through `ctx.stage` and eight `stage_*` tools, using `0..1` zone coordinates relative to `workArea`, undoable layout intents guarded by `topologyHash`, and opt-in experimental native adapters (`mock` by default).**
 

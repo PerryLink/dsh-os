@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Upgrade-Regressions-Canary für DeepSeek Harness (aktuelle Repository-Version: `0.4.1`; veröffentlichter Registereintrag: `0.4.0` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
+> Upgrade-Regressions-Canary für DeepSeek Harness (aktuelle Repository-Version: `0.4.2`; veröffentlichter Registereintrag: `0.4.1` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
 
 `dsh-canary` (Produktname **Check**) ist ein **Upgrade-Canary, kein Update-Checker**: Es vergleicht gepaarte Basis- und Kandidatenläufe über vier Dimensionen (`result`, `trajectory`, `cost`, `approvals`) und lässt CI nur bei echten Regressionen fehlschlagen. `check_compare` behält `dsh.check.diff/v1` bei und ergänzt einen `os.result/v1`-Umschlag; `dsh-check run` führt pro Aufgabe `dsh --profile headless --json` aus (benötigt DSH-Checkout/CLI und Modellschlüssel; `check_run` erfordert Allow Grant, Budget und Audit).
 

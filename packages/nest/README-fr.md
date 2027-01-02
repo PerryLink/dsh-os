@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registre versionné de profils d'espace de travail pour DeepSeek Harness : contexte, préréglages de permissions, références d'environnement et valeurs par défaut (version actuelle du dépôt : `0.1.1` ; version enregistrée sur npm : `0.1.0` ; les versions non publiées ne sont pas la dernière version npm).
+> Registre versionné de profils d'espace de travail pour DeepSeek Harness : contexte, préréglages de permissions, références d'environnement et valeurs par défaut (version actuelle du dépôt : `0.1.2` ; version enregistrée sur npm : `0.1.1` ; les versions non publiées ne sont pas la dernière version npm).
 
 **Ce module est un registre validé et versionné de profils, pas un moteur d'application actif.** Il enregistre les profils, prévisualise les changements via `diff` et résout l'héritage en une étape (`global` → espace de travail) ; il ne découvre pas encore `nest.profile.yml` et n'applique pas de profils aux sessions ou bacs à sable.
 

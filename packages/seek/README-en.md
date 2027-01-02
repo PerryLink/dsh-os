@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Cross-source evidence search and verifiable `dsh://` reference resolution for DeepSeek Harness (current repo version: `0.5.1`; registered npm version: `0.5.0`; unpublished repo versions are not npm latest).
+> Cross-source evidence search and verifiable `dsh://` reference resolution for DeepSeek Harness (current repo version: `0.5.2`; registered npm version: `0.5.1`; unpublished repo versions are not npm latest).
 
 **Seek aggregates evidence across sources through `ctx.evidence` and four `seek_*` tools, issuing verifiable `dsh://<source>/<id>` references in an `os.result/v1` envelope.** Every merged hit is marked `tainted: true` with `taintSource`, partial results survive provider faults via `Promise.allSettled`, and optional first-party providers can be auto-detected.
 

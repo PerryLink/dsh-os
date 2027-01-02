@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Núcleo ligero de capacidades para `dsh-os`: protocolo de descriptores, registro, puente de herramientas heredadas, seis verbos `os_*`, puente de permisos Allow, compuerta de contaminación por hash de contenido y diario opcional de idempotencia (versión actual del repositorio: `0.6.1`; versión registrada en npm: `0.6.0`; las versiones no publicadas no son la última de npm).
+> Núcleo ligero de capacidades para `dsh-os`: protocolo de descriptores, registro, puente de herramientas heredadas, seis verbos `os_*`, puente de permisos Allow, compuerta de contaminación por hash de contenido y diario opcional de idempotencia (versión actual del repositorio: `0.6.2`; versión registrada en npm: `0.6.1`; las versiones no publicadas no son la última de npm).
 
 `dsh-os-kernel` es una capa de enrutamiento y protocolo, no un sistema operativo: no guarda portapapeles, no abre ventanas, no ejecuta comprobaciones ni escribe archivos de negocio. Cada módulo conserva sus propios servicios, almacenamiento y pruebas.
 

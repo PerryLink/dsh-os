@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> `dsh-os`용 경량 기능 커널: 디스크립터 프로토콜, 레지스트리, 레거시 도구 브리지, 6개 `os_*` 동사, Allow 권한 브리지, 콘텐츠 해시 오염 게이트 및 선택적 멱등성 저널(저장소 현재 버전: `0.6.1`, npm 등록 버전: `0.6.0`; 미배포 버전은 npm 최신판이 아닙니다).
+> `dsh-os`용 경량 기능 커널: 디스크립터 프로토콜, 레지스트리, 레거시 도구 브리지, 6개 `os_*` 동사, Allow 권한 브리지, 콘텐츠 해시 오염 게이트 및 선택적 멱등성 저널(저장소 현재 버전: `0.6.2`, npm 등록 버전: `0.6.1`; 미배포 버전은 npm 최신판이 아닙니다).
 
 `dsh-os-kernel`은 OS 구현이 아닌 라우팅·프로토콜 계층입니다. 클립보드 저장, 창 열기, 검사 실행, 업무 파일 쓰기를 하지 않으며 각 모듈은 독립적으로 설치·제거할 수 있습니다.
 

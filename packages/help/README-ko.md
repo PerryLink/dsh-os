@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> `dsh-os` 모듈군을 위한 읽기 전용 설치 진단 및 첫 실행 마법사(저장소 현재 버전: `0.1.1`, npm 등록 버전: `0.1.0`; 미배포 버전은 npm 최신판이 아닙니다).
+> `dsh-os` 모듈군을 위한 읽기 전용 설치 진단 및 첫 실행 마법사(저장소 현재 버전: `0.1.2`, npm 등록 버전: `0.1.1`; 미배포 버전은 npm 최신판이 아닙니다).
 
 `dsh-help`는 호스트 서비스 `ctx.help`와 3개의 읽기 전용 에이전트 도구를 제공합니다. 현재 Cordis 컨텍스트를 읽어 진단 결과와 순서가 지정된 설치 계획만 반환하며, **패키지 설치·프로세스 실행·파일 쓰기·네트워크 통신을 절대 수행하지 않습니다**.
 

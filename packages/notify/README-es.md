@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Registro de canales y libro de entregas local para notificaciones en DeepSeek Harness (versión actual del repositorio: `0.1.1`; versión registrada en npm: `0.1.0`; las versiones no publicadas no son la última de npm).
+> Registro de canales y libro de entregas local para notificaciones en DeepSeek Harness (versión actual del repositorio: `0.1.2`; versión registrada en npm: `0.1.1`; las versiones no publicadas no son la última de npm).
 
 **Solo enrutamiento y registro local: no implementa canales reales y nada sale del proceso.** `ctx.notify` gestiona canales registrados, enruta `send()` y registra cada intento. Como `dsh-notify` ya está ocupado en npm por otro proyecto, este módulo se publica como `dsh-buzz` con el nombre de producto **Notify**.
 

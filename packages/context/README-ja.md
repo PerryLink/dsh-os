@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの読み取り専用コンテキストプロバイダプロトコル（リポジトリ現在バージョン：`0.1.1`、npm 登録済みバージョン：`0.1.0`。未公開バージョンを npm 最新版とは主張しません）。
+> DeepSeek Harness 向けの読み取り専用コンテキストプロバイダプロトコル（リポジトリ現在バージョン：`0.1.2`、npm 登録済みバージョン：`0.1.1`。未公開バージョンを npm 最新版とは主張しません）。
 
 `dsh-scene`（製品名 **Context**）は `ctx.context` プロバイダレジストリと並列スナップショット契約を提供します。各プロバイダは `app`・`window`・`selection`・`clipboard`・`files` の任意の部分集合を返し、`snapshot()` はプロバイダ名ごとにマージして障害を隔離します。**OS クリップボードは一切読み取りません**（クリップボード履歴は `dsh-snip` の役割）。
 

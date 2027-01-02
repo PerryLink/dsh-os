@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Schlanker Capability-Kernel für `dsh-os`: Deskriptor-Protokoll, Registry, Legacy-Tool-Brücke, sechs `os_*`-Verben, Allow-Berechtigungsbrücke, Content-Hash-Taint-Gate und optionales Idempotenz-Journal (aktuelle Repo-Version: `0.6.1`; registrierte npm-Version: `0.6.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Schlanker Capability-Kernel für `dsh-os`: Deskriptor-Protokoll, Registry, Legacy-Tool-Brücke, sechs `os_*`-Verben, Allow-Berechtigungsbrücke, Content-Hash-Taint-Gate und optionales Idempotenz-Journal (aktuelle Repo-Version: `0.6.2`; registrierte npm-Version: `0.6.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 `dsh-os-kernel` ist eine Routing- und Protokollschicht, keine OS-Implementierung: Er speichert keine Zwischenablage, öffnet kein Fenster, führt keine Prüfungen aus und schreibt keine Fachdateien. Module bleiben eigenständig installier- und entfernbar.
 

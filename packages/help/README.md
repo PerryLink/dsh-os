@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 `dsh-os` 模块家族的只读安装诊断与首次运行向导（仓库当前版本：`0.1.1`，npm 已登记版本：`0.1.0`；未发布版本不代表 npm 最新版）。
+> 面向 `dsh-os` 模块家族的只读安装诊断与首次运行向导（仓库当前版本：`0.1.2`，npm 已登记版本：`0.1.1`；未发布版本不代表 npm 最新版）。
 
 `dsh-help` 提供宿主服务 `ctx.help` 与三个只读 Agent 工具。它仅读取当前 Cordis 上下文并返回诊断结果与有序安装建议，**绝不执行安装、不启动子进程、不写文件、不访问网络**。
 

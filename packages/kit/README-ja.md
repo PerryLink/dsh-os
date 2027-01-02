@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 6 つのコア `dsh-os` モジュール（Act・Allow・Snip・Check・Kernel・Shell）を一括導入（リポジトリ現在版：`0.10.1`、npm 登録版：`0.10.0`；未公開版は npm 最新版ではありません）。
+> 6 つのコア `dsh-os` モジュール（Act・Allow・Snip・Check・Kernel・Shell）を一括導入（リポジトリ現在版：`0.10.2`、npm 登録版：`0.10.1`；未公開版は npm 最新版ではありません）。
 
 `dsh-os-kit` は業務コード・サービス・エージェントツールを持たない依存関係専用の Cordis メタバンドルです。`index.js` は空エントリのみ保持し、すべての機能は以下 6 つの独立モジュールが担います。
 

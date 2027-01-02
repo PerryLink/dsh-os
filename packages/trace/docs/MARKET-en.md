@@ -13,5 +13,5 @@ Auditable in-memory long-term memory governance for DeepSeek Harness with proven
 - Verifying `dsh://` citations attached to long-term memory entries
 
 ## Version & Compatibility
-- Current repo version: `0.3.1` (registered npm version: `0.3.0`)
+- Current repo version: `0.3.2` (registered npm version: `0.3.1`)
 - Adapted for DeepSeek Harness `0.4.0-rc.1` (`engines.dsh`: `>=0.2.1-rc.2 <0.5.0-0`), zero runtime dependencies, MIT license.

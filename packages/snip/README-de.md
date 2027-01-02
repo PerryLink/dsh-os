@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Local-first durchsuchbares Zwischenablage-Ledger mit `clipboard://<id>`-Handles, Geheimnis-Schwärzung und optionaler OS-Erfassung für DeepSeek Harness (aktuelle Repo-Version: `0.4.1`; registrierte npm-Version: `0.4.0`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
+> Local-first durchsuchbares Zwischenablage-Ledger mit `clipboard://<id>`-Handles, Geheimnis-Schwärzung und optionaler OS-Erfassung für DeepSeek Harness (aktuelle Repo-Version: `0.4.2`; registrierte npm-Version: `0.4.1`; unveröffentlichte Repo-Versionen sind nicht das neueste npm-Release).
 
 **Snip pflegt über `ctx.snip` und neun `snip_*`-Tools einen durchsuchbaren lokalen Zwischenablage-Verlauf, lässt OS-Erfassung standardmäßig aus, schwärzt Geheimnisse (`[redacted:<reason>]`) und markiert jeden Eintrag mit `tainted: true` und `taintSource: "clipboard"`.**
 

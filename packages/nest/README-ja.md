@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けバージョン管理付きワークスペースプロファイル台帳：コンテキスト・権限プリセット・環境参照・既定値を一元記録（リポジトリ現在版：`0.1.1`、npm 登録版：`0.1.0`；未公開版は npm 最新版ではありません）。
+> DeepSeek Harness 向けバージョン管理付きワークスペースプロファイル台帳：コンテキスト・権限プリセット・環境参照・既定値を一元記録（リポジトリ現在版：`0.1.2`、npm 登録版：`0.1.1`；未公開版は npm 最新版ではありません）。
 
 **本モジュールは検証済み・バージョン管理付きのプロファイル台帳（ledger）であり、実行時ポリシー適用器ではありません。** バージョン付き保存・`diff` プレビュー・1 段階継承解決（`global` → ワークスペース）を提供し、`nest.profile.yml` の自動検出やセッション・サンドボックス・環境変数への適用は行いません。
 

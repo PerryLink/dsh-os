@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness를 위한 취소 가능한 권한 부여(Grant) 및 감사 대응 권한 센터(저장소 현재 버전: `0.4.1`, npm 등록 버전: `0.4.0` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
+> DeepSeek Harness를 위한 취소 가능한 권한 부여(Grant) 및 감사 대응 권한 센터(저장소 현재 버전: `0.4.2`, npm 등록 버전: `0.4.1` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
 
 `dsh-allow`는 호스트 인터페이스 `ctx.allow`와 모델용 도구(`request`/`wait`/`list`/`check`)를 제공합니다. 기본값은 인메모리이며 선택적으로 `fsync`가 포함된 원자적 JSON 영속화를 지원합니다. 승인은 2단계 프로토콜로 동작하며 모델은 대기 중 `Request`만 생성할 수 있고 인간만 `approve`/`deny`로 결정하며, 승인 시 사용 횟수 예산(기본 1회, 실행 전 원자적 차감)이 포함된 `Grant`가 함께 생성됩니다.
 

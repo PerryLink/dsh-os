@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けの取り消し可能な権限付与（Grant）と監査対応権限センター（リポジトリ現在バージョン：`0.4.1`、npm 登録済みバージョン：`0.4.0`。未公開バージョンを npm 最新版とは主張しません）。
+> DeepSeek Harness 向けの取り消し可能な権限付与（Grant）と監査対応権限センター（リポジトリ現在バージョン：`0.4.2`、npm 登録済みバージョン：`0.4.1`。未公開バージョンを npm 最新版とは主張しません）。
 
 `dsh-allow` はホスト接続点 `ctx.allow` とモデル用ツール（`request`/`wait`/`list`/`check`）を提供します。既定ではメモリ保持で、任意で `fsync` 付きのアトミック JSON 永続化に対応します。承認は 2 段階プロトコルであり、モデルは保留中 `Request` のみ作成でき、人間のみが `approve`/`deny` で決定し、承認と同時に使用回数予算（既定 1 回、実行前にアトミック消費）付きの `Grant` を生成します。
 

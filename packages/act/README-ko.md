@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness를 위한 타입 지정 액션 레지스트리 및 에이전트 액션 버스(저장소 현재 버전: `0.7.1`, npm 등록 버전: `0.7.0` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
+> DeepSeek Harness를 위한 타입 지정 액션 레지스트리 및 에이전트 액션 버스(저장소 현재 버전: `0.7.2`, npm 등록 버전: `0.7.1` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
 
 `dsh-act`는 저장소 태스크 러너가 아닌 **액션 버스**입니다. 플러그인이 타입 지정 `ActionDescriptor`를 한 번 등록하면 사람, 에이전트, 프런트엔드가 동일한 레지스트리와 단일 권한(Grant)·미리보기(preview)·실행 취소(undo) 파이프라인을 통해 같은 액션을 호출합니다. `echo` / `now` / `list` 호환성을 유지하면서 `fs.read` / `fs.write` / `fs.list` / `fs.undo`, 오염 쓰기 이중 Grant 게이트, 그리고 유계 `os.result/v1` 봉투를 제공합니다.
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness के लिए डिडुप्लीकेशन, कंडीशन DSL, कूलडाउन और `agent` / `fs` / `webhook` स्रोतों के साथ इन-मेमोरी इवेंट-टू-एक्शन ट्रिगर फैब्रिक (वर्तमान रिपो संस्करण: `0.4.1`; पंजीकृत npm संस्करण: `0.4.0`; अप्रकाशित रिपो संस्करण npm नवीनतम नहीं हैं)।
+> DeepSeek Harness के लिए डिडुप्लीकेशन, कंडीशन DSL, कूलडाउन और `agent` / `fs` / `webhook` स्रोतों के साथ इन-मेमोरी इवेंट-टू-एक्शन ट्रिगर फैब्रिक (वर्तमान रिपो संस्करण: `0.4.2`; पंजीकृत npm संस्करण: `0.4.1`; अप्रकाशित रिपो संस्करण npm नवीनतम नहीं हैं)।
 
 **Trigger `ctx.triggers` और सात `trigger_*` टूल के माध्यम से इवेंट को एक्शन तक रूट करता है: डिडुप्लीकेशन के साथ at-least-once डिलीवरी, प्रति-ट्रिगर `cooldownMs`, 2 KiB-सीमित रिडैक्टेड पेलोड प्रोजेक्शन और स्रोत टेंट प्रसार।**
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的强类型动作注册表与 Agent 动作总线（仓库当前版本：`0.7.1`，npm 已登记版本：`0.7.0`；未发布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的强类型动作注册表与 Agent 动作总线（仓库当前版本：`0.7.2`，npm 已登记版本：`0.7.1`；未发布版本不代表 npm 最新版）。
 
 `dsh-act` 是**动作总线（action bus）**而非仓库任务运行器：插件只需注册一次强类型的 `ActionDescriptor`，人类、Agent 与前端即可通过同一注册表和同一套授权校验、预览（preview）与撤销（undo）管线调用相同动作。内置动作兼容 `echo` / `now` / `list`，并提供 `fs.read` / `fs.write` / `fs.list` / `fs.undo` 四个文件系统动作，以及污点写入双授权门禁与有界 `os.result/v1` 返回信封。
 

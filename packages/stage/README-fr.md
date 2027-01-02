@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Protocole de topologie d'écrans, de fenêtres et d'espaces avec zones relatives, intention annulable et adaptateurs natifs optionnels pour DeepSeek Harness (version actuelle du dépôt : `0.2.1` ; version enregistrée sur npm : `0.2.0` ; les versions non publiées du dépôt ne sont pas la dernière version npm).
+> Protocole de topologie d'écrans, de fenêtres et d'espaces avec zones relatives, intention annulable et adaptateurs natifs optionnels pour DeepSeek Harness (version actuelle du dépôt : `0.2.2` ; version enregistrée sur npm : `0.2.1` ; les versions non publiées du dépôt ne sont pas la dernière version npm).
 
 **Stage gère la topologie des écrans et fenêtres via `ctx.stage` et huit outils `stage_*`, avec des zones relatives `0..1` sur `workArea`, des intentions annulables protégées par `topologyHash` et des adaptateurs natifs expérimentaux optionnels (`mock` par défaut).**
 

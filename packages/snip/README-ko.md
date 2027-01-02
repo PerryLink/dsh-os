@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> `clipboard://<id>` 핸들, 시크릿 마스킹, 선택적 OS 수집을 지원하는 DeepSeek Harness용 로컬 우선 검색 가능 클립보드 원장(현재 저장소 버전: `0.4.1`, npm 등록 버전: `0.4.0`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
+> `clipboard://<id>` 핸들, 시크릿 마스킹, 선택적 OS 수집을 지원하는 DeepSeek Harness용 로컬 우선 검색 가능 클립보드 원장(현재 저장소 버전: `0.4.2`, npm 등록 버전: `0.4.1`. 미배포 저장소 버전은 npm 최신 버전이 아닙니다).
 
 **Snip은 `ctx.snip`과 9개의 `snip_*` 도구로 검색 가능한 로컬 클립보드 기록을 관리하며, 기본적으로 OS 수집을 비활성화하고 시크릿을 `[redacted:<reason>]`으로 마스킹하며 모든 항목에 `tainted: true`와 `taintSource: "clipboard"`를 부여합니다.**
 

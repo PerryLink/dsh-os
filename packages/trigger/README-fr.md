@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Matrice en mémoire de déclencheurs événement-action avec déduplication, DSL de conditions, cooldown et sources `agent` / `fs` / `webhook` pour DeepSeek Harness (version actuelle du dépôt : `0.4.1` ; version enregistrée sur npm : `0.4.0` ; les versions non publiées du dépôt ne sont pas la dernière version npm).
+> Matrice en mémoire de déclencheurs événement-action avec déduplication, DSL de conditions, cooldown et sources `agent` / `fs` / `webhook` pour DeepSeek Harness (version actuelle du dépôt : `0.4.2` ; version enregistrée sur npm : `0.4.1` ; les versions non publiées du dépôt ne sont pas la dernière version npm).
 
 **Trigger achemine les événements vers des actions via `ctx.triggers` et sept outils `trigger_*`, offrant une livraison au moins une fois avec déduplication, un `cooldownMs` par déclencheur, une projection de charge masquée limitée à 2 Kio et la propagation de contamination des sources.**
 

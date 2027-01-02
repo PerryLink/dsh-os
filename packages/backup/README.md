@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的只读白名单文件系统快照清单与恢复计划生成器（仓库当前版本：`0.2.1`，npm 已登记版本：`0.2.0`；未发布版本不代表 npm 最新版）。
+> 面向 DeepSeek Harness 的只读白名单文件系统快照清单与恢复计划生成器（仓库当前版本：`0.2.2`，npm 已登记版本：`0.2.1`；未发布版本不代表 npm 最新版）。
 
 `dsh-timecapsule`（产品名 **Backup**）是一个**只读清点与计划工具，而非备份执行引擎**：它记录文件元数据清单、对比两份清单并输出恢复计划（将新增、覆盖或删除哪些路径），**从不复制、移动、删除或写入目标目录**。所有快照根目录与恢复目标必须位于 `allowedRoots` 之内，默认排除敏感路径，硬上限不可被调用方抬高，并记录不含文件名的快照审计日志。
 

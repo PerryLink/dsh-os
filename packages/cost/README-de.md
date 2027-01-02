@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Optionaler Kosten-Adapter für DeepSeek Harness: Zähler-Passthrough, lokales USD-Budget-Ledger und Pre-Flight-Gate (aktuelle Repository-Version: `0.1.1`; veröffentlichter Registereintrag: `0.1.0` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
+> Optionaler Kosten-Adapter für DeepSeek Harness: Zähler-Passthrough, lokales USD-Budget-Ledger und Pre-Flight-Gate (aktuelle Repository-Version: `0.1.2`; veröffentlichter Registereintrag: `0.1.1` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
 
 **Dieses Modul ist ein Adapter, kein Zähler.** Kombinieren Sie es mit `dsh-cost-meter` für Ausgabenübersichten; `dsh-price` (Produktname **Cost**) verwaltet ausschließlich lokale USD-Budgets und das Pre-Flight-Gate — es **zählt keine Tokens, berechnet keine Preise, speichert keinen Verlauf und führt keine Netzwerkanfragen aus**.
 

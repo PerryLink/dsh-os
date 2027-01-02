@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Widerrufbare Fähigkeits-Grants und auditfähige Berechtigungszentrale für DeepSeek Harness (aktuelle Repository-Version: `0.4.1`; veröffentlichter Registereintrag: `0.4.0` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
+> Widerrufbare Fähigkeits-Grants und auditfähige Berechtigungszentrale für DeepSeek Harness (aktuelle Repository-Version: `0.4.2`; veröffentlichter Registereintrag: `0.4.1` — unveröffentlichte Versionen werden nicht als neueste npm-Version bezeichnet).
 
 `dsh-allow` stellt die Host-Schnittstelle `ctx.allow` sowie Modell-Werkzeuge (`request`/`wait`/`list`/`check`) bereit, standardmäßig im Speicher mit optionaler atomarer JSON-Persistenz (`fsync`). Freigaben folgen einem zweistufigen Protokoll: Das Modell kann nur eine ausstehende `Request` eröffnen, nur ein Mensch entscheidet über `approve`/`deny`, und die Freigabe erzeugt im selben atomaren Schreibvorgang einen `Grant` mit Nutzungsbudget (Standard 1 Nutzung, atomar vor Ausführung verbraucht).
 

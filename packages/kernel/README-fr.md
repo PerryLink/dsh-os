@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Noyau léger de capacités pour `dsh-os` : protocole de descripteurs, registre, pont d'outils hérités, six verbes `os_*`, pont d'autorisations Allow, barrière de contamination par empreinte de contenu et journal d'idempotence optionnel (version actuelle du dépôt : `0.6.1` ; version enregistrée sur npm : `0.6.0` ; les versions non publiées ne sont pas la dernière version npm).
+> Noyau léger de capacités pour `dsh-os` : protocole de descripteurs, registre, pont d'outils hérités, six verbes `os_*`, pont d'autorisations Allow, barrière de contamination par empreinte de contenu et journal d'idempotence optionnel (version actuelle du dépôt : `0.6.2` ; version enregistrée sur npm : `0.6.1` ; les versions non publiées ne sont pas la dernière version npm).
 
 `dsh-os-kernel` est une couche de routage et de protocole, pas un système d'exploitation : il ne stocke aucun presse-papiers, n'ouvre aucune fenêtre, n'exécute aucune vérification et n'écrit aucun fichier métier. Chaque module reste autonome.
 

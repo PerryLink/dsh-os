@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> 面向 DeepSeek Harness 的顯示器、視窗與工作區拓撲協定，支援相對分區配置、可復原意圖記錄與可選實驗性原生介面卡（倉庫目前版本：`0.2.1`；npm 登記版本：`0.2.0`；未發佈的倉庫版本並非 npm 最新版）。
+> 面向 DeepSeek Harness 的顯示器、視窗與工作區拓撲協定，支援相對分區配置、可復原意圖記錄與可選實驗性原生介面卡（倉庫目前版本：`0.2.2`；npm 登記版本：`0.2.1`；未發佈的倉庫版本並非 npm 最新版）。
 
 **Stage 透過 `ctx.stage` 與八個 `stage_*` 工具管理顯示器與視窗拓撲，使用相對 `workArea` 的 `0..1` 分區座標、附帶 `topologyHash` 驗證的可復原配置意圖，以及預設 `mock`、按需啟用的原生視窗介面卡。**
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness를 위한 선택적 비용 어댑터: 미터 패스스루, 로컬 USD 예산 원장, 실행 전 게이트(저장소 현재 버전: `0.1.1`, npm 등록 버전: `0.1.0` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
+> DeepSeek Harness를 위한 선택적 비용 어댑터: 미터 패스스루, 로컬 USD 예산 원장, 실행 전 게이트(저장소 현재 버전: `0.1.2`, npm 등록 버전: `0.1.1` — 미배포 버전을 npm 최신 버전으로 표기하지 않습니다).
 
 **이 모듈은 미터가 아닌 어댑터입니다.** 요약 조회에는 `dsh-cost-meter`와 함께 사용하세요. `dsh-price`(제품명 **Cost**)는 로컬 USD 예산과 실행 전 게이트만 담당하며 **토큰 집계·가격 계산·지출 기록·네트워크 요청을 수행하지 않습니다**.
 

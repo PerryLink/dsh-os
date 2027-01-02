@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> Adaptador de costos opcional para DeepSeek Harness: paso a través de medidor, libro local de presupuestos en USD y compuerta previa (versión actual del repositorio: `0.1.1`; versión registrada publicada: `0.1.0` — las versiones no publicadas no se presentan como la última versión de npm).
+> Adaptador de costos opcional para DeepSeek Harness: paso a través de medidor, libro local de presupuestos en USD y compuerta previa (versión actual del repositorio: `0.1.2`; versión registrada publicada: `0.1.1` — las versiones no publicadas no se presentan como la última versión de npm).
 
 **Este módulo es un adaptador, no un medidor.** Úselo con `dsh-cost-meter` para resúmenes de gasto; `dsh-price` (nombre de producto **Cost**) solo gestiona presupuestos locales en USD y la compuerta previa — **nunca cuenta tokens, calcula precios, guarda historial de gasto ni realiza peticiones de red**.
 

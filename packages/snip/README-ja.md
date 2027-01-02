@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-> DeepSeek Harness 向けのローカル優先・検索可能クリップボード台帳（`clipboard://<id>` ハンドル、シークレット伏字、任意の OS 取得対応。現在のリポジトリ版: `0.4.1`、npm 登録版: `0.4.0`。未公開のリポジトリ版は npm 最新版ではありません）。
+> DeepSeek Harness 向けのローカル優先・検索可能クリップボード台帳（`clipboard://<id>` ハンドル、シークレット伏字、任意の OS 取得対応。現在のリポジトリ版: `0.4.2`、npm 登録版: `0.4.1`。未公開のリポジトリ版は npm 最新版ではありません）。
 
 **Snip は `ctx.snip` と 9 つの `snip_*` ツールで検索可能なローカルクリップボード履歴を管理し、既定で OS 取得を無効・シークレット伏字（`[redacted:<reason>]`）を有効にし、全エントリに `tainted: true` と `taintSource: "clipboard"` を付与します。**
 
